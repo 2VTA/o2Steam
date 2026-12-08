@@ -37,6 +37,24 @@
       "size": 6631
     },
     {
+      "pluginName": "o2-notifications",
+      "name": "o2steam Notifications",
+      "description": "One list for who commented, who sent you a trade offer and who is no longer in your friends. Reads Steam's own data inside the client, nothing is sent anywhere else.",
+      "author": "o2steam",
+      "version": "0.1.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-notifications-0.1.0.zip",
+      "size": 5160
+    },
+    {
+      "pluginName": "o2-profile-tools",
+      "name": "o2steam Profile Tools",
+      "description": "Upload showcase-quality artwork (also for guide and workshop showcases) without console commands, and post one comment to the friends you select.",
+      "author": "o2steam",
+      "version": "0.1.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-profile-tools-0.1.0.zip",
+      "size": 5395
+    },
+    {
       "pluginName": "o2-trade-stack",
       "name": "o2steam Trade Stacks",
       "description": "Trade offers: identical items (keys, metal, cases...) stack into one tile with a count, and you pick how many to add.",

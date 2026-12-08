@@ -1,0 +1,8 @@
+{
+	"name": "o2-profile-tools",
+	"common_name": "o2steam Profile Tools",
+	"description": "Upload showcase-quality artwork (also for guide and workshop showcases) without console commands, and post one comment to the friends you select.",
+	"version": "0.1.0",
+	"useBackend": false,
+	"frontend": "frontend"
+}

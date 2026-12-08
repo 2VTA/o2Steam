@@ -1,0 +1,8 @@
+{
+	"name": "o2-notifications",
+	"common_name": "o2steam Notifications",
+	"description": "One list for who commented, who sent you a trade offer and who is no longer in your friends. Reads Steam's own data inside the client, nothing is sent anywhere else.",
+	"version": "0.1.0",
+	"useBackend": false,
+	"frontend": "frontend"
+}
