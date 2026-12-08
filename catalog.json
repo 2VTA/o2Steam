@@ -1,0 +1,50 @@
+{
+  "plugins": [
+    {
+      "pluginName": "o2-achievement-plus",
+      "name": "o2steam Achievement Plus",
+      "description": "A big sparkling award on games you finished at 100%, ribbons for friends who finished them, friends chart and challenges. Reads Steam's own data, nothing is sent anywhere.",
+      "author": "o2steam",
+      "version": "0.3.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-achievement-plus-0.3.0.zip",
+      "size": 14601
+    },
+    {
+      "pluginName": "o2-avatars",
+      "name": "o2steam Avatars",
+      "description": "Set a custom avatar (GIFs too) that every o2steam user sees on you.",
+      "author": "o2steam",
+      "version": "0.2.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.2.1.zip",
+      "size": 5180
+    },
+    {
+      "pluginName": "o2-comment-filter",
+      "name": "o2steam Comment Filter",
+      "description": "Deletes comments on your profile that contain words you choose (or asks you first). Works on your profile page in Steam.",
+      "author": "o2steam",
+      "version": "0.2.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-comment-filter-0.2.1.zip",
+      "size": 7143
+    },
+    {
+      "pluginName": "o2-friend-rules",
+      "name": "o2steam Friend Rules",
+      "description": "Your own rules for incoming friend requests: accept, ignore or block by Steam level, privacy, country, mutual friends, name, CS2 inventory and repeat requests. Works inside Steam, no browser needed.",
+      "author": "o2steam",
+      "version": "0.2.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-friend-rules-0.2.0.zip",
+      "size": 6631
+    },
+    {
+      "pluginName": "o2-trade-stack",
+      "name": "o2steam Trade Stacks",
+      "description": "Trade offers: identical items (keys, metal, cases...) stack into one tile with a count, and you pick how many to add.",
+      "author": "o2steam",
+      "version": "0.1.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-trade-stack-0.1.0.zip",
+      "size": 3815
+    }
+  ],
+  "themes": []
+}
