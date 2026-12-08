@@ -40,13 +40,15 @@ interface Saved {
 	ribbonStats: boolean;
 	ribbonFriends: boolean;
 	feedCards: boolean;
+	bigAward: boolean;
+	sparkles: boolean;
 	challenges: Challenge[];
 	perfectCount: number | null;
 	perfectCountAt: number;
 }
 
 const state = {
-	saved: { ribbonStats: true, ribbonFriends: true, feedCards: true, challenges: [], perfectCount: null, perfectCountAt: 0 } as Saved,
+	saved: { ribbonStats: true, ribbonFriends: true, feedCards: true, bigAward: true, sparkles: true, challenges: [], perfectCount: null, perfectCountAt: 0 } as Saved,
 	listeners: new Set<() => void>(),
 	scanProgress: '',
 };
@@ -306,6 +308,22 @@ function ensureStyle(doc: Document) {
 .o2ap-pickitem{display:flex;align-items:center;gap:10px;padding:8px;border-radius:4px;background:rgba(255,255,255,.05);cursor:pointer}
 .o2ap-pickitem:hover{background:rgba(26,143,232,.3)}
 .o2ap-pickitem img{width:36px;height:36px;border-radius:3px}
+.HighlightDiv[data-o2ap-big]{margin-top:12px;padding-left:54px!important;min-height:50px;justify-content:center}
+.HighlightDiv[data-o2ap-big] .ProgressRow>div:first-child{position:absolute;left:-9px;top:-12px;z-index:3;display:flex;margin:0}
+.HighlightDiv[data-o2ap-big] .CompletionAwardStack,.HighlightDiv[data-o2ap-big] .CompletionAward,.HighlightDiv[data-o2ap-big] .CompletionAward svg{display:flex;width:50px;height:75px}
+.HighlightDiv[data-o2ap-big] .CompletionAward svg{filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.HighlightDiv[data-o2ap-big] .o2ap-sparks>i{scale:1.15}
+.CompletionBackgroundContainer[data-o2ap-big]{height:136px;margin:0 -14px -16px}
+.CompletionBackgroundContainer[data-o2ap-big] .SummaryHeading{display:flex;flex-direction:column;justify-content:center;height:100%;box-sizing:border-box;padding:16px 26px}
+.CompletionBackgroundContainer[data-o2ap-big] .SummaryHeading>div{width:100%}
+.CompletionBackgroundContainer[data-o2ap-big] .SummaryHeading *{font-size:19px}
+.CompletionBackgroundContainer[data-o2ap-big] .GridColumn{align-items:center;column-gap:18px}
+.CompletionBackgroundContainer[data-o2ap-big] .GridColumn>.FlexGrow{align-self:center;height:auto}
+.CompletionBackgroundContainer[data-o2ap-big] .GridColumn>.Position,.CompletionBackgroundContainer[data-o2ap-big] .CompletionAwardStack,.CompletionBackgroundContainer[data-o2ap-big] .CompletionAward,.CompletionBackgroundContainer[data-o2ap-big] .CompletionAward svg{display:flex;flex:none;width:50px;height:76px}
+[data-o2ap-big] .CompletionAwardStack{position:relative}
+.o2ap-sparks{position:absolute;inset:0;pointer-events:none;z-index:2;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(255,214,90,.95))}
+.o2ap-sparks>i{position:absolute;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:o2ap-twinkle 2.4s ease-in-out infinite}
+@keyframes o2ap-twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(80deg)}}
 `;
 	(doc.head || doc.documentElement).appendChild(style);
 }
@@ -333,6 +351,26 @@ function el(doc: Document, tag: string, props: Record<string, any> = {}, ...kids
 
 function pctBar(doc: Document, pct: number, color: string): HTMLElement {
 	return el(doc, 'div', { class: 'o2ap-bar' }, el(doc, 'i', { style: `width:${Math.max(0, Math.min(100, pct))}%;background:${color}` }));
+}
+
+// ---------------------------------------------------------------- big award on finished games
+
+// left %, top %, size in px, delay in seconds - around the award
+const SPARKS = [[-24, 2, 15, 0], [88, -6, 11, 0.7], [98, 42, 14, 1.3], [-20, 60, 10, 1.9], [38, -16, 9, 2.2], [72, 78, 9, 0.4], [30, 30, 8, 1.0]];
+
+/** marks the two "everything unlocked" boxes; the sizes themselves are in the style sheet */
+function decorateBigAward(doc: Document) {
+	doc.querySelectorAll('.AppDetailsSection .HighlightDiv, .CompletionBackgroundContainer').forEach((box) => {
+		const award = box.querySelector('.CompletionAwardStack');
+		const big = state.saved.bigAward && !!award;
+		if (big) box.setAttribute('data-o2ap-big', '1');
+		else box.removeAttribute('data-o2ap-big');
+		const sparks = box.querySelector('.o2ap-sparks');
+		if (!big || !state.saved.sparkles) return void sparks?.remove();
+		if (sparks) return;
+		const stars = SPARKS.map(([x, y, size, delay]) => el(doc, 'i', { style: `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s` }));
+		award!.appendChild(el(doc, 'span', { class: 'o2ap-sparks' }, ...stars));
+	});
 }
 
 // ---------------------------------------------------------------- stats bar + friends ribbons
@@ -728,8 +766,11 @@ async function renderFeedCards(doc: Document, appid: string) {
 	if (!feed) return;
 	const anchor = (feed.querySelector('.ViewLastNews') ?? feed.querySelector('.PostTextEntry')) as HTMLElement | null;
 	if (!anchor) return;
-	if (feed.dataset.o2apCards === appid) return;
-	feed.dataset.o2apCards = appid;
+	// "Friends who play" often arrives after the feed: the cards are redrawn whenever that list changes, not once per game
+	const entries = [...doc.querySelectorAll('.FriendsSection .AvatarAndLabel, .FriendsSection .OverflowBoxContent > .Panel')];
+	const drawn = `${appid}|${entries.map(friendIdOfElement).filter(Boolean).join(',')}`;
+	if (feed.dataset.o2apCards === drawn) return;
+	feed.dataset.o2apCards = drawn;
 	feed.querySelectorAll('.o2ap-feed').forEach((n) => n.remove());
 	const appName = appInfo(appid).name;
 	const cards: HTMLElement[] = [];
@@ -746,7 +787,6 @@ async function renderFeedCards(doc: Document, appid: string) {
 
 	// friends who finished the game (only friends Steam shows in "Friends who play")
 	const seen = new Set<string>();
-	const entries = [...doc.querySelectorAll('.FriendsSection .AvatarAndLabel, .FriendsSection .OverflowBoxContent > .Panel')];
 	for (const entry of entries) {
 		const id = friendIdOfElement(entry);
 		if (!id || seen.has(id)) continue;
@@ -785,8 +825,10 @@ async function renderFeedCards(doc: Document, appid: string) {
 	const liveFeed = (doc.querySelector('.ActivityFeedContainer .ViewLastNews') ?? doc.querySelector('.ActivityFeedContainer .PostTextEntry'))?.parentElement as HTMLElement | null | undefined;
 	const liveAnchor = (liveFeed?.querySelector('.ViewLastNews') ?? liveFeed?.querySelector('.PostTextEntry')) as HTMLElement | null;
 	if (!liveFeed || !liveAnchor) return;
+	// a newer run (more friends loaded while this one was asking Steam) owns the block now
+	if (liveFeed.dataset.o2apCards && liveFeed.dataset.o2apCards !== drawn) return;
 	liveFeed.querySelectorAll('.o2ap-feed').forEach((n) => n.remove());
-	liveFeed.dataset.o2apCards = appid;
+	liveFeed.dataset.o2apCards = drawn;
 	cards.reverse().forEach((c) => liveAnchor.insertAdjacentElement('afterend', c));
 }
 
@@ -801,6 +843,7 @@ function scan(doc: Document) {
 	try {
 		ensureStyle(doc);
 		decorateStatsBar(doc);
+		decorateBigAward(doc);
 		const appid = appIdOfPage(doc);
 		if (!appid) return;
 		decorateFriendAvatars(doc);
@@ -932,6 +975,8 @@ function Panel() {
 	return h(
 		PanelSection,
 		{ title: 'o2steam Achievement Plus' },
+		toggle('Big award on finished games', 'bigAward'),
+		toggle('Sparkles on the big award', 'sparkles'),
 		toggle('Ribbon in the game stats bar', 'ribbonStats'),
 		toggle('Ribbon on friends who finished the game', 'ribbonFriends'),
 		toggle('Activity cards (finished games, challenges)', 'feedCards'),
