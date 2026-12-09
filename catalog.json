@@ -28,6 +28,15 @@
       "size": 7143
     },
     {
+      "pluginName": "o2-fav-friends",
+      "name": "o2steam Favourite Friends",
+      "description": "A second friends box under Friends on your own profile, for the friends you pick. Name it anything (my fav friend, brothers...). Only you see it, on your own screen.",
+      "author": "o2steam",
+      "version": "0.1.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-fav-friends-0.1.0.zip",
+      "size": 4400
+    },
+    {
       "pluginName": "o2-friend-rules",
       "name": "o2steam Friend Rules",
       "description": "Your own rules for incoming friend requests: accept, ignore or block by Steam level, privacy, country, mutual friends, name, CS2 inventory and repeat requests. Works inside Steam, no browser needed.",

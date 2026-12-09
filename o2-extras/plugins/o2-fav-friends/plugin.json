@@ -1,0 +1,8 @@
+{
+	"name": "o2-fav-friends",
+	"common_name": "o2steam Favourite Friends",
+	"description": "A second friends box under Friends on your own profile, for the friends you pick. Name it anything (my fav friend, brothers...). Only you see it, on your own screen.",
+	"version": "0.1.0",
+	"useBackend": false,
+	"frontend": "frontend"
+}
