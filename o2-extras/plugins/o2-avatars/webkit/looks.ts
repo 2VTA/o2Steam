@@ -1,0 +1,129 @@
+/**
+ * o2steam Profile Looks
+ *
+ * A profile in the o2steam registry is drawn in its owner's look for everyone who has o2steam: their own
+ * background, and optionally the whole page as a terminal. The pictures live in the o2Steam repo.
+ */
+
+export interface Look {
+	style: 'terminal' | 'picture';
+	/** Borders, buttons and labels. */
+	color: string;
+	/** The name, numbers, links and headings; the title bar fades into it. */
+	color2: string;
+	background: string;
+	title: string;
+	motd: string;
+}
+
+export const LOOKS_URL = 'https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/profiles.json';
+const OWN = 'https://raw.githubusercontent.com/2VTA/o2Steam/';
+
+const text = (value: unknown) => (typeof value === 'string' ? value.replace(/[\u0000-\u001f]/g, ' ').slice(0, 90) : '');
+
+const hex = (value: unknown, other: string) => (typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : other);
+
+export function cleanLooks(json: any): Record<string, Look> {
+	const out: Record<string, Look> = {};
+	for (const [id, raw] of Object.entries<any>(json?.profiles ?? {})) {
+		if (!/^\d{17}$/.test(id) || !raw) continue;
+		const picture = typeof raw.background === 'string' && raw.background.startsWith(OWN) && /^[A-Za-z0-9:/._?=-]+$/.test(raw.background);
+		out[id] = {
+			style: raw.style === 'picture' ? 'picture' : 'terminal',
+			color: hex(raw.color, '#33ff66'),
+			color2: hex(raw.color2, hex(raw.color, '#33ff66')),
+			background: picture ? raw.background : '',
+			title: text(raw.title),
+			motd: text(raw.motd),
+		};
+	}
+	return out;
+}
+
+export function lookCss(look: Look): string {
+	const c = look.color;
+	const d = look.color2;
+	let css = '';
+	if (look.background) {
+		css += `
+html.o2look { background: linear-gradient(rgba(0,0,0,.30), rgba(0,0,0,.55)), url("${look.background}") center center / cover no-repeat fixed #000 !important; }
+html.o2look body, html.o2look .responsive_page_frame, html.o2look .responsive_page_content,
+html.o2look .responsive_page_template_content, html.o2look .profile_page, html.o2look .no_header { background: transparent !important; }
+html.o2look .profile_background_holder_content, html.o2look .profile_animated_background { display: none !important; }
+`;
+	}
+	if (look.style !== 'terminal') return css;
+
+	// the panels of a profile page; everything inside them is see-through
+	const panel = (list: string) => list.split(',').map((s) => `html.o2term ${s.trim()}`).join(', ');
+	css += `
+html.o2term:not(.o2look-pic), html.o2term:not(.o2look-pic) body { background-color: #000 !important; }
+html.o2term .profile_page, html.o2term .profile_page *:not([class*="icon"]):not([class*="Icon"]) {
+	font-family: "Cascadia Mono", Consolas, "Courier New", monospace !important; text-shadow: none !important; }
+html.o2term::after { content: ''; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+	background: repeating-linear-gradient(0deg, rgba(0,0,0,.20) 0 1px, transparent 1px 3px); }
+
+${panel('.profile_header_bg, .profile_header_bg_texture, .profile_header, .profile_content, .profile_content_inner, .showcase_content_bg, .showcase_stats_row, .showcase_content_bg .stat, .recent_game, .recent_game_content, .game_info_achievements, .profile_customization_block, .commentthread_comment, .commentthread_entry, .commentthread_header, .profile_comment_area, .profile_count_link_preview_ctn, .profile_in_game')} {
+	background: transparent !important; box-shadow: none !important; }
+${panel('.profile_header_content, .profile_customization, .profile_rightcol, .profile_comment_area')} {
+	background: rgba(2, 10, 4, .84) !important; border: 1px solid ${c} !important; border-radius: 0 !important;
+	box-shadow: 0 0 18px ${d}55 !important; }
+${panel('.profile_header_content')} { position: relative; padding: 46px 16px 16px !important; }
+${panel('.profile_rightcol')} { padding: 12px !important; }
+${panel('.profile_comment_area')} { padding: 8px 12px !important; }
+html.o2term .profile_header_content::before { content: attr(data-o2title); position: absolute; top: 0; left: 0; right: 0;
+	padding: 6px 12px; font-size: 13px; color: #000; background: linear-gradient(90deg, ${c}, ${d}); white-space: pre; overflow: hidden; }
+html.o2term .profile_header_content[data-o2motd]::after { content: attr(data-o2motd); display: block; clear: both;
+	padding-top: 12px; color: ${c}; font-size: 13px; }
+
+${panel('.actual_persona_name, .persona_name, .profile_customization_header, .profile_count_link .count_link_label, .profile_count_link .profile_count_link_total, .profile_in_game_header, .profile_in_game_name, .profile_recentgame_header, .profile_ban_status, .profile_summary, .header_real_name, .persona_level, .friendPlayerLevelNum, a, .ellipsis, .whiteLink')} {
+	color: ${c} !important; }
+${panel('.actual_persona_name, .persona_name, .profile_customization_header, .profile_count_link .profile_count_link_total, .profile_in_game_header, .profile_in_game_name, .persona_level, .friendPlayerLevelNum, .profile_header_content a')} {
+	color: ${d} !important; }
+html.o2term .actual_persona_name::before { content: '> '; }
+html.o2term .actual_persona_name::after { content: '\\2588'; margin-left: 4px; animation: o2blink 1s steps(1) infinite; }
+@keyframes o2blink { 50% { opacity: 0; } }
+html.o2term .profile_customization_header { background: transparent !important; border-bottom: 1px dashed ${d}88 !important; border-radius: 0 !important; }
+html.o2term .profile_customization_header::before { content: '$ '; opacity: .7; }
+html.o2term .profile_count_link .count_link_label::before { content: './'; opacity: .6; }
+html.o2term .friendPlayerLevel { border-color: ${d} !important; }
+
+html.o2term .profile_page img:not(.emoticon), html.o2term .playerAvatar, html.o2term .playerAvatarAutoSizeInner,
+html.o2term .friendPlayerLevel, html.o2term .favorite_badge, html.o2term .btn_profile_action { border-radius: 0 !important; }
+html.o2term .profile_header .playerAvatarAutoSizeInner { border: 2px solid ${c}; background: #000 !important; }
+html.o2term .profile_header .profile_avatar_frame { display: none !important; }
+html.o2term .profile_header .playerAvatar { background: #000 !important; }
+html.o2term .friendPlayerLevel { background: #000 !important; border: 1px solid ${c} !important; }
+html.o2term .favorite_badge { background: transparent !important; border: 1px dashed ${c}88; }
+html.o2term .btn_profile_action, html.o2term .profile_header_actions .btn_medium, html.o2term .commentthread_entry_submitlink button {
+	background: #000 !important; border: 1px solid ${c} !important; box-shadow: none !important; }
+html.o2term .btn_profile_action span, html.o2term .profile_header_actions .btn_medium span { background: transparent !important; color: ${c} !important; }
+html.o2term .profile_header_actions .btn_medium:hover, html.o2term .btn_profile_action:hover { background: ${c} !important; }
+html.o2term .profile_header_actions .btn_medium:hover span, html.o2term .btn_profile_action:hover span { color: #000 !important; }
+html.o2term textarea, html.o2term .commentthread_textarea { background: #000 !important; border: 1px solid ${c}88 !important; color: ${c} !important; }
+html.o2term ::selection { background: ${c}; color: #000; }
+`;
+	return css;
+}
+
+/** Draws `look` on the profile page that is open. Safe to call again. */
+export function applyLook(look: Look) {
+	const root = document.documentElement;
+	let style = document.getElementById('o2look-style');
+	if (!style) {
+		style = document.createElement('style');
+		style.id = 'o2look-style';
+		(document.head || root).appendChild(style);
+	}
+	style.textContent = lookCss(look);
+	root.classList.add('o2look');
+	root.classList.toggle('o2term', look.style === 'terminal');
+	root.classList.toggle('o2look-pic', !!look.background);
+
+	const header = document.querySelector<HTMLElement>('.profile_header_content');
+	if (header && look.style === 'terminal') {
+		const name = document.querySelector('.actual_persona_name')?.textContent?.trim() || 'user';
+		header.dataset.o2title = `● ● ●   ${look.title || `${name}@o2steam: ~/profile`}`;
+		if (look.motd) header.dataset.o2motd = `$ echo "${look.motd}"`;
+	}
+}

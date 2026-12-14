@@ -4,15 +4,18 @@
  * Steam's profile page, comments, friends lists and activity are web pages, so the client-side part of this
  * plugin can't reach them. This part runs on steamcommunity.com pages and swaps the avatar of every person who
  * is in the o2steam registry for their custom picture (GIFs animate), so anyone with o2steam sees it on the
- * full profile too.
+ * full profile too. A profile listed in profiles.json is also drawn in its owner's look (looks.ts).
  *
  * Steam's pages may not talk to GitHub themselves (their content-security-policy blocks it), so the registry
  * is read by o2steam's core, which only allows the two o2steam addresses it is meant to read.
  */
 
+import { applyLook, cleanLooks, LOOKS_URL } from './looks';
+
 const W = window as any;
 const REGISTRY_URL = 'https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/avatars.json';
 const CACHE_KEY = 'o2steam-avatars.registry.v1';
+const LOOKS_KEY = 'o2steam-avatars.looks.v1';
 const CACHE_MS = 10 * 60 * 1000;
 const STEAMID64_BASE = 76561197960265728n;
 const AVATAR_SRC = /^https?:\/\/avatars[.\-]/i;
@@ -31,22 +34,31 @@ function clean(json: any): Registry {
 	return out;
 }
 
-async function loadRegistry(): Promise<Registry> {
+/** A registry file of ours, read by o2steam's core and kept for ten minutes. */
+async function load<T>(url: string, key: string, read: (json: any) => T, none: T): Promise<T> {
 	try {
-		const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+		const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
 		if (cached && Date.now() - cached.t < CACHE_MS) return cached.r;
 	} catch {}
 	try {
-		const result: any = await W.MILLENNIUM_API.ffi('core', 'Core_FetchStoreJson')(`${REGISTRY_URL}?t=${Date.now()}`);
-		if (!result?.success || (result.status && result.status !== 200)) return {};
-		const registry = clean(JSON.parse(String(result.body)));
+		const result: any = await W.MILLENNIUM_API.ffi('core', 'Core_FetchStoreJson')(`${url}?t=${Date.now()}`);
+		if (!result?.success || (result.status && result.status !== 200)) return none;
+		const value = read(JSON.parse(String(result.body)));
 		try {
-			sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), r: registry }));
+			sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), r: value }));
 		} catch {}
-		return registry;
+		return value;
 	} catch {
-		return {};
+		return none;
 	}
+}
+
+/** The look of the profile on this page, if its owner has one. */
+async function dress() {
+	const owner = W.g_rgProfileData?.steamid;
+	if (!owner || !document.querySelector('.profile_header')) return;
+	const looks = await load(LOOKS_URL, LOOKS_KEY, cleanLooks, {});
+	if (looks[owner]) applyLook(looks[owner]);
 }
 
 function swap(img: HTMLImageElement, url: string) {
@@ -80,7 +92,10 @@ function scan(registry: Registry) {
 
 export default async function WebkitMain() {
 	if (!location.hostname.endsWith('steamcommunity.com')) return;
-	const registry = await loadRegistry();
+	const ready = () => (document.body ? void dress() : void setTimeout(ready, 200));
+	ready();
+
+	const registry = await load<Registry>(REGISTRY_URL, CACHE_KEY, clean, {});
 	if (!Object.keys(registry).length) return;
 
 	let timer: any = 0;
