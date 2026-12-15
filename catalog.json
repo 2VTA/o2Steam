@@ -11,12 +11,12 @@
     },
     {
       "pluginName": "o2-avatars",
-      "name": "o2steam Avatars",
-      "description": "Set a custom avatar (GIFs too) that every o2steam user sees on you.",
+      "name": "o2steam Avatars & Profiles",
+      "description": "A custom avatar (GIFs too) and a custom profile look (your background, or the whole page as a terminal) that every o2steam user sees on you.",
       "author": "o2steam",
-      "version": "0.2.1",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.2.1.zip",
-      "size": 5180
+      "version": "0.3.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.3.0.zip",
+      "size": 7260
     },
     {
       "pluginName": "o2-comment-filter",
