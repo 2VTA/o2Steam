@@ -2,11 +2,11 @@
   "profiles": {
     "76561199796970849": {
       "style": "terminal",
-      "color": "#95ff80",
-      "color2": "#7aff95",
+      "color": "#fb74d0",
+      "color2": "#ca2fb6",
       "title": "Doctorbread@o2steam.coms ",
       "motd": "MEGGY <3",
-      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199796970849-mxnzslw0.jpg"
+      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199796970849-mxt3mlkv.jpg"
     },
     "76561199822771173": {
       "style": "terminal",
