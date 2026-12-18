@@ -1,0 +1,2 @@
+/* o2 VHS Tape - every text in the VCR's block letters (some text gets a little wider) */
+body, body *:not(svg):not(path) { font-family: Consolas, "Lucida Console", "Courier New", monospace !important; }

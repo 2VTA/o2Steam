@@ -74,6 +74,7 @@ export const backend = {
 		getTheme: ffi<[repo: string, owner: string, asString: boolean], ThemeItem | false>('Core_GetThemeFromGitPair'),
 		getThemes: ffi<[], ThemeItem[]>('Core_FindAllThemes'),
 		install: ffi<[owner: string, repo: string], InstallStartResponse>('Core_InstallTheme'),
+		installZip: ffi<[downloadUrl: string, totalSize: number], InstallStartResponse>('Core_InstallThemeZip'),
 		uninstall: ffi<[owner: string, repo: string], BackendOpResult>('Core_UninstallTheme'),
 		isInstalled: ffi<[owner: string, repo: string], boolean>('Core_IsThemeInstalled'),
 		update: ffi<[native: string], OpIdResponse>('Core_DownloadThemeUpdate'),

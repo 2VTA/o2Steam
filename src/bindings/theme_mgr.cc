@@ -402,6 +402,91 @@ nlohmann::json head::theme_installer::install_theme(std::shared_ptr<theme_config
     }
 }
 
+nlohmann::json head::theme_installer::install_theme_zip(std::shared_ptr<theme_config_store> themeConfig, const std::string& downloadUrl, size_t totalSize)
+{
+    std::filesystem::path tempDir;
+    try {
+        if (downloadUrl.rfind("https://", 0) != 0) return create_error_response("The theme link has to be https");
+
+        const auto themesPath = get_themes_folder();
+        std::filesystem::create_directories(themesPath);
+
+        m_updater->dispatch_progress("##strStartingThemeInstaller", 5, false);
+
+        tempDir = themesPath / ("__tmp_" + GenerateUUID());
+        std::filesystem::create_directories(tempDir);
+        std::filesystem::path zipPath = tempDir / "theme.zip";
+
+        Http::DownloadWithProgress({ downloadUrl, totalSize }, zipPath, [&](size_t downloaded, size_t)
+        {
+            double percent = totalSize ? (double(downloaded) / totalSize) * 100.0 : 0.0;
+            m_updater->dispatch_progress("##strDownloadingTheme", 10.0 + (40.0 * (percent / 100.0)), false);
+        });
+
+        m_updater->dispatch_progress("##strSettingUpTheme", 55, false);
+        std::filesystem::path unpacked = tempDir / "unpacked";
+        std::filesystem::create_directories(unpacked);
+
+        const bool extracted = Util::ExtractZipArchive(zipPath.string(), unpacked.string(), [&](int current, int total, const char*)
+        {
+            double percent = total ? (double(current) / total) * 100.0 : 0.0;
+            m_updater->dispatch_progress("##strSettingUpTheme", 55.0 + (30.0 * (percent / 100.0)), false);
+        });
+
+        if (!extracted) {
+            std::filesystem::remove_all(tempDir);
+            return create_error_response("Failed to extract theme archive");
+        }
+
+        /* the zip holds exactly one folder (the theme), which keeps its own name */
+        std::filesystem::path themeFolder;
+        for (const auto& entry : std::filesystem::directory_iterator(unpacked)) {
+            if (entry.is_directory()) {
+                themeFolder = entry.path();
+                break;
+            }
+        }
+        if (themeFolder.empty() || !std::filesystem::exists(themeFolder / "skin.json")) {
+            std::filesystem::remove_all(tempDir);
+            return create_error_response("The archive is not a theme (no skin.json)");
+        }
+
+        std::filesystem::path finalPath = themesPath / themeFolder.filename();
+        if (std::filesystem::exists(finalPath) && !platform::remove_directory(finalPath)) {
+            std::filesystem::remove_all(tempDir);
+            return create_error_response("Failed to replace the existing theme folder");
+        }
+
+        m_updater->dispatch_progress("##strInstallingTheme", 88, false);
+
+        std::error_code ec;
+        std::filesystem::rename(themeFolder, finalPath, ec);
+        if (ec) {
+            std::filesystem::create_directories(finalPath);
+            std::filesystem::copy(themeFolder, finalPath, std::filesystem::copy_options::recursive | std::filesystem::copy_options::overwrite_existing, ec);
+            if (ec) {
+                std::filesystem::remove_all(tempDir);
+                std::filesystem::remove_all(finalPath);
+                return create_error_response("Failed to install theme (copy failed): " + ec.message());
+            }
+        }
+
+        m_updater->dispatch_progress("##strCleaningUp", 96, false);
+        std::filesystem::remove_all(tempDir);
+        tempDir.clear();
+
+        /** trigger config update to regenerate config */
+        themeConfig->on_config_change_hdlr();
+
+        m_updater->dispatch_progress("##strDone", 100, true);
+        return create_successful_response();
+    } catch (const std::exception& e) {
+        LOG_ERROR("Failed to install theme from zip: {}", e.what());
+        if (!tempDir.empty() && std::filesystem::exists(tempDir)) std::filesystem::remove_all(tempDir);
+        return create_error_response(std::string("Failed to install theme: ") + e.what());
+    }
+}
+
 bool head::theme_installer::update_theme(std::shared_ptr<theme_config_store> themeConfig, const std::string& native)
 {
     std::filesystem::path tempDir;

@@ -1,0 +1,852 @@
+/*
+ * o2 VHS Tape - the whole interface as a VCR's on-screen menu: square boxes with white frames, block
+ * capitals, the picked row turns into a white bar with a ► in front, a "PLAY ►" button. Loaded by the
+ * "Interface style: VCR" option (off = only the tape colours and effects). Steam's readable class
+ * names are used (o2steam adds them next to the hashed ones), the same ones the Retro theme uses.
+ *
+ * Colours come from the "Tape colours" option (profiles/tape-*.css):
+ *   --vhs-ink    text and frames        --vhs-acc    accent (play button, picked tab marker)
+ *   --vhs-bg     deepest background     --vhs-panel  boxes
+ *   --vhs-line   frames at ~55%         --vhs-faint  thin separators
+ */
+
+:where(:root) {
+	--vhs-ink: #fff2dc;
+	--vhs-acc: #ffb347;
+	--vhs-bg: #140a12;
+	--vhs-panel: #22131d;
+	--vhs-line: color-mix(in srgb, var(--vhs-ink) 55%, var(--vhs-bg));
+	--vhs-faint: color-mix(in srgb, var(--vhs-ink) 22%, var(--vhs-bg));
+	--vhs-font: Consolas, "Lucida Console", "Courier New", monospace;
+}
+
+/* ================================================================ everywhere */
+
+* {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	scrollbar-width: thin;
+	scrollbar-color: var(--vhs-line) var(--vhs-bg) !important;
+}
+
+::selection {
+	background: var(--vhs-ink);
+	color: var(--vhs-bg);
+	text-shadow: none;
+}
+
+/* ---- buttons: framed blocks, white bar when picked --------------------------------------------- */
+.DialogButton,
+.DialogButton._DialogLayout {
+	background: var(--vhs-panel) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-line) !important;
+	color: var(--vhs-ink) !important;
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-weight: 700;
+}
+
+.DialogButton:hover,
+.DialogButton.gpfocus,
+.DialogButton:focus-visible {
+	background: var(--vhs-ink) !important;
+	border-color: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+	text-shadow: none !important;
+}
+
+.DialogButton.Primary {
+	border-color: var(--vhs-acc) !important;
+	color: var(--vhs-acc) !important;
+}
+
+.DialogButton.Primary:hover,
+.DialogButton.Primary.gpfocus {
+	background: var(--vhs-acc) !important;
+	color: var(--vhs-bg) !important;
+}
+
+.DialogButton.Destructive {
+	border-style: dashed !important;
+}
+
+.DialogButton.Disabled,
+.DialogButton:disabled {
+	opacity: 0.4;
+}
+
+/* ---- inputs and drop-downs ---------------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select,
+.DialogInput,
+.DialogTextInputBase,
+.DialogDropDown {
+	background: var(--vhs-bg) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-line) !important;
+	color: var(--vhs-ink) !important;
+	caret-color: var(--vhs-acc);
+}
+
+.DialogDropDown {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+input:focus,
+textarea:focus,
+.DialogInput:focus {
+	border-color: var(--vhs-ink) !important;
+	outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: var(--vhs-line) !important;
+}
+
+/* ---- dialogs ------------------------------------------------------------------------------------- */
+.ModalDialogPopup,
+.ModalPosition_Content,
+.DialogContent {
+	background: var(--vhs-bg) !important;
+	border: 2px solid var(--vhs-ink) !important;
+}
+
+.DialogHeader,
+.DialogControlsSectionHeader,
+h1,
+h2 {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.DialogHeader {
+	border-bottom: 2px solid var(--vhs-line);
+}
+
+.DialogControlsSectionHeader {
+	border-bottom: 1px dashed var(--vhs-faint);
+	color: var(--vhs-acc) !important;
+}
+
+.Field.WithBottomSeparatorStandard::after,
+.Field.WithBottomSeparator::after {
+	background: none !important;
+	border-bottom: 1px dashed var(--vhs-faint);
+}
+
+.FieldLabel {
+	color: var(--vhs-ink) !important;
+}
+
+/* ---- toggles: square rail, block switch, accent when on ------------------------------------------ */
+.ToggleRail {
+	background: var(--vhs-bg) !important;
+	border: 2px solid var(--vhs-line) !important;
+}
+
+.ToggleSwitch {
+	background: var(--vhs-line) !important;
+}
+
+.Toggle.On .ToggleRail {
+	border-color: var(--vhs-acc) !important;
+	background: color-mix(in srgb, var(--vhs-acc) 30%, var(--vhs-bg)) !important;
+}
+
+.Toggle.On .ToggleSwitch {
+	background: var(--vhs-acc) !important;
+}
+
+/* ================================================================ Steam client: frame */
+
+/* ---- title bar + tabs ---------------------------------------------------------------------------- */
+.TopBar,
+.TitleBar,
+.SuperNavBar,
+.URLBar {
+	background: var(--vhs-bg) !important;
+	background-image: none !important;
+}
+
+/* the friends list title bar is an invisible layer over your own avatar + name; keep it see-through */
+.friendListHeaderContainer .TitleBar,
+.friendListHeaderContainer .title-area {
+	background: transparent !important;
+	background-image: none !important;
+}
+
+.TopBar {
+	border-bottom: 2px solid var(--vhs-line);
+}
+
+.RootMenuButton,
+.SuperNavMenu .MenuButton {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.SuperNavMenu .MenuButton {
+	color: var(--vhs-line) !important;
+	padding: 0 4px;
+	/* Steam sizes the tab to its text; leave room for the ► */
+	width: max-content !important;
+	max-width: none !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	white-space: nowrap !important;
+}
+
+.SuperNavMenu,
+.SuperNav {
+	overflow: visible !important;
+}
+
+.SuperNavMenu {
+	width: auto !important;
+	max-width: none !important;
+}
+
+/* Steam draws the picked tab's underline with ::after - the white bar replaces it */
+.SuperNavMenu .MenuButton::after,
+.SuperNavMenu.Selected::after,
+.SuperNavMenu .MenuButton.Selected::after {
+	display: none !important;
+}
+
+.SuperNavMenu:hover .MenuButton {
+	color: var(--vhs-ink) !important;
+}
+
+.SuperNavMenu.Selected .MenuButton {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+	text-shadow: none !important;
+	border-bottom: none !important;
+}
+
+.SuperNavMenu.Selected .MenuButton::before {
+	content: "\25BA  ";
+	color: var(--vhs-bg);
+}
+
+/* ---- account box and top-right buttons -------------------------------------------------------------- */
+.AccountMenu {
+	background: var(--vhs-panel) !important;
+	border: 2px solid var(--vhs-line) !important;
+	color: var(--vhs-ink) !important;
+	font-family: var(--vhs-font) !important;
+}
+
+.AccountMenu:hover {
+	border-color: var(--vhs-ink) !important;
+}
+
+.AccountMenu .avatar,
+.avatarHolder img {
+	border-radius: 0 !important;
+	outline: 2px solid var(--vhs-line);
+}
+
+.TitleBarControls .Button {
+	background: var(--vhs-panel) !important;
+	border: 2px solid var(--vhs-faint) !important;
+	color: var(--vhs-ink) !important;
+}
+
+.TitleBarControls .Button:hover {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+}
+
+.windowControlButton:hover {
+	background: var(--vhs-ink) !important;
+}
+
+.windowControlButton:hover svg {
+	color: var(--vhs-bg) !important;
+	fill: var(--vhs-bg) !important;
+}
+
+/* ---- bottom bar -------------------------------------------------------------------------------------- */
+.BottomBar {
+	background: var(--vhs-bg) !important;
+	border-top: 2px solid var(--vhs-line);
+}
+
+.BottomBar .AddGameButton,
+.BottomBar .FriendsButton,
+.BottomBar .DownloadStatusContent {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--vhs-line) !important;
+}
+
+.BottomBar .AddGameButton:hover,
+.BottomBar .FriendsButton:hover,
+.BottomBar .DownloadStatusContent:hover {
+	color: var(--vhs-bg) !important;
+	background: var(--vhs-ink) !important;
+}
+
+.BottomBar .AddGameButton:hover *,
+.BottomBar .FriendsButton:hover *,
+.BottomBar .DownloadStatusContent:hover * {
+	color: var(--vhs-bg) !important;
+	fill: var(--vhs-bg) !important;
+}
+
+.BottomBarContainer .Alert {
+	background: var(--vhs-panel) !important;
+	border-top: 2px solid var(--vhs-acc);
+	color: var(--vhs-ink) !important;
+}
+
+.BottomBarContainer .AlertButton {
+	background: var(--vhs-bg) !important;
+	border: 2px solid var(--vhs-ink);
+}
+
+/* ================================================================ library */
+
+/* ---- left list ------------------------------------------------------------------------------------ */
+.LeftListSizableContainer,
+.GameListHomeAndSearch {
+	background: var(--vhs-bg) !important;
+	background-image: none !important;
+}
+
+.LeftListSizableContainer {
+	border-right: 2px solid var(--vhs-faint);
+}
+
+.HomeBox,
+.CollectionButton,
+.SearchBar .MenuHeader,
+.GameListHomeAndSearch .Container {
+	background: var(--vhs-panel) !important;
+	border: 2px solid var(--vhs-faint) !important;
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+}
+
+.HomeBox.Selected,
+.HomeBox:hover,
+.CollectionButton:hover {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+}
+
+.HomeBox.Selected *,
+.HomeBox:hover *,
+.CollectionButton:hover * {
+	color: var(--vhs-bg) !important;
+	fill: var(--vhs-bg) !important;
+	text-shadow: none !important;
+}
+
+.SectionHeaderContent .SectionName {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--vhs-acc) !important;
+}
+
+.SectionHeaderContent .SectionName::before {
+	content: "\25A0  ";
+}
+
+.SectionHeaderContent .SectionRule {
+	border-top: 2px dotted var(--vhs-faint) !important;
+	background: none !important;
+	height: 0 !important;
+}
+
+.GameListEntryContainer {
+	border-left: 3px solid transparent;
+}
+
+.GameListEntryName {
+	color: var(--vhs-line) !important;
+}
+
+.Installed .GameListEntryName {
+	color: var(--vhs-ink) !important;
+}
+
+.Focusable:hover > .GameListEntryContainer {
+	background: var(--vhs-panel) !important;
+	border-left-color: var(--vhs-acc);
+}
+
+.Selected > .GameListEntryContainer,
+.Selected.Focusable {
+	background: var(--vhs-ink) !important;
+}
+
+.Selected > .GameListEntryContainer .GameListEntryName,
+.Selected > .GameListEntryContainer .DownloadProgress,
+.Selected > .GameListEntryContainer * {
+	color: var(--vhs-bg) !important;
+	text-shadow: none !important;
+}
+
+.Selected > .GameListEntryContainer .GameListEntryName::before {
+	content: "\25BA  ";
+}
+
+.Running .GameListEntryName::after {
+	content: "  \25CF REC";
+	color: #ff4a4a;
+	font-family: var(--vhs-font);
+	font-size: 0.85em;
+	animation: o2-vhs-rec 1.2s steps(1, end) infinite;
+}
+
+@keyframes o2-vhs-rec {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+/* ---- library home ---------------------------------------------------------------------------------- */
+.ShowcaseHeader,
+.HeaderPageControls {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	border-bottom: 2px dotted var(--vhs-faint);
+}
+
+.LibraryItemBoxShine {
+	display: none !important;
+}
+
+.LibraryItemBox {
+	outline: 2px solid var(--vhs-faint);
+	outline-offset: 1px;
+}
+
+.LibraryItemBox:hover,
+.LibraryItemBox.gpfocus {
+	outline: 3px solid var(--vhs-ink);
+	transform: none !important;
+}
+
+.PartnerEventRowCapsule_Container {
+	outline: 2px solid var(--vhs-faint);
+}
+
+.PartnerEventRowCapsule_Container:hover {
+	outline: 3px solid var(--vhs-ink);
+}
+
+.PartnerEventRowCapsule_TextTitle {
+	color: var(--vhs-ink) !important;
+}
+
+/* ---- game page ---------------------------------------------------------------------------------------- */
+.AppDetailsTransitionGroup,
+.AppDetailsMain,
+.Body.ScrollContainer {
+	background: var(--vhs-bg) !important;
+}
+
+.PlayBar,
+.PlayBar.Glassy {
+	background: var(--vhs-bg) !important;
+	background-image: none !important;
+	border-top: 2px solid var(--vhs-line);
+	border-bottom: 2px solid var(--vhs-line);
+	backdrop-filter: none !important;
+}
+
+.PlayButton,
+.PlayButton.ButtonChild {
+	background: var(--vhs-acc) !important;
+	background-image: none !important;
+	color: var(--vhs-bg) !important;
+	text-shadow: none !important;
+	border: 2px solid var(--vhs-ink) !important;
+}
+
+.PlayButton *,
+.PlayButton .ButtonText {
+	color: var(--vhs-bg) !important;
+	text-shadow: none !important;
+}
+
+.PlayButton .ButtonText {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	font-weight: 700;
+}
+
+/* the button reads "PLAY ►" like the VCR - Steam's own icon would make it "▶ PLAY ►" */
+.PlayButton .ButtonText::after {
+	content: " \25BA";
+}
+
+.PlayButton > svg,
+.PlayButton .SVGIcon_Button {
+	display: none !important;
+}
+
+.PlayButton:hover {
+	background: var(--vhs-ink) !important;
+}
+
+.StreamingSelector {
+	background: var(--vhs-line) !important;
+	background-image: none !important;
+}
+
+.PlayBarLabel {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	color: var(--vhs-line) !important;
+}
+
+.PlayBarDetailLabel,
+.PlayBarGameName {
+	color: var(--vhs-ink) !important;
+}
+
+.AppButtonsContainer .MenuButton {
+	background: var(--vhs-panel) !important;
+	border: 2px solid var(--vhs-line) !important;
+}
+
+.AppButtonsContainer .MenuButton:hover {
+	background: var(--vhs-ink) !important;
+}
+
+.AppButtonsContainer .MenuButton:hover svg {
+	fill: var(--vhs-bg) !important;
+	color: var(--vhs-bg) !important;
+}
+
+.StickyHeaderShadow {
+	display: none !important;
+}
+
+.AppDetailsOverviewPanel .Backdrop,
+.BackdropGlass {
+	background: var(--vhs-bg) !important;
+	background-image: none !important;
+	backdrop-filter: none !important;
+}
+
+.AppDetailsSectionContainer,
+.ReviewContainer,
+.RatingContainer,
+.GamePlaySummaryContainer,
+.InnerContainer > .Description,
+.LinkInner {
+	background: var(--vhs-panel) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-faint) !important;
+}
+
+.SectionHeader,
+.LabelText,
+.GamePlaySummaryHeader,
+.SubsectionHeader {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--vhs-ink) !important;
+}
+
+.SectionHeader::before,
+.GamePlaySummaryHeader::before {
+	content: "\25A0  ";
+	color: var(--vhs-acc);
+}
+
+.ReviewThumbButton {
+	background: var(--vhs-panel) !important;
+	border: 2px solid var(--vhs-line) !important;
+}
+
+.ReviewThumbButton:hover {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+}
+
+.Links .Link:hover,
+.LinkInner:hover {
+	background: var(--vhs-ink) !important;
+}
+
+.Links .Link:hover .Text,
+.LinkInner:hover .Text {
+	color: var(--vhs-bg) !important;
+}
+
+.DetailsProgressContainer {
+	background: var(--vhs-faint) !important;
+}
+
+/* ================================================================ Steam web pages (store, community) */
+
+body {
+	background-color: var(--vhs-bg) !important;
+}
+
+[class*="btn_"],
+.pulldown,
+.popup_menu_btn {
+	background: var(--vhs-panel) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-line) !important;
+	color: var(--vhs-ink) !important;
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+}
+
+[class*="btn_"] span,
+.pulldown span {
+	background: transparent !important;
+	background-image: none !important;
+	color: inherit !important;
+}
+
+[class*="btn_"]:hover,
+.pulldown:hover,
+.popup_menu_btn:hover {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+	text-shadow: none !important;
+}
+
+.popup_block_new,
+.popup_body,
+.popup_menu,
+.dropdown_menu,
+.newmodal,
+.newmodal_content,
+#global_header,
+#store_nav_area .store_nav_bg,
+.store_nav_bg {
+	background: var(--vhs-bg) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-line) !important;
+}
+
+.popup_menu_item {
+	background: var(--vhs-bg) !important;
+	color: var(--vhs-ink) !important;
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+}
+
+.popup_menu_item:hover {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+	text-shadow: none !important;
+}
+
+.store_nav .tab,
+#global_header .menuitem {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--vhs-ink) !important;
+	background: none !important;
+}
+
+.store_nav .tab:hover,
+#global_header .menuitem:hover {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+}
+
+.home_area_spotlight,
+.tab_item,
+.store_capsule,
+.game_area_purchase_game,
+.block,
+.profile_customization,
+.inventory_page_left,
+.inventory_page_right,
+.friend_block_v2,
+.market_listing_row {
+	background-color: var(--vhs-panel) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-faint) !important;
+}
+
+/* ================================================================ community pages: friends, groups, profile sub-pages
+   Steam paints a teal picture behind these pages (body.v6) and a highlight behind the name; both go, the
+   page gets the theme's own boxes. People's own profile backgrounds are left alone. */
+
+body.v6,
+body.profile_page,
+div.profile_page {
+	background-image: none !important;
+	background-color: var(--vhs-bg) !important;
+}
+
+.friends_header_bg {
+	background: none !important;
+	border-bottom: 2px solid var(--vhs-line);
+}
+
+.friends_header_name {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--vhs-ink) !important;
+}
+
+.friends_nav .heading,
+.friends_nav > div:not(.hr) {
+	font-family: var(--vhs-font) !important;
+	color: var(--vhs-acc) !important;
+	letter-spacing: 0.1em;
+}
+
+.friends_nav a {
+	color: var(--vhs-line) !important;
+	border-left: 2px solid transparent;
+}
+
+.friends_nav a:hover {
+	background: var(--vhs-panel) !important;
+	color: var(--vhs-ink) !important;
+	border-left-color: var(--vhs-acc);
+}
+
+.friends_nav > a.active,
+.friends_nav a.active {
+	background: var(--vhs-ink) !important;
+	color: var(--vhs-bg) !important;
+}
+
+.friends_nav a.active * {
+	color: var(--vhs-bg) !important;
+}
+
+.friends_nav .hr {
+	border-bottom: 1px dashed var(--vhs-faint) !important;
+}
+
+.profile_friends.title_bar,
+.profile_groups.title_bar,
+html.responsive .profile_friends.title_bar,
+html.responsive .profile_groups.title_bar {
+	background: var(--vhs-panel) !important;
+	border: 2px solid var(--vhs-line) !important;
+	padding: 5px 10px !important;
+}
+
+.profile_friends.title_bar .title,
+.profile_groups.title_bar .title,
+.profile_friends.title,
+.profile_groups.title {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--vhs-ink) !important;
+}
+
+.profile_friends.responsive_friendblocks,
+.profile_friends.search_results,
+.profile_groups.search_results {
+	background: transparent !important;
+}
+
+.friends_search_text_box,
+.groups_search_text_box {
+	background: var(--vhs-bg) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-line) !important;
+	color: var(--vhs-ink) !important;
+	padding-left: 8px !important;
+}
+
+.group_block,
+.invite_row,
+.manage_friends_panel {
+	background: var(--vhs-panel) !important;
+	background-image: none !important;
+	border: 2px solid var(--vhs-faint) !important;
+}
+
+.group_block:hover,
+.invite_row:hover {
+	border-color: var(--vhs-ink) !important;
+}
+
+.group_block .linkTitle,
+.groupTitle a {
+	color: var(--vhs-ink) !important;
+}
+
+.friend_block_v2:hover {
+	border-color: var(--vhs-ink) !important;
+}
+
+.friend_block_v2 .indicator,
+.invite_row .indicator {
+	background: var(--vhs-line) !important;
+}
+
+.group_block_medium img,
+.friend_block_v2 img,
+.friends_header_avatar img {
+	border-radius: 0 !important;
+}
+
+/* ================================================================ sign in / "Who's playing?" */
+
+.Login .TitleBar,
+.Login .title-area {
+	background: transparent !important;
+}
+
+.WhosPlaying {
+	font-family: var(--vhs-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: #fff !important;
+}
+
+.UserChooser .User .Icon {
+	outline: 2px solid rgba(255, 255, 255, 0.5);
+	outline-offset: 2px;
+}
+
+.UserChooser .User:hover .Icon,
+.UserChooser .User.gpfocus .Icon,
+.UserChooser .User:focus-within .Icon {
+	outline: 3px solid #fff;
+}
+
+/* the names keep Steam's font and width: each account is as wide as its name, and wider names push the
+   row past the window's edges */
+.UserChooser .Name.Persona {
+	color: #fff !important;
+}
+
+.UserChooser .User:hover .Name.Persona,
+.UserChooser .User.gpfocus .Name.Persona {
+	background: #fff !important;
+	color: #0b1fae !important;
+	text-shadow: none !important;
+}
+
+.UserChooser .User.New .Icon {
+	outline: 2px dashed rgba(255, 255, 255, 0.6) !important;
+	outline-offset: 2px;
+}

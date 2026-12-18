@@ -14,6 +14,8 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLUGINS = ROOT / "o2-extras" / "plugins"
+# themes: o2-retro ships with o2steam, the ones in store-themes are only offered here (nobody gets them unless they install them)
+THEME_DIRS = [ROOT / "o2-extras" / "themes", ROOT / "o2-extras" / "store-themes"]
 OUT = ROOT / "catalog"
 BASE_URL = "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/"
 # shown instead of plugin.json's text where that one is out of date
@@ -54,9 +56,32 @@ def main() -> None:
         )
         print(target.name, target.stat().st_size)
 
-    text = json.dumps({"plugins": plugins, "themes": []}, indent=2) + "\n"
+    themes = []
+    for base in THEME_DIRS:
+        for folder in sorted(p for p in base.iterdir() if p.is_dir()):
+            skin = json.loads((folder / "skin.json").read_text(encoding="utf-8"))
+            version = skin["version"]
+            target = OUT / f"{folder.name}-{version}.zip"
+            with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+                for file in sorted(f for f in folder.rglob("*") if f.is_file()):
+                    archive.write(file, f"{folder.name}/{file.relative_to(folder).as_posix()}")
+            themes.append(
+                {
+                    "name": skin["name"],
+                    "description": skin["description"],
+                    "author": "o2steam",
+                    "owner": skin["github"]["owner"],
+                    "repo": skin["github"]["repo_name"],
+                    "version": version,
+                    "downloadUrl": BASE_URL + target.name,
+                    "size": target.stat().st_size,
+                }
+            )
+            print(target.name, target.stat().st_size)
+
+    text = json.dumps({"plugins": plugins, "themes": themes}, indent=2) + "\n"
     (ROOT / "catalog.json").write_text(text, encoding="utf-8", newline="\n")
-    print(f"catalog.json: {len(plugins)} plugins")
+    print(f"catalog.json: {len(plugins)} plugins, {len(themes)} themes")
 
 
 if __name__ == "__main__":

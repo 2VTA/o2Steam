@@ -1,0 +1,17 @@
+/* Sign-in window and "Who's playing?": an empty channel full of snow with "CH 03" in the corner.
+   The snow is the background picture moved a few times a second; Steam's boxes stay where they are. */
+.LoginStaticBackground, .LoginAnimatedBackground {
+	background: var(--vhs-noise) 0 0 / 160px 160px, #5a5a5a !important;
+	animation: o2-vhs-snow 0.4s steps(1, end) infinite;
+}
+.LoginAnimatedBackground video, .LoginAnimatedBackground img { opacity: 0 !important; }
+@keyframes o2-vhs-snow {
+	0% { background-position: 0 0, 0 0; }
+	25% { background-position: -53px 31px, 0 0; }
+	50% { background-position: 71px -47px, 0 0; }
+	75% { background-position: -29px -83px, 0 0; }
+}
+:root body::before { content: "CH 03"; color: #6dff6d; position: fixed; left: 22px; bottom: 18px; z-index: 2147483647; pointer-events: none;
+	font-family: Consolas, "Lucida Console", "Courier New", monospace; font-size: 26px; font-weight: 700; line-height: 1;
+	text-shadow: -2px 0 rgba(255, 40, 90, 0.6), 2px 0 rgba(40, 210, 255, 0.6); }
+@media (prefers-reduced-motion: reduce) { .LoginStaticBackground, .LoginAnimatedBackground { animation: none; } }

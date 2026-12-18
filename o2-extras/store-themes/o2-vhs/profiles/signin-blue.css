@@ -1,0 +1,11 @@
+/* Sign-in window and "Who's playing?": the VCR's blue screen with a blinking PLAY in the bottom-left
+   corner. Only the background changes; Steam's own boxes stay where they are. */
+.LoginStaticBackground, .LoginAnimatedBackground {
+	background: radial-gradient(ellipse at 50% 45%, #1730d0 0%, #0b1fae 60%, #06107a 100%) !important;
+}
+.LoginAnimatedBackground video, .LoginAnimatedBackground img { opacity: 0 !important; }
+:root body::before { content: "PLAY \25BA"; color: #fff; position: fixed; left: 22px; bottom: 18px; z-index: 2147483647; pointer-events: none;
+	font-family: Consolas, "Lucida Console", "Courier New", monospace; font-size: 26px; font-weight: 700; line-height: 1;
+	text-shadow: -2px 0 rgba(255, 40, 90, 0.6), 2px 0 rgba(40, 210, 255, 0.6); animation: o2-vhs-play 1s steps(1) infinite; }
+@keyframes o2-vhs-play { 0%, 74% { opacity: 1; } 75%, 100% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }

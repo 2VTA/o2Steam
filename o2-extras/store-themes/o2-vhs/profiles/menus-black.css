@@ -1,0 +1,70 @@
+/* o2 VHS Tape - menus like a VCR's on-screen menu: a framed box, white block capitals, the row under the
+   mouse turns into a white bar with a ► in front. Each menu is its own small window, so this only styles menus. */
+html,
+body {
+	background: #07070c !important;
+}
+
+body {
+	border: 2px solid #ffffff !important;
+	box-sizing: border-box;
+}
+
+body * {
+	background-color: transparent !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	border-color: color-mix(in srgb, #ffffff 30%, transparent) !important;
+	color: #ffffff !important;
+	font-family: Consolas, "Lucida Console", "Courier New", monospace !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	text-shadow: -1px 0 rgba(255, 40, 90, 0.5), 1px 0 rgba(40, 210, 255, 0.5);
+}
+
+/* interlace lines over the menu */
+html::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 2147483647;
+	pointer-events: none;
+	background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.22) 3px, rgba(0, 0, 0, 0) 4px);
+}
+
+.contextMenuItem {
+	position: relative;
+}
+
+.contextMenuItem::before {
+	content: "\25BA";
+	position: absolute;
+	left: 5px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 0.75em;
+	opacity: 0;
+}
+
+.contextMenuItem:hover,
+.contextMenuItem.active,
+.contextMenuItem:focus-visible {
+	background-color: #ffffff !important;
+}
+
+.contextMenuItem:hover,
+.contextMenuItem:hover *,
+.contextMenuItem.active,
+.contextMenuItem.active *,
+.contextMenuItem:focus-visible,
+.contextMenuItem:focus-visible * {
+	color: #07070c !important;
+	fill: #07070c !important;
+	text-shadow: none !important;
+}
+
+.contextMenuItem:hover::before,
+.contextMenuItem.active::before,
+.contextMenuItem:focus-visible::before {
+	opacity: 1;
+}

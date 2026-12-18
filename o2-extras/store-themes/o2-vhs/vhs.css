@@ -1,0 +1,95 @@
+/*
+ * o2 VHS Tape - Steam as an old VHS tape, after the VHS theme in o2cord.
+ *
+ * Steam's layout is never touched unless an option asks for it (the VCR heading font).
+ *  - colours: Steam's own colours are re-graded once by o2steam's restyle engine (skin.json
+ *    "o2Restyle", mode "grade"), so pictures keep their real colours and nothing is painted per frame
+ *  - colour fringing: one inherited text-shadow (red left, blue right)
+ *  - TV corners + head-switching strip + dark edges + interlace lines: one static layer (html::before)
+ *  - tape grain: one static layer (html::after)
+ *  - tracking band: one small layer that rolls up the screen (body::after, transform only)
+ *  - on-screen display (osd.css): body::before, main windows only
+ * Every strength is a CSS variable set by the theme's options. Nothing is loaded from the internet.
+ */
+
+:where(:root) {
+	--vhs-scan: 16%;
+	--vhs-grain: 16%;
+	--vhs-vignette: 42%;
+	--vhs-fringe-lvl: 5;
+	--vhs-strip: 22%;
+	--vhs-corner: 0px;
+	--vhs-track: block;
+	--vhs-track-time: 11s;
+	--vhs-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* colour fringing: a shadow only, so every text keeps its size and place */
+body {
+	text-shadow:
+		calc(var(--vhs-fringe-lvl) * -0.2px) 0 rgba(255, 40, 90, calc(var(--vhs-fringe-lvl) * 0.065)),
+		calc(var(--vhs-fringe-lvl) * 0.2px) 0 rgba(40, 210, 255, calc(var(--vhs-fringe-lvl) * 0.065));
+}
+
+/* TV corners, the torn strip along the bottom edge, darker edges and interlace lines: one static layer.
+   A corner layer with size 0 is not drawn, so "TV corners: Off" costs nothing. */
+html::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 2147483646;
+	pointer-events: none;
+	background:
+		radial-gradient(circle at 100% 100%, transparent calc(var(--vhs-corner) - 1px), #000 var(--vhs-corner)) left top / var(--vhs-corner) var(--vhs-corner) no-repeat,
+		radial-gradient(circle at 0 100%, transparent calc(var(--vhs-corner) - 1px), #000 var(--vhs-corner)) right top / var(--vhs-corner) var(--vhs-corner) no-repeat,
+		radial-gradient(circle at 100% 0, transparent calc(var(--vhs-corner) - 1px), #000 var(--vhs-corner)) left bottom / var(--vhs-corner) var(--vhs-corner) no-repeat,
+		radial-gradient(circle at 0 0, transparent calc(var(--vhs-corner) - 1px), #000 var(--vhs-corner)) right bottom / var(--vhs-corner) var(--vhs-corner) no-repeat,
+		linear-gradient(to top, rgba(255, 255, 255, var(--vhs-strip)) 0px, rgba(255, 255, 255, calc(var(--vhs-strip) * 0.3)) 3px, rgba(255, 255, 255, 0) 5px),
+		radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, var(--vhs-vignette)) 100%),
+		repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, var(--vhs-scan)) 3px, rgba(0, 0, 0, 0) 4px);
+}
+
+/* tape grain */
+html::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 2147483646;
+	pointer-events: none;
+	background-image: var(--vhs-noise);
+	opacity: var(--vhs-grain);
+	mix-blend-mode: overlay;
+}
+
+/* tracking: a band of static that rolls up the screen in the first 13% of the cycle, then is gone */
+body::after {
+	content: "";
+	display: var(--vhs-track);
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 7vh;
+	z-index: 2147483647;
+	pointer-events: none;
+	opacity: 0;
+	background:
+		repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, 0.1) 1px, rgba(255, 255, 255, 0) 3px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0) 100%),
+		var(--vhs-noise);
+	background-size: auto, auto, 160px 160px;
+	mix-blend-mode: screen;
+	will-change: transform;
+	animation: o2-vhs-track var(--vhs-track-time) linear infinite;
+}
+
+@keyframes o2-vhs-track {
+	0% { transform: translateY(10vh); opacity: 0; }
+	1% { opacity: 0.85; }
+	13% { transform: translateY(-104vh); opacity: 0.85; }
+	14%, 100% { transform: translateY(-104vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body::after { display: none; }
+}

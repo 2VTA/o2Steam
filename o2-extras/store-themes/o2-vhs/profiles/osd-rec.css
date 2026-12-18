@@ -1,0 +1,2 @@
+:root:root { --vhs-osd: block; }
+:root body::before { content: "\25CF  REC" "\A SP " counter(vhs-h) ":" counter(vhs-m, decimal-leading-zero) ":" counter(vhs-s, decimal-leading-zero); color: #ff4a4a; animation: o2-vhs-s 60s steps(60, end) infinite, o2-vhs-m 3600s steps(60, end) infinite, o2-vhs-h 360000s steps(100, end) infinite; }

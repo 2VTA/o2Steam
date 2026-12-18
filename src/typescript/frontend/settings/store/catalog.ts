@@ -32,6 +32,11 @@ export interface CatalogTheme {
 	/** GitHub repo the theme is installed from */
 	owner: string;
 	repo: string;
+	version?: string;
+	/** o2steam themes: a zip with the theme folder inside (installed the way plugins are); owner/repo then only name the theme
+	 * (its skin.json says github: { owner, repo_name } so the store can tell it is installed) */
+	downloadUrl?: string;
+	size?: number;
 }
 
 export interface Catalog {
@@ -77,6 +82,9 @@ export function cleanCatalog(raw: any): Catalog {
 			author: isText(item.author) ? item.author.trim().slice(0, 60) : undefined,
 			owner: item.owner.trim(),
 			repo: item.repo.trim(),
+			version: isText(item.version) ? item.version.trim().slice(0, 20) : undefined,
+			downloadUrl: isHttps(item.downloadUrl) ? item.downloadUrl : undefined,
+			size: typeof item.size === 'number' && item.size > 0 ? item.size : undefined,
 		});
 	}
 

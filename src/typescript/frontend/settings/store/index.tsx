@@ -159,12 +159,16 @@ export function StoreViewModal() {
 	};
 
 	const installO2Theme = async (theme: CatalogTheme) => {
-		const sure = await confirm(theme.name, `Install this theme from github.com/${theme.owner}/${theme.repo}? You can turn it on in the Themes tab.`, 'Download and install');
+		const sure = await confirm(
+			theme.name,
+			theme.downloadUrl ? 'Install this theme from the o2steam catalog? You can turn it on in the Themes tab.' : `Install this theme from github.com/${theme.owner}/${theme.repo}? You can turn it on in the Themes tab.`,
+			'Download and install',
+		);
 		if (!sure) return;
 
 		await trackInstall(
 			`theme:${theme.owner}/${theme.repo}`,
-			() => backend.themes.install(theme.owner, theme.repo),
+			() => (theme.downloadUrl ? backend.themes.installZip(theme.downloadUrl, theme.size ?? 0) : backend.themes.install(theme.owner, theme.repo)),
 			() => refreshInstalled([], [theme]),
 		);
 	};

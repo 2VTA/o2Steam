@@ -102,6 +102,7 @@ class millennium_backend : public std::enable_shared_from_this<millennium_backen
 
     /** Theme installer related API's */
     builtin_payload Core_InstallTheme(const builtin_payload& args);
+    builtin_payload Core_InstallThemeZip(const builtin_payload& args);
     builtin_payload Core_UninstallTheme(const builtin_payload& args);
     builtin_payload Core_DownloadThemeUpdate(const builtin_payload& args);
     builtin_payload Core_IsThemeInstalled(const builtin_payload& args);

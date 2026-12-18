@@ -1,0 +1,46 @@
+/*
+ * o2 VHS Tape - the VCR's on-screen display (PLAY / REC / PAUSE and the tape counter) in the main
+ * Steam window. Hidden until "On-screen display" picks a mode; the mode files only set the text.
+ * The counter is three whole-number CSS properties stepped once a second, so only this small text
+ * repaints. It counts from when the window opened. Clicks go through it.
+ */
+
+@property --vhs-h { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --vhs-m { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --vhs-s { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+:where(:root) {
+	--vhs-osd: none;
+	--vhs-osd-top: auto;
+	--vhs-osd-bottom: 56px;
+	--vhs-osd-left: auto;
+	--vhs-osd-right: 28px;
+	--vhs-osd-align: right;
+	--vhs-osd-size: 22px;
+}
+
+body::before {
+	display: var(--vhs-osd);
+	position: fixed;
+	top: var(--vhs-osd-top);
+	bottom: var(--vhs-osd-bottom);
+	left: var(--vhs-osd-left);
+	right: var(--vhs-osd-right);
+	z-index: 2147483647;
+	pointer-events: none;
+	white-space: pre;
+	text-align: var(--vhs-osd-align);
+	font-family: Consolas, "Lucida Console", "Courier New", monospace;
+	font-size: var(--vhs-osd-size);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	color: #fff;
+	text-shadow: -2px 0 rgba(255, 40, 90, 0.6), 2px 0 rgba(40, 210, 255, 0.6), 0 0 6px rgba(0, 0, 0, 0.6);
+	counter-reset: vhs-h var(--vhs-h) vhs-m var(--vhs-m) vhs-s var(--vhs-s);
+}
+
+@keyframes o2-vhs-h { from { --vhs-h: 0; } to { --vhs-h: 100; } }
+@keyframes o2-vhs-m { from { --vhs-m: 0; } to { --vhs-m: 60; } }
+@keyframes o2-vhs-s { from { --vhs-s: 0; } to { --vhs-s: 60; } }
+@keyframes o2-vhs-blink { 0%, 59% { opacity: 1; } 60%, 100% { opacity: 0.25; } }

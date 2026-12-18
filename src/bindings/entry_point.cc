@@ -127,6 +127,7 @@ head::millennium_backend::millennium_backend(std::shared_ptr<network_hook_ctl> n
         register_function(Core_DoesThemeUseAccentColor),
         register_function(Core_GetThemeColorOptions, "theme_name"),
         register_function(Core_InstallTheme, "owner", "repo"),
+        register_function(Core_InstallThemeZip, "download_url", "total_size"),
         register_function(Core_UninstallTheme, "owner", "repo"),
         register_function(Core_DownloadThemeUpdate, "native"),
         register_function(Core_IsThemeInstalled, "owner", "repo"),
@@ -506,6 +507,47 @@ builtin_payload head::millennium_backend::Core_InstallTheme(const builtin_payloa
             }
         } catch (const std::exception& e) {
             LOG_ERROR("Background theme install failed: {}", e.what());
+            updater->dispatch_progress("Install failed", 0, true, false);
+        }
+    }).detach();
+
+    return nlohmann::json{
+        { "success", true  },
+        { "started", true  },
+        { "opId",    op_id }
+    };
+}
+builtin_payload head::millennium_backend::Core_InstallThemeZip(const builtin_payload& args)
+{
+    if (!args.contains("download_url") || !args["download_url"].is_string()) {
+        return {
+            { "success", false                               },
+            { "error",   "missing or invalid 'download_url'" }
+        };
+    }
+
+    auto theme_updater_weak = m_updater->get_theme_updater();
+    auto updater = m_updater;
+    auto themeConfig = m_theme_config;
+    auto download_url = args["download_url"].get<std::string>();
+    size_t total_size = args.contains("total_size") && args["total_size"].is_number() ? args["total_size"].get<size_t>() : 0;
+    int op_id = updater->start_operation();
+
+    std::thread([theme_updater_weak, updater, themeConfig, download_url, total_size, op_id]()
+    {
+        updater->set_thread_op_id(op_id);
+        try {
+            if (auto theme_updater = theme_updater_weak.lock()) {
+                auto result = theme_updater->install_theme_zip(themeConfig, download_url, total_size);
+                if (!result.value("success", false)) {
+                    updater->dispatch_progress(result.value("message", "Install failed"), 0, true, false);
+                }
+            } else {
+                LOG_ERROR("Failed to lock theme_updater, it likely shutdown.");
+                updater->dispatch_progress("Install failed", 0, true, false);
+            }
+        } catch (const std::exception& e) {
+            LOG_ERROR("Background theme zip install failed: {}", e.what());
             updater->dispatch_progress("Install failed", 0, true, false);
         }
     }).detach();

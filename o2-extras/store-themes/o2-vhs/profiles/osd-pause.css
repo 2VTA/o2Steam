@@ -1,0 +1,3 @@
+:root:root { --vhs-osd: block; }
+:root body::before { content: "PAUSE \2759\2759"; animation: o2-vhs-blink 1.2s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }

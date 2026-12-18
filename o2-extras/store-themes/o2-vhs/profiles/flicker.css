@@ -1,0 +1,4 @@
+/* o2 VHS Tape - the picture's brightness wavers a little, like a worn tape */
+@keyframes o2-vhs-flicker { 0%, 31%, 35%, 71%, 74%, 100% { opacity: 1; } 33% { opacity: 0.55; } 72% { opacity: 0.7; } }
+html::before { animation: o2-vhs-flicker 5s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { html::before { animation: none; } }

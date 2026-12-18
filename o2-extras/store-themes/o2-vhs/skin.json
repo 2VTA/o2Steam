@@ -1,0 +1,518 @@
+{
+	"name": "o2 VHS Tape",
+	"description": "Steam as an old VHS tape: faded tape colours, colour fringing, interlace lines, grain, a tracking band, the VCR on-screen display with a tape counter, TV corners and a VCR sign-in screen. Nothing is loaded from the internet.",
+	"author": "Ryder (o2cord)",
+	"version": "1.1.0",
+	"github": {
+		"owner": "2VTA",
+		"repo_name": "o2-vhs"
+	},
+	"tags": [
+		"Retro",
+		"VHS",
+		"Dark"
+	],
+	"UseDefaultPatches": false,
+	"Patches": [
+		{
+			"MatchRegexString": "^Steam$",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^OverlayBrowser_Browser$",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^SP Overlay:",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^SteamBrowser_Find$",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^OverlayTab\\d+_Find$",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^Steam Big Picture Mode$",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^QuickAccess_",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^MainMenu_",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": ".friendsui-container",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": ".ModalDialogPopup",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": ".FullModalOverlay",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^https?://(store\\.steampowered|steamcommunity|help\\.steampowered|checkout\\.steampowered)\\.com(/.*)?$",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^Sign in to Steam",
+			"TargetCss": [
+				"vhs.css"
+			]
+		},
+		{
+			"MatchRegexString": "^Steam$",
+			"TargetCss": [
+				"osd.css"
+			]
+		},
+		{
+			"MatchRegexString": "^Steam Big Picture Mode$",
+			"TargetCss": [
+				"osd.css"
+			]
+		}
+	],
+	"Conditions": {
+		"Interface style": {
+			"description": "> VCR: the whole interface as a VCR's on-screen menu - framed square buttons and boxes, block capitals, the picked tab / game / button turns into a white bar with a ►, a PLAY ► button.\n\n- Colours only: Steam's own shapes with the tape colours and effects",
+			"default": "VCR",
+			"values": {
+				"VCR": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "vhs-ui.css"
+					}
+				},
+				"Colours only": {}
+			},
+			"section": "Interface"
+		},
+		"Tape colours": {
+			"description": "> The colours of the tape. Pictures (game art, avatars, screenshots) always keep their real colours.\n\n- Home tape: warm, faded\n- Night tape: deep blue with neon pink\n- Blue screen: the VCR's blue\n- Steam colours: only the tape effects",
+			"default": "Home tape",
+			"values": {
+				"Home tape": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/tape-home.css"
+					}
+				},
+				"Night tape": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/tape-night.css"
+					}
+				},
+				"Blue screen": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/tape-blue.css"
+					}
+				},
+				"Steam colours": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/tape-steam.css"
+					}
+				}
+			},
+			"section": "Interface"
+		},
+		"Tape colour strength": {
+			"description": "> How far Steam's own colours are pulled into the tape colours. 0 = Steam's colours. Restart Steam to see it in every window.",
+			"default": "100",
+			"slider": {
+				"min": 0,
+				"max": 100,
+				"step": 5,
+				"unit": "%",
+				"cssVariable": "--vhs-grade"
+			},
+			"section": "Interface"
+		},
+		"Text font": {
+			"description": "> Steam's font: buttons, tabs and headings use the VCR's block letters, the rest stays in Steam's font.\n\n- VCR everywhere: all text in the VCR's block letters",
+			"default": "Steam's font",
+			"values": {
+				"Steam's font": {},
+				"VCR everywhere": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/font-vcr.css"
+					}
+				}
+			},
+			"section": "Interface"
+		},
+		"Menu style": {
+			"description": "> The menus that open from the top bar (STORE, LIBRARY, your name, Steam, View...) and right-click menus.\n\n- Tape colours: the VCR menu in the colours picked in Tape colours, block capitals and a ► on the row under the mouse\n- VCR black: the same in white on black\n- Steam: Steam's own menus",
+			"default": "Tape colours",
+			"values": {
+				"Tape colours": {
+					"TargetCss": {
+						"affects": [
+							"Menu$|Supernav$"
+						],
+						"src": "profiles/menus-tape.css"
+					}
+				},
+				"VCR black": {
+					"TargetCss": {
+						"affects": [
+							"Menu$|Supernav$"
+						],
+						"src": "profiles/menus-black.css"
+					}
+				},
+				"Steam": {}
+			},
+			"section": "Interface"
+		},
+		"Fringe strength": {
+			"description": "> The red and blue edges around text on a worn tape. 0 = off. Higher is heavier while scrolling long lists.",
+			"default": "5",
+			"slider": {
+				"min": 0,
+				"max": 10,
+				"step": 1,
+				"unit": "",
+				"cssVariable": "--vhs-fringe-lvl"
+			},
+			"section": "Tape effects"
+		},
+		"Interlace strength": {
+			"description": "> How dark the thin lines across the screen are. 0 = off.",
+			"default": "16",
+			"slider": {
+				"min": 0,
+				"max": 50,
+				"step": 2,
+				"unit": "%",
+				"cssVariable": "--vhs-scan"
+			},
+			"section": "Tape effects"
+		},
+		"Grain strength": {
+			"description": "> How strong the fine tape noise is. 0 = off.",
+			"default": "16",
+			"slider": {
+				"min": 0,
+				"max": 50,
+				"step": 2,
+				"unit": "%",
+				"cssVariable": "--vhs-grain"
+			},
+			"section": "Tape effects"
+		},
+		"Edge darkness": {
+			"description": "> How dark the corners and edges are, like an old TV. 0 = off.",
+			"default": "42",
+			"slider": {
+				"min": 0,
+				"max": 90,
+				"step": 5,
+				"unit": "%",
+				"cssVariable": "--vhs-vignette"
+			},
+			"section": "Tape effects"
+		},
+		"Tracking noise": {
+			"description": "> A band of static that rolls up the screen. Stops if Windows has reduced motion turned on.",
+			"default": "Normal",
+			"values": {
+				"Off": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/track-off.css"
+					}
+				},
+				"Rare": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/track-rare.css"
+					}
+				},
+				"Normal": {},
+				"Often": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/track-often.css"
+					}
+				}
+			},
+			"section": "Tape effects"
+		},
+		"Tape edge strip": {
+			"description": "> The bright torn line along the bottom edge of the picture.",
+			"default": "Light",
+			"values": {
+				"Off": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/strip-off.css"
+					}
+				},
+				"Light": {},
+				"Strong": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/strip-strong.css"
+					}
+				}
+			},
+			"section": "Tape effects"
+		},
+		"Picture flicker": {
+			"description": "> The picture wavers now and then, like a worn tape. Stops if Windows has reduced motion turned on.",
+			"default": "Off",
+			"values": {
+				"Off": {},
+				"On": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/flicker.css"
+					}
+				}
+			},
+			"section": "Tape effects"
+		},
+		"TV corners": {
+			"description": "> Rounded black corners like an old TV screen. They only cover the very corners of the main windows (not the sign-in window or menus).",
+			"default": "Off",
+			"values": {
+				"Off": {},
+				"Rounded": {
+					"TargetCss": {
+						"affects": [
+							"^(?!Sign in to Steam)(?!.*(Menu|Supernav)$)"
+						],
+						"src": "profiles/corners-round.css"
+					}
+				},
+				"Old TV": {
+					"TargetCss": {
+						"affects": [
+							"^(?!Sign in to Steam)(?!.*(Menu|Supernav)$)"
+						],
+						"src": "profiles/corners-tv.css"
+					}
+				}
+			},
+			"section": "Tape effects"
+		},
+		"On-screen display": {
+			"description": "> The VCR's text in the corner of the main Steam window. The counter starts when the window opens. Clicks go through it.",
+			"default": "Off",
+			"values": {
+				"Off": {},
+				"PLAY": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-play.css"
+					}
+				},
+				"PLAY + counter": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-play-counter.css"
+					}
+				},
+				"REC + counter": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-rec.css"
+					}
+				},
+				"PAUSE (blinking)": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-pause.css"
+					}
+				}
+			},
+			"section": "On-screen display"
+		},
+		"On-screen display corner": {
+			"description": "> Where the on-screen display sits.",
+			"default": "Bottom right",
+			"values": {
+				"Bottom right": {},
+				"Bottom left": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-bottom-left.css"
+					}
+				},
+				"Top right": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-top-right.css"
+					}
+				},
+				"Top left": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-top-left.css"
+					}
+				}
+			},
+			"section": "On-screen display"
+		},
+		"On-screen display size": {
+			"description": "> How big the on-screen display text is.",
+			"default": "Normal",
+			"values": {
+				"Small": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-small.css"
+					}
+				},
+				"Normal": {},
+				"Big": {
+					"TargetCss": {
+						"affects": [
+							"^(Steam|Steam Big Picture Mode)$"
+						],
+						"src": "profiles/osd-big.css"
+					}
+				}
+			},
+			"section": "On-screen display"
+		},
+		"Sign-in screen": {
+			"description": "> The background of the sign-in window and \"Who's playing?\".\n\n- Blue PLAY: the VCR's blue screen with a blinking PLAY\n- Snow: an empty channel full of static\n- Steam: Steam's own background",
+			"default": "Blue PLAY",
+			"values": {
+				"Blue PLAY": {
+					"TargetCss": {
+						"affects": [
+							"^Sign in to Steam"
+						],
+						"src": "profiles/signin-blue.css"
+					}
+				},
+				"Snow": {
+					"TargetCss": {
+						"affects": [
+							"^Sign in to Steam"
+						],
+						"src": "profiles/signin-snow.css"
+					}
+				},
+				"Steam": {}
+			},
+			"section": "Sign-in"
+		}
+	},
+	"o2Restyle": {
+		"mode": "grade",
+		"grade": {
+			"condition": "Tape colours",
+			"default": "Home tape",
+			"values": {
+				"Home tape": {
+					"shadow": "#22102a",
+					"highlight": "#fff2dc",
+					"tone": 0.42,
+					"desat": 0.3,
+					"lift": 0.06
+				},
+				"Night tape": {
+					"shadow": "#0a1030",
+					"highlight": "#ffd8f1",
+					"tone": 0.5,
+					"desat": 0.25,
+					"lift": 0.04
+				},
+				"Blue screen": {
+					"shadow": "#0b1fae",
+					"highlight": "#f4f6ff",
+					"tone": 0.82,
+					"desat": 0.6,
+					"lift": 0
+				},
+				"Steam colours": null
+			}
+		},
+		"strength": {
+			"condition": "Tape colour strength",
+			"default": 100
+		},
+		"square": false,
+		"noShadows": false
+	}
+}

@@ -1,0 +1,2 @@
+:root:root { --vhs-osd: block; }
+:root body::before { content: "PLAY \25BA"; }

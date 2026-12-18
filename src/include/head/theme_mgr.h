@@ -51,6 +51,8 @@ class theme_installer
     bool is_theme_installed(const std::string& repo, const std::string& owner);
     nlohmann::json uninstall_theme(std::shared_ptr<theme_config_store> themeConfig, const std::string& repo, const std::string& owner);
     nlohmann::json install_theme(std::shared_ptr<theme_config_store> themeConfig, const std::string& repo, const std::string& owner);
+    /** o2steam: installs a theme from a zip link (the zip holds one folder with the theme inside) */
+    nlohmann::json install_theme_zip(std::shared_ptr<theme_config_store> themeConfig, const std::string& downloadUrl, size_t totalSize);
 
     bool update_theme(std::shared_ptr<theme_config_store> themeConfig, const std::string& native);
 
