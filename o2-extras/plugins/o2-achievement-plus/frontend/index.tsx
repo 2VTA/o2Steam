@@ -17,6 +17,93 @@ declare const friendStore: any;
 declare const appStore: any;
 declare const SteamClient: any;
 
+
+// ---------------------------------------------------------------- Steam class names
+// Steam's newer UI build renamed its CSS classes. Every selector below still says the old readable name;
+// S() turns it into ":is(.OldName, .newName)" so it matches on both builds. (Table: Millennium's class map, build 11255874.)
+const CLASS_ALIASES: Record<string, string[]> = {
+ "AchievementCountLabel": [
+  "RNU2HDS6Af4-"
+ ],
+ "AchievementProgressRow": [
+  "gTxtccuW20w-"
+ ],
+ "ActivityFeedContainer": [
+  "zt9a8XZk-Pw-"
+ ],
+ "AppDetailsSection": [
+  "pPDrGEY0Zu4-"
+ ],
+ "AppDetailsSectionContainer": [
+  "EbDIB4Z1fD4-"
+ ],
+ "AvatarAndLabel": [
+  "E6PH4y7-F5w-",
+  "_9nFmK3EnjqI-",
+  "usL-E33sgBc-"
+ ],
+ "CompletionAward": [
+  "DCmcOlBUfIY-"
+ ],
+ "CompletionAwardStack": [
+  "lZEi3h4e520-"
+ ],
+ "CompletionBackgroundContainer": [
+  "hzuF9M5ShnE-"
+ ],
+ "FlexGrow": [
+  "xuzc3QDXAUA-",
+  "G--msFyqs5E-"
+ ],
+ "FriendCompareBox": [
+  "K09F10Jw1wQ-"
+ ],
+ "GameStatRight": [
+  "gQw-04bIsx0-"
+ ],
+ "GridColumn": [
+  "zJ6-t0HvtWA-"
+ ],
+ "HighlightDiv": [
+  "z6sl2O9fNqw-"
+ ],
+ "OverflowBoxContent": [
+  "tN6PITfhxgM-",
+  "iPFIHLp1SFE-"
+ ],
+ "PlayBarLabel": [
+  "uTs6uvkNsJc-"
+ ],
+ "Position": [
+  "tAC3I9C0M5A-"
+ ],
+ "PostTextEntry": [
+  "oFIS05jaupg-",
+  "Mxxx6HdqW6Q-"
+ ],
+ "ProgressRow": [
+  "_53OO-O0YPtI-"
+ ],
+ "SectionHeader": [
+  "dAbleiHmMlo-"
+ ],
+ "SummaryHeading": [
+  "F0eRwJLT4Nw-"
+ ],
+ "ViewLastNews": [
+  "mbkXtfckgi4-"
+ ],
+ "FriendsSection": [
+  "yg9gutbsEq0-"
+ ]
+};
+function S(sel: string): string {
+	return sel.replace(/\.([A-Z][A-Za-z0-9]*)(?![\w-])/g, (m, n) => {
+		const a = CLASS_ALIASES[n];
+		return a ? ':is(.' + n + ',' + a.map((c) => '.' + c).join(',') + ')' : m;
+	});
+}
+
 const W = window as any;
 const STORAGE_KEY = 'o2steam-achievement-plus.v1';
 const STYLE_ID = 'o2ap-style';
@@ -201,7 +288,7 @@ function friendIdOfElement(el: Element): string {
 }
 
 function appIdOfPage(doc: Document): string {
-	for (const sel of ['.FriendsSection', '.ActivityFeedContainer', '.GameStatRight', '.AchievementsPageContainer']) {
+	for (const sel of [S('.FriendsSection'), S('.ActivityFeedContainer'), S('.GameStatRight'), '.AchievementsPageContainer']) {
 		const el = doc.querySelector(sel);
 		if (!el) continue;
 		const v = fiberProp(el, ['appid', 'overview', 'app'], 30);
@@ -278,7 +365,7 @@ function ensureStyle(doc: Document) {
 	if (doc.getElementById(STYLE_ID)) return;
 	const style = doc.createElement('style');
 	style.id = STYLE_ID;
-	style.textContent = `
+	style.textContent = S(`
 .o2ap-badge{display:inline-flex;vertical-align:middle;margin-right:6px;filter:drop-shadow(0 0 5px rgba(255,214,90,.7));flex:none}
 .o2ap-avbadge{position:absolute;right:-4px;bottom:-4px;z-index:5;margin:0;pointer-events:auto}
 .o2ap-btn{background:rgba(26,143,232,.22);color:#cfe6ff;border:1px solid rgba(26,143,232,.6);border-radius:3px;padding:6px 14px;font:inherit;font-size:12px;
@@ -324,7 +411,7 @@ function ensureStyle(doc: Document) {
 .o2ap-sparks{position:absolute;inset:0;pointer-events:none;z-index:2;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(255,214,90,.95))}
 .o2ap-sparks>i{position:absolute;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:o2ap-twinkle 2.4s ease-in-out infinite}
 @keyframes o2ap-twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(80deg)}}
-`;
+`);
 	(doc.head || doc.documentElement).appendChild(style);
 }
 
@@ -360,8 +447,8 @@ const SPARKS = [[-24, 2, 15, 0], [88, -6, 11, 0.7], [98, 42, 14, 1.3], [-20, 60,
 
 /** marks the two "everything unlocked" boxes; the sizes themselves are in the style sheet */
 function decorateBigAward(doc: Document) {
-	doc.querySelectorAll('.AppDetailsSection .HighlightDiv, .CompletionBackgroundContainer').forEach((box) => {
-		const award = box.querySelector('.CompletionAwardStack');
+	doc.querySelectorAll(S('.AppDetailsSection .HighlightDiv, .CompletionBackgroundContainer')).forEach((box) => {
+		const award = box.querySelector(S('.CompletionAwardStack'));
 		const big = state.saved.bigAward && !!award;
 		if (big) box.setAttribute('data-o2ap-big', '1');
 		else box.removeAttribute('data-o2ap-big');
@@ -376,11 +463,11 @@ function decorateBigAward(doc: Document) {
 // ---------------------------------------------------------------- stats bar + friends ribbons
 
 function decorateStatsBar(doc: Document) {
-	const row = doc.querySelector('.GameStatRight .AchievementProgressRow') as HTMLElement | null;
+	const row = doc.querySelector(S('.GameStatRight .AchievementProgressRow')) as HTMLElement | null;
 	if (!row) return;
 	const holder = row.parentElement as HTMLElement;
-	const label = holder.querySelector('.PlayBarLabel') as HTMLElement | null;
-	const m = /(\d+)\s*\/\s*(\d+)/.exec(row.querySelector('.AchievementCountLabel')?.textContent ?? '');
+	const label = holder.querySelector(S('.PlayBarLabel')) as HTMLElement | null;
+	const m = /(\d+)\s*\/\s*(\d+)/.exec(row.querySelector(S('.AchievementCountLabel'))?.textContent ?? '');
 	if (!m) return;
 	const perfect = state.saved.ribbonStats && Number(m[1]) > 0 && m[1] === m[2];
 	const existing = holder.querySelector('.o2ap-badge');
@@ -393,7 +480,7 @@ function decorateFriendAvatars(doc: Document) {
 	if (!state.saved.ribbonFriends) return;
 	const appid = appIdOfPage(doc);
 	if (!appid) return;
-	const entries = doc.querySelectorAll('.FriendsSection .AvatarAndLabel, .FriendsSection .OverflowBoxContent > .Panel');
+	const entries = doc.querySelectorAll(S('.FriendsSection .AvatarAndLabel, .FriendsSection .OverflowBoxContent > .Panel'));
 	entries.forEach((entry) => {
 		const e = entry as HTMLElement;
 		if (e.dataset.o2apApp === appid) return;
@@ -595,7 +682,7 @@ async function openComparison(doc: Document, c: Challenge) {
 
 /** the panel on the game page (under Achievements) */
 async function renderChallengePanel(doc: Document, appid: string) {
-	const sec = [...doc.querySelectorAll('.AppDetailsSection')].find((s) => /^achievements/i.test(s.querySelector('.SectionHeader')?.textContent?.trim() ?? '')) as HTMLElement | undefined;
+	const sec = [...doc.querySelectorAll(S('.AppDetailsSection'))].find((s) => /^achievements/i.test(s.querySelector(S('.SectionHeader'))?.textContent?.trim() ?? '')) as HTMLElement | undefined;
 	if (!sec) return;
 	const mine = challengeFor(appid);
 	let panel = doc.getElementById('o2ap-challenge-panel');
@@ -731,18 +818,18 @@ async function openFriendsChart(doc: Document, appid: string, appName: string) {
 function addButtons(doc: Document, appid: string) {
 	const appName = appInfo(appid).name;
 	// game page: in the Achievements section, next to "View My Achievements"
-	const sec = [...doc.querySelectorAll('.AppDetailsSection')].find((s) => /^achievements/i.test(s.querySelector('.SectionHeader')?.textContent?.trim() ?? ''));
+	const sec = [...doc.querySelectorAll(S('.AppDetailsSection'))].find((s) => /^achievements/i.test(s.querySelector(S('.SectionHeader'))?.textContent?.trim() ?? ''));
 	if (sec && !sec.querySelector('.o2ap-btnrow')) {
 		const row = el(doc, 'div', { class: 'o2ap-btnrow', style: 'padding:0 10px 8px' });
 		row.append(
 			el(doc, 'button', { class: 'o2ap-btn', onclick: () => openFriendPicker(doc, appid, appName) }, 'Challenge a friend'),
 			el(doc, 'button', { class: 'o2ap-btn', onclick: () => void openFriendsChart(doc, appid, appName) }, 'Friends chart'),
 		);
-		const body = sec.querySelector('.AppDetailsSectionContainer');
+		const body = sec.querySelector(S('.AppDetailsSectionContainer'));
 		body?.append(row);
 	}
 	// achievements page: inside the compare box
-	const compare = doc.querySelector('.FriendCompareBox') as HTMLElement | null;
+	const compare = doc.querySelector(S('.FriendCompareBox')) as HTMLElement | null;
 	if (compare && !compare.querySelector('.o2ap-btnrow')) {
 		const pageApp = fiberProp(doc.querySelector('.AchievementsPageContainer') ?? compare, ['appid'], 30);
 		const id = pageApp ? String(pageApp) : appid;
@@ -762,12 +849,12 @@ function addButtons(doc: Document, appid: string) {
 
 async function renderFeedCards(doc: Document, appid: string) {
 	if (!state.saved.feedCards) return;
-	const feed = (doc.querySelector('.ActivityFeedContainer .ViewLastNews') ?? doc.querySelector('.ActivityFeedContainer .PostTextEntry'))?.parentElement as HTMLElement | null | undefined;
+	const feed = (doc.querySelector(S('.ActivityFeedContainer .ViewLastNews')) ?? doc.querySelector(S('.ActivityFeedContainer .PostTextEntry')))?.parentElement as HTMLElement | null | undefined;
 	if (!feed) return;
-	const anchor = (feed.querySelector('.ViewLastNews') ?? feed.querySelector('.PostTextEntry')) as HTMLElement | null;
+	const anchor = (feed.querySelector(S('.ViewLastNews')) ?? feed.querySelector(S('.PostTextEntry'))) as HTMLElement | null;
 	if (!anchor) return;
 	// "Friends who play" often arrives after the feed: the cards are redrawn whenever that list changes, not once per game
-	const entries = [...doc.querySelectorAll('.FriendsSection .AvatarAndLabel, .FriendsSection .OverflowBoxContent > .Panel')];
+	const entries = [...doc.querySelectorAll(S('.FriendsSection .AvatarAndLabel, .FriendsSection .OverflowBoxContent > .Panel'))];
 	const drawn = `${appid}|${entries.map(friendIdOfElement).filter(Boolean).join(',')}`;
 	if (feed.dataset.o2apCards === drawn) return;
 	feed.dataset.o2apCards = drawn;
@@ -822,8 +909,8 @@ async function renderFeedCards(doc: Document, appid: string) {
 		if (cards.length >= 4) break;
 	}
 	// Steam redraws this block while the friends load, so put the cards into the one that is on screen now
-	const liveFeed = (doc.querySelector('.ActivityFeedContainer .ViewLastNews') ?? doc.querySelector('.ActivityFeedContainer .PostTextEntry'))?.parentElement as HTMLElement | null | undefined;
-	const liveAnchor = (liveFeed?.querySelector('.ViewLastNews') ?? liveFeed?.querySelector('.PostTextEntry')) as HTMLElement | null;
+	const liveFeed = (doc.querySelector(S('.ActivityFeedContainer .ViewLastNews')) ?? doc.querySelector(S('.ActivityFeedContainer .PostTextEntry')))?.parentElement as HTMLElement | null | undefined;
+	const liveAnchor = (liveFeed?.querySelector(S('.ViewLastNews')) ?? liveFeed?.querySelector(S('.PostTextEntry'))) as HTMLElement | null;
 	if (!liveFeed || !liveAnchor) return;
 	// a newer run (more friends loaded while this one was asking Steam) owns the block now
 	if (liveFeed.dataset.o2apCards && liveFeed.dataset.o2apCards !== drawn) return;
@@ -887,7 +974,7 @@ function attachPopup(popup: any) {
 
 function toast(text: string) {
 	docs.forEach((d) => {
-		if (!d.querySelector('.GameStatRight, .LibraryPage, #root')) return;
+		if (!d.querySelector(S('.GameStatRight, .LibraryPage, #root'))) return;
 		ensureStyle(d);
 		const t = el(d, 'div', { class: 'o2ap-toast' }, ribbon(d, 30, ''), el(d, 'div', {}, text));
 		(d.body || d.documentElement).appendChild(t);

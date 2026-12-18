@@ -11,6 +11,17 @@
  * compares. The list is kept on this PC, one per account.
  */
 
+// ---------------------------------------------------------------- Steam class names
+// Steam's newer UI build renamed its CSS classes. Selectors below still say the old readable name;
+// S() turns ".OldName" into ":is(.OldName,.newName)" so it matches on both builds.
+const CLASS_ALIASES: Record<string, string[]> = {"NotificationsButton": ["NrXJnE7n0oc-"], "TitleBarControls": ["vhl-71y9Fbg-", "lTKivHuJlDM-"]};
+function S(sel: string): string {
+	return sel.replace(/\.([A-Z][A-Za-z0-9]*)(?![\w-])/g, (m, n) => {
+		const a = CLASS_ALIASES[n];
+		return a ? ':is(.' + n + ',' + a.map((c) => '.' + c).join(',') + ')' : m;
+	});
+}
+
 const W = window as any;
 declare const friendStore: any;
 declare const g_PopupManager: any;
@@ -347,8 +358,8 @@ function ensureStyle(doc: Document) {
 
 /** adds the button next to Steam's bell and keeps its number right */
 function decorate(doc: Document) {
-	const bell = doc.querySelector('.NotificationsButton');
-	const bar = bell?.closest('.TitleBarControls');
+	const bell = doc.querySelector(S('.NotificationsButton'));
+	const bar = bell?.closest(S('.TitleBarControls'));
 	if (!bar) return;
 	ensureStyle(doc);
 	let button = doc.getElementById(BUTTON_ID);

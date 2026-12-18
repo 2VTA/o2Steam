@@ -5,18 +5,18 @@
       "name": "o2steam Achievement Plus",
       "description": "A big sparkling award on games you finished at 100%, ribbons for friends who finished them, friends chart and challenges. Reads Steam's own data, nothing is sent anywhere.",
       "author": "o2steam",
-      "version": "0.3.0",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-achievement-plus-0.3.0.zip",
-      "size": 14601
+      "version": "0.3.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-achievement-plus-0.3.1.zip",
+      "size": 15179
     },
     {
       "pluginName": "o2-avatars",
       "name": "o2steam Avatars & Profiles",
       "description": "A custom avatar (GIFs too) and a custom profile look (your background, or the whole page as a terminal) that every o2steam user sees on you.",
       "author": "o2steam",
-      "version": "0.3.0",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.3.0.zip",
-      "size": 7260
+      "version": "0.3.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.3.1.zip",
+      "size": 7275
     },
     {
       "pluginName": "o2-comment-filter",
@@ -50,9 +50,9 @@
       "name": "o2steam Notifications",
       "description": "One list for who commented, who sent you a trade offer and who is no longer in your friends. Reads Steam's own data inside the client, nothing is sent anywhere else.",
       "author": "o2steam",
-      "version": "0.1.0",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-notifications-0.1.0.zip",
-      "size": 5160
+      "version": "0.1.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-notifications-0.1.1.zip",
+      "size": 5314
     },
     {
       "pluginName": "o2-profile-tools",

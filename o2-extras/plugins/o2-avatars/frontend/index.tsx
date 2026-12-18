@@ -120,7 +120,8 @@ function rebuildHashMap() {
 	} catch {}
 
 	const next = new Map<string, string>();
-	const cache: Map<any, any> | undefined = store.m_mapPlayerCache;
+	// newer Steam keeps the persona cache one level down
+	const cache: Map<any, any> | undefined = store.m_mapPlayerCache ?? store.m_FriendsUIFriendStore?.m_mapPlayerCache;
 	if (cache && typeof cache.forEach === 'function') {
 		cache.forEach((player: any, key: any) => {
 			const persona = player?.m_persona ?? player;
