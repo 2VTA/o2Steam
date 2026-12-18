@@ -30,9 +30,10 @@ class Bootstrap {
 	async loadMillennium() {
 		const steambrewClientModule = await import('./sharedjscontext/index');
 		const millenniumApiModule = await import('./millennium-api');
+		const localizationModule = await import('./localization');
 
 		/** Set Auth Token */
-		Object.assign((window.MILLENNIUM_API ??= {}), steambrewClientModule, millenniumApiModule);
+		Object.assign((window.MILLENNIUM_API ??= {}), steambrewClientModule, millenniumApiModule, localizationModule);
 
 		/** send some diagnostics about the state of the frontend. it gets forwards to the MEP */
 		const apiEntries = Object.entries(window.MILLENNIUM_API);
@@ -52,7 +53,7 @@ class Bootstrap {
 	async injectLegacyReactGlobals() {
 		if (window.SP_REACT) return; /** we're already setup */
 
-		const webpack = await import('./sharedjscontext/webpack');
+		const webpack = await import('./sharedjscontext/module-registry');
 
 		window.SP_REACT = webpack.findModule((m) => m.Component && m.PureComponent && m.useLayoutEffect);
 		window.SP_REACTDOM =
@@ -85,8 +86,10 @@ class Bootstrap {
 			// TODO: Remove the second variant, removed in the 2026-07-24 beta
 			// @ts-expect-error Part of the builtin Steam Client API.
 			if (!(window.App?.BFinishedInitBeforeLogin?.() ?? window.App?.BFinishedInitStageOne?.())) return;
-			clearInterval(interval);
-			await this.injectLegacyReactGlobals();
+            clearInterval(interval);
+			this.logger.log('Finished stage one of Steam startup.');
+            await this.injectLegacyReactGlobals();
+			this.logger.log('Finished injecting React globals');
 			resolve();
 		};
 
@@ -119,8 +122,9 @@ class Bootstrap {
 	async startBrowser(enabledPlugins?: string[], legacyShimList?: string[], ctxShimList?: string[], _ftpBasePath?: string) {
 		this.init('');
 		const millenniumApiModule = await import('./millennium-api');
+		const localizationModule = await import('./localization');
 
-		window.MILLENNIUM_API = millenniumApiModule;
+		window.MILLENNIUM_API = { ...millenniumApiModule, ...localizationModule };
 
 		const browserUtils = await import('./browser-init');
 		await browserUtils.appendAccentColor();

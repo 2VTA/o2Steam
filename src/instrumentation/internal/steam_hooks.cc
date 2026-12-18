@@ -66,6 +66,7 @@ static HANDLE g_lb_child_read = INVALID_HANDLE_VALUE;
 static HANDLE g_lb_child_write = INVALID_HANDLE_VALUE;
 static std::thread g_pipe_drain_thread;
 static std::atomic<bool> g_pipe_drain_stop{ false };
+static std::mutex g_pipe_drain_mutex;
 #elif __linux__
 int g_cdp_pipe_read_fd = -1;
 int g_cdp_pipe_write_fd = -1;
@@ -210,7 +211,7 @@ cleanup:
 #endif /* __linux__ */
 
 #ifdef _WIN32
-void stop_pipe_drain()
+static void stop_pipe_drain_locked()
 {
     g_pipe_drain_stop = true;
     if (g_pipe_drain_thread.joinable()) {
@@ -238,6 +239,12 @@ void stop_pipe_drain()
         }
     }
 }
+
+void stop_pipe_drain()
+{
+    std::lock_guard<std::mutex> lock(g_pipe_drain_mutex);
+    stop_pipe_drain_locked();
+}
 #endif
 
 const char* Plat_HookedCreateSimpleProcess(const char* cmd, bool* matched = nullptr)
@@ -261,7 +268,15 @@ const char* Plat_HookedCreateSimpleProcess(const char* cmd, bool* matched = null
         "Steam Helper";
 #endif
 
-    if (cmd_line.executable() != target_executable) {
+    const std::string_view executable = cmd_line.executable();
+
+    bool is_webhelper_target = executable == target_executable;
+#if defined(MILLENNIUM_LINUX_X64)
+    /** The SteamRT3 client launches the webhelper ELF directly, not the shell wrapper. */
+    is_webhelper_target = is_webhelper_target || executable == "steamwebhelper";
+#endif
+
+    if (!is_webhelper_target) {
         logger.log("dispatching: {}", cmd_line.exec);
         return cmd;
     }
@@ -338,20 +353,20 @@ const char* Plat_HookedCreateSimpleProcess(const char* cmd, bool* matched = null
             logger.log("CDP pipes created (child read={}, child write={}, parent read={}, parent write={})", reinterpret_cast<uintptr_t>(hChildRead),
                        reinterpret_cast<uintptr_t>(hChildWrite), reinterpret_cast<uintptr_t>(hParentRead), reinterpret_cast<uintptr_t>(hParentWrite));
 
-            g_pipe_drain_stop = false;
-            g_pipe_drain_thread = std::thread([hRead = hParentRead]()
             {
-                char buf[4096];
-                DWORD bytesRead = 0;
-                while (!g_pipe_drain_stop.load(std::memory_order_acquire)) {
-                    BOOL ok = ReadFile(hRead, buf, sizeof(buf), &bytesRead, nullptr);
-                    if (!ok) {
-                        DWORD err = GetLastError();
-                        if (err == ERROR_BROKEN_PIPE || err == ERROR_INVALID_HANDLE || err == ERROR_OPERATION_ABORTED) break;
+                std::lock_guard<std::mutex> drain_lock(g_pipe_drain_mutex);
+                stop_pipe_drain_locked();
+                g_pipe_drain_stop = false;
+                g_pipe_drain_thread = std::thread([hRead = hParentRead]()
+                {
+                    char buf[4096];
+                    DWORD bytesRead = 0;
+                    while (!g_pipe_drain_stop.load(std::memory_order_acquire)) {
+                        if (!ReadFile(hRead, buf, sizeof(buf), &bytesRead, nullptr)) break;
                     }
-                }
-                logger.log("CDP pipe drain thread exited.");
-            });
+                    logger.log("CDP pipe drain thread exited.");
+                });
+            }
 
             {
                 std::lock_guard<std::mutex> lock(g_cdp_pipe_mutex);
@@ -398,7 +413,27 @@ const char* Plat_HookedCreateSimpleProcess(const char* cmd, bool* matched = null
         if (create_pv_shim()) {
             cmd_line.ensure_param("--millennium-loopback-ipc-fds", "5,6");
             cmd_line.params.insert(cmd_line.params.begin(), cmd_line.exec);
+#if defined(MILLENNIUM_LINUX_X64)
+            /**
+             * The SteamRT3 client already runs inside its pressure-vessel container, so there is
+             * no pressure-vessel stage in front of the webhelper to impersonate. libmillennium_pvs64
+             * reopens the FIFOs on fds 3-6 and execs the command directly.
+             *
+             * The shim lives beside this library. On an FHS layout that is /usr/lib/millennium,
+             * which only exists on the host, so translate it through /run/host when needed.
+             */
+            std::string pvs64 = find_pvs64_binary();
+            if (access(pvs64.c_str(), X_OK) != 0) {
+                std::string host_path = "/run/host" + pvs64;
+                if (access(host_path.c_str(), X_OK) == 0) pvs64 = host_path;
+            }
+
+            cmd_line.params.insert(cmd_line.params.begin(), pvs64);
             cmd_line.params.insert(cmd_line.params.begin(), "PRESSURE_VESSEL_PREFIX=" + g_pv_shim_dir);
+            cmd_line.params.insert(cmd_line.params.begin(), "MILLENNIUM_PVS64_DIRECT_EXEC=1");
+#else
+            cmd_line.params.insert(cmd_line.params.begin(), "PRESSURE_VESSEL_PREFIX=" + g_pv_shim_dir);
+#endif
             cmd_line.exec = "/usr/bin/env";
 
             if (g_cdp_pipe_change_efd < 0) {

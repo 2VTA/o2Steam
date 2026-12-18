@@ -202,7 +202,7 @@
     "strExtractingThemeArchive": "Estraendo l'archivio del tema...",
     "strCopyingThemeFiles": "Copia dei file aggiornati del tema...",
     "strMillenniumUpdateToastTitle": "Aggiornamento di o2steam disponibile",
-    "strMillenniumUpdateToastBody": "Una nuova versione di o2steam è disponibile! Clicca qui per aggiornare.",    
+    "strMillenniumUpdateToastBody": "Una nuova versione di o2steam è disponibile! Clicca qui per aggiornare.",
     "strDownload": "Scarica",
     "strDownloadWithSize": "Scarica ({0})",
     "strStartingUpdater": "Avvio dell'aggiornamento...",
@@ -267,4 +267,4 @@
     "supersededPluginModalBody": "I seguenti plugin sono stati sviluppati per un runtime legacy di o2steam, che è stato rimosso. Per continuare a utilizzare questi plugin, installa [Extendium](https://steambrew.app/plugin?id=788ed8554492) come sostituto. Consulta il [README di Extendium](https://steambrew.app/plugin?id=788ed8554492) per le istruzioni sull'utilizzo.",
     "supersededPluginModalInstall": "Installa Extendium",
     "supersededPluginModalDismiss": "Non ora"
-}   
+}
