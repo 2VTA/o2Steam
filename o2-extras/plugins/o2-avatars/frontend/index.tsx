@@ -193,10 +193,27 @@ function cardOwner(card: Element): string {
 	return '';
 }
 
+/** The card's picture, found by whose card it is (the hash map can miss people the friend store doesn't list). */
+function cardPicture(card: Element, owner: string) {
+	const own = owner === state.selfSteamId && isSafeImage(state.saved.mine) ? state.saved.mine : state.registry[owner];
+	const url = isSafeImage(own) ? own : '';
+	card.querySelectorAll('img').forEach((img) => {
+		// the card is reused for the next friend: take our picture off again if Steam kept the same element
+		if (img.dataset.o2avCard && img.src === img.dataset.o2avCard && img.src !== url) img.src = img.dataset.o2avOriginal!;
+		// avatar frames are named by hash too, but don't come from the avatar host
+		if (!url || img.src === url || !/\/\/avatars[.\-]/i.test(img.src) || !HASH_RE.test(img.src)) return;
+		img.dataset.o2avOriginal = img.src;
+		img.style.objectFit = 'cover';
+		img.src = url;
+		img.dataset.o2avCard = img.src;
+	});
+}
+
 function dressCards(doc: Document) {
-	if (!Object.keys(state.looks).length) return;
+	if (!Object.keys(state.looks).length && !Object.keys(state.registry).length && !state.saved.mine) return;
 	doc.querySelectorAll<HTMLElement>(MINI).forEach((card) => {
 		const owner = cardOwner(card);
+		if (owner) cardPicture(card, owner);
 		const look = owner ? state.looks[owner] : undefined;
 		const css = look ? miniCss(owner, look) : '';
 		// the same card element is reused when the mouse moves to another friend
@@ -225,7 +242,7 @@ const attached = new WeakSet<Document>();
 
 function attachDocument(doc: Document | undefined | null) {
 	// nothing to swap and no looks -> don't watch the page at all
-	if (!state.hashToUrl.size && !Object.keys(state.looks).length) return;
+	if (!state.hashToUrl.size && !Object.keys(state.looks).length && !Object.keys(state.registry).length) return;
 	if (!doc || attached.has(doc)) return;
 	if (!doc.documentElement) return;
 	attached.add(doc);

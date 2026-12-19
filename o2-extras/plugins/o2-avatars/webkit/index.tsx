@@ -66,8 +66,11 @@ async function dress() {
  * mouse entered last: Steam fills the card for exactly that element.
  */
 async function miniProfiles() {
-	const looks: Record<string, Look> = await load(LOOKS_URL, LOOKS_KEY, cleanLooks, {});
-	if (!Object.keys(looks).length) return;
+	const [looks, registry] = await Promise.all([
+		load<Record<string, Look>>(LOOKS_URL, LOOKS_KEY, cleanLooks, {}),
+		load<Registry>(REGISTRY_URL, CACHE_KEY, clean, {}),
+	]);
+	if (!Object.keys(looks).length && !Object.keys(registry).length) return;
 
 	let hovered = '';
 	document.addEventListener(
@@ -82,6 +85,13 @@ async function miniProfiles() {
 	const dressMini = () => {
 		document.querySelectorAll<HTMLElement>('.miniprofile_container:not([data-o2mini])').forEach((card) => {
 			card.dataset.o2mini = hovered;
+			// the card has no data-miniprofile of its own, so scan() never reaches its picture
+			const avatar = registry[hovered];
+			if (avatar) {
+				card.querySelectorAll<HTMLImageElement>('.playersection_avatar img').forEach((img) => {
+					if (isAvatarImage(img)) swap(img, avatar);
+				});
+			}
 			const look = looks[hovered];
 			const css = look ? miniCss(hovered, look) : '';
 			if (!css) return;
