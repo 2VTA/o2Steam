@@ -46,10 +46,12 @@ export function lookCss(look: Look): string {
 	let css = '';
 	if (look.background) {
 		css += `
-html.o2look { background: linear-gradient(rgba(0,0,0,.30), rgba(0,0,0,.55)), url("${look.background}") center center / cover no-repeat fixed #000 !important; }
+html.o2look { background: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.28)), url("${look.background}") center center / cover no-repeat fixed #000 !important; }
 html.o2look body, html.o2look .responsive_page_frame, html.o2look .responsive_page_content,
-html.o2look .responsive_page_template_content, html.o2look .profile_page, html.o2look .no_header { background: transparent !important; }
+html.o2look .responsive_page_template_content, html.o2look .responsive_page_content_overlay, html.o2look .profile_page, html.o2look .no_header { background: transparent !important; }
 html.o2look .profile_background_holder_content, html.o2look .profile_animated_background { display: none !important; }
+/* nothing is drawn over the picture: no scanlines, neither ours nor the viewer's theme's */
+html.o2look-pic::after, html.o2look-pic body::before { display: none !important; }
 `;
 	}
 	if (look.style !== 'terminal') return css;
@@ -60,7 +62,7 @@ html.o2look .profile_background_holder_content, html.o2look .profile_animated_ba
 html.o2term:not(.o2look-pic), html.o2term:not(.o2look-pic) body { background-color: #000 !important; }
 html.o2term .profile_page, html.o2term .profile_page *:not([class*="icon"]):not([class*="Icon"]) {
 	font-family: "Cascadia Mono", Consolas, "Courier New", monospace !important; text-shadow: none !important; }
-html.o2term::after { content: ''; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+html.o2term:not(.o2look-pic)::after { content: ''; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
 	background: repeating-linear-gradient(0deg, rgba(0,0,0,.20) 0 1px, transparent 1px 3px); }
 
 ${panel('.profile_header_bg, .profile_header_bg_texture, .profile_header, .profile_content, .profile_content_inner, .showcase_content_bg, .showcase_stats_row, .showcase_content_bg .stat, .recent_game, .recent_game_content, .game_info_achievements, .profile_customization_block, .commentthread_comment, .commentthread_entry, .commentthread_header, .profile_comment_area, .profile_count_link_preview_ctn, .profile_in_game')} {
