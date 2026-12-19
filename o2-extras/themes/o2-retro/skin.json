@@ -2,7 +2,7 @@
 	"name": "o2 Retro Terminal",
 	"description": "A CRT terminal look for Steam: phosphor colours, scanlines, glow, static, CRT corners, terminal fonts and a boot screen. Nothing is loaded from the internet.",
 	"author": "Ryder (o2cord)",
-	"version": "1.3.1",
+	"version": "1.4.0",
 	"github": {
 		"owner": "2VTA",
 		"repo_name": "o2-retro"
@@ -144,7 +144,7 @@
 	],
 	"Conditions": {
 		"Phosphor colour": {
-			"description": "> The colour of the screen, like the profiles in cool-retro-term.\n\n- Amber / Green / Apple ][ / Red / Blue / Cyan / Plasma / VGA grey",
+			"description": "> The colour of the screen, like the profiles in cool-retro-term.\n\n- Amber / Green / Apple ][ / Red / Blue / Cyan / Plasma / VGA grey / Cream (black and cream, thin frames, corner brackets)",
 			"default": "Amber",
 			"values": {
 				"Amber": {
@@ -209,6 +209,14 @@
 							".*"
 						],
 						"src": "profiles/vga.css"
+					}
+				},
+				"Cream": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "profiles/cream.css"
 					}
 				}
 			},
@@ -559,7 +567,8 @@
 				"Blue": "#7fb4ff",
 				"Cyan": "#52f7ff",
 				"Plasma": "#ff9bd6",
-				"VGA grey": "#c0c0c0"
+				"VGA grey": "#c0c0c0",
+				"Cream": "#ece1b8"
 			}
 		},
 		"strength": {

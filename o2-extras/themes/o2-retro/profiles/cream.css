@@ -1,0 +1,141 @@
+/*
+ * o2 Retro Terminal, "Cream" colour: black and cream, thin grey frames, square-bracket corners on the
+ * play button, "//" headings, no glow. Sits on top of terminal.css.
+ */
+
+html:root:root:root {
+	--o2-fg: #ece1b8;
+	--o2-bg: #000000;
+	--o2-text: #e6e3d6;
+	--o2-dim: #908e83;
+	--o2-faint: #3c3b34;
+	--o2-panel: #050505;
+	--o2-glow: 0px;
+	--o2-scan: 0.14;
+	--o2-vignette: 0%;
+}
+
+html:root * {
+	text-shadow: none !important;
+}
+
+/* ---- tabs: no brackets, the open one is a cream block ------------------------------------------ */
+html:root .SuperNavMenu .MenuButton::before,
+html:root .SuperNavMenu .MenuButton::after,
+html:root .SuperNavMenu.Selected .MenuButton::after {
+	content: none !important;
+}
+
+html:root .SuperNavMenu .MenuButton {
+	color: var(--o2-text) !important;
+	padding: 2px 8px !important;
+}
+
+html:root .SuperNavMenu.Selected .MenuButton {
+	background: var(--o2-fg) !important;
+	color: #000 !important;
+}
+
+/* ---- headings ---------------------------------------------------------------------------------- */
+html:root .SectionHeader::before,
+html:root .GamePlaySummaryHeader::before {
+	content: "// ";
+	color: var(--o2-dim);
+}
+
+/* ---- panels: one thin solid frame -------------------------------------------------------------- */
+html:root .AppDetailsSectionContainer,
+html:root .ReviewContainer,
+html:root .RatingContainer,
+html:root .GamePlaySummaryContainer,
+html:root .InnerContainer > .Description,
+html:root .DialogControlsSectionHeader,
+html:root .PartnerEventRowCapsule_Container {
+	border: 1px solid var(--o2-faint) !important;
+}
+
+/* the Store Page / DLC / Community Hub row is one framed bar, without a box per link */
+html:root .Links {
+	background: #000 !important;
+	border: 1px solid var(--o2-faint) !important;
+}
+
+html:root .Links .LinkInner {
+	background: transparent !important;
+	border: none !important;
+}
+
+html:root .Links .LinkInner:hover {
+	background: var(--o2-fg) !important;
+}
+
+/* ---- play / install button: open frame with corner brackets ------------------------------------ */
+html:root .PlayButton,
+html:root .PlayButton.ButtonChild {
+	background:
+		linear-gradient(var(--o2-fg), var(--o2-fg)) left top / 12px 2px no-repeat,
+		linear-gradient(var(--o2-fg), var(--o2-fg)) left top / 2px 12px no-repeat,
+		linear-gradient(var(--o2-fg), var(--o2-fg)) left bottom / 12px 2px no-repeat,
+		linear-gradient(var(--o2-fg), var(--o2-fg)) left bottom / 2px 12px no-repeat,
+		linear-gradient(var(--o2-fg), var(--o2-fg)) right top / 12px 2px no-repeat,
+		linear-gradient(var(--o2-fg), var(--o2-fg)) right top / 2px 12px no-repeat,
+		linear-gradient(var(--o2-fg), var(--o2-fg)) right bottom / 12px 2px no-repeat,
+		linear-gradient(var(--o2-fg), var(--o2-fg)) right bottom / 2px 12px no-repeat,
+		linear-gradient(var(--o2-faint), var(--o2-faint)) left 5px top 5px / calc(100% - 10px) 1px no-repeat,
+		linear-gradient(var(--o2-faint), var(--o2-faint)) left 5px bottom 5px / calc(100% - 10px) 1px no-repeat,
+		linear-gradient(var(--o2-faint), var(--o2-faint)) left 5px top 5px / 1px calc(100% - 10px) no-repeat,
+		linear-gradient(var(--o2-faint), var(--o2-faint)) right 5px top 5px / 1px calc(100% - 10px) no-repeat,
+		#000 !important;
+	color: var(--o2-fg) !important;
+}
+
+html:root .PlayButton *,
+html:root .PlayButton .ButtonText {
+	color: var(--o2-fg) !important;
+}
+
+html:root .PlayButton .ButtonText::before {
+	content: none;
+}
+
+html:root .PlayButton > svg,
+html:root .PlayButton .SVGIcon_Button {
+	display: inline-block !important;
+}
+
+html:root .PlayButton:hover,
+html:root .PlayButton.ButtonChild:hover {
+	filter: none;
+	background: var(--o2-fg) !important;
+}
+
+html:root .PlayButton:hover,
+html:root .PlayButton:hover * {
+	color: #000 !important;
+	fill: #000 !important;
+}
+
+html:root .StreamingSelector {
+	background: #000 !important;
+	border: 1px solid var(--o2-faint) !important;
+}
+
+html:root .PlayBar,
+html:root .PlayBar.Glassy {
+	border-top: 1px solid var(--o2-faint);
+	border-bottom: 1px solid var(--o2-faint);
+}
+
+html:root .PlayBarLabel {
+	text-transform: none;
+}
+
+/* the links row reads in cream, not grey */
+html:root .Links .Link .Text,
+html:root .Links .LinkInner * {
+	color: var(--o2-text) !important;
+}
+
+html:root .Links .LinkInner:hover * {
+	color: #000 !important;
+}
