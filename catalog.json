@@ -14,9 +14,9 @@
       "name": "o2steam Avatars & Profiles",
       "description": "A custom avatar (GIFs too) and a custom profile look (your background, or the whole page as a terminal) that every o2steam user sees on you.",
       "author": "o2steam",
-      "version": "0.3.2",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.3.2.zip",
-      "size": 7354
+      "version": "0.3.3",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.3.3.zip",
+      "size": 9453
     },
     {
       "pluginName": "o2-comment-filter",
@@ -80,9 +80,9 @@
       "author": "o2steam",
       "owner": "2VTA",
       "repo": "o2-retro",
-      "version": "1.4.1",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-retro-1.4.1.zip",
-      "size": 21000
+      "version": "1.4.2",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-retro-1.4.2.zip",
+      "size": 21253
     },
     {
       "name": "o2 VHS Tape",

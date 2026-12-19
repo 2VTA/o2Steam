@@ -10,7 +10,7 @@
  * is read by o2steam's core, which only allows the two o2steam addresses it is meant to read.
  */
 
-import { applyLook, cleanLooks, LOOKS_URL } from './looks';
+import { applyLook, cleanLooks, Look, LOOKS_URL, miniCss } from './looks';
 
 const W = window as any;
 const REGISTRY_URL = 'https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/avatars.json';
@@ -61,6 +61,43 @@ async function dress() {
 	if (looks[owner]) applyLook(looks[owner]);
 }
 
+/**
+ * The hover card Steam opens on any name or avatar. Its HTML doesn't say whose it is, so we remember what the
+ * mouse entered last: Steam fills the card for exactly that element.
+ */
+async function miniProfiles() {
+	const looks: Record<string, Look> = await load(LOOKS_URL, LOOKS_KEY, cleanLooks, {});
+	if (!Object.keys(looks).length) return;
+
+	let hovered = '';
+	document.addEventListener(
+		'mouseover',
+		(e) => {
+			const account = Number((e.target as Element)?.closest?.<HTMLElement>('[data-miniprofile]')?.dataset.miniprofile);
+			if (account) hovered = (STEAMID64_BASE + BigInt(account)).toString();
+		},
+		true,
+	);
+
+	const dressMini = () => {
+		document.querySelectorAll<HTMLElement>('.miniprofile_container:not([data-o2mini])').forEach((card) => {
+			card.dataset.o2mini = hovered;
+			const look = looks[hovered];
+			const css = look ? miniCss(hovered, look) : '';
+			if (!css) return;
+			if (!document.getElementById(`o2look-mini-${hovered}`)) {
+				const style = document.createElement('style');
+				style.id = `o2look-mini-${hovered}`;
+				style.textContent = css;
+				document.head.appendChild(style);
+			}
+			card.classList.add('o2mini', `o2mini-${hovered}`);
+		});
+	};
+	new MutationObserver(dressMini).observe(document.body, { childList: true, subtree: true });
+	dressMini();
+}
+
 function swap(img: HTMLImageElement, url: string) {
 	if (img.dataset.o2av === url && img.src === url) return;
 	img.dataset.o2av = url;
@@ -92,7 +129,7 @@ function scan(registry: Registry) {
 
 export default async function WebkitMain() {
 	if (!location.hostname.endsWith('steamcommunity.com')) return;
-	const ready = () => (document.body ? void dress() : void setTimeout(ready, 200));
+	const ready = () => (document.body ? (void dress(), void miniProfiles()) : void setTimeout(ready, 200));
 	ready();
 
 	const registry = await load<Registry>(REGISTRY_URL, CACHE_KEY, clean, {});

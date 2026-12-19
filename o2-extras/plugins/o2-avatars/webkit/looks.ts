@@ -12,6 +12,8 @@ export interface Look {
 	/** The name, numbers, links and headings; the title bar fades into it. */
 	color2: string;
 	background: string;
+	/** Picture of the little hover card (mini profile); the background when empty. */
+	mini: string;
 	title: string;
 	motd: string;
 }
@@ -27,12 +29,13 @@ export function cleanLooks(json: any): Record<string, Look> {
 	const out: Record<string, Look> = {};
 	for (const [id, raw] of Object.entries<any>(json?.profiles ?? {})) {
 		if (!/^\d{17}$/.test(id) || !raw) continue;
-		const picture = typeof raw.background === 'string' && raw.background.startsWith(OWN) && /^[A-Za-z0-9:/._?=-]+$/.test(raw.background);
+		const picture = (url: unknown) => (typeof url === 'string' && url.startsWith(OWN) && /^[A-Za-z0-9:/._?=-]+$/.test(url) ? url : '');
 		out[id] = {
 			style: raw.style === 'picture' ? 'picture' : 'terminal',
 			color: hex(raw.color, '#33ff66'),
 			color2: hex(raw.color2, hex(raw.color, '#33ff66')),
-			background: picture ? raw.background : '',
+			background: picture(raw.background),
+			mini: picture(raw.mini),
 			title: text(raw.title),
 			motd: text(raw.motd),
 		};
@@ -104,6 +107,45 @@ html.o2term .profile_header_actions .btn_medium:hover, html.o2term .btn_profile_
 html.o2term .profile_header_actions .btn_medium:hover span, html.o2term .btn_profile_action:hover span { color: #000 !important; }
 html.o2term textarea, html.o2term .commentthread_textarea { background: #000 !important; border: 1px solid ${c}88 !important; color: ${c} !important; }
 html.o2term ::selection { background: ${c}; color: #000; }
+`;
+	return css;
+}
+
+/**
+ * The same look on the mini profile, the card that opens when you point at someone: on web pages it is
+ * `.miniprofile_container`, in Steam itself `.miniProfile` (hashed name kept too). The card carries the classes
+ * `o2mini o2mini-<steamid>`; `html` and the doubled class make these rules win over the viewer's theme.
+ */
+export function miniCss(id: string, look: Look): string {
+	const c = look.color;
+	const d = look.color2;
+	const picture = look.mini || look.background;
+	const terminal = look.style === 'terminal';
+	if (!picture && !terminal) return '';
+
+	const root = `html .o2mini.o2mini-${id}`;
+	const both = (list: string) => list.split(',').map((s) => `${root} ${s.trim()}`).join(', ');
+	const card = `${root}.miniprofile_container, ${root}:not(.miniprofile_container) > div`;
+	const behind = picture ? `linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,.55)), url("${picture}") center / cover no-repeat #000` : '#02080f';
+
+	let css = `
+${card} { background: ${behind} !important; position: relative;${terminal ? ` border: 1px solid ${c} !important; box-shadow: 0 0 14px ${d}55 !important;` : ''} }
+${both('.miniprofile_nameplatecontainer, ._84ZaP76AcBk-, .miniProfileBackground, ._5YE4gQ-Aa54-, .miniProfileBackgroundBlur, .muiMo43G1Mg-, .miniProfileVideoBackgroundContainer')} { display: none !important; }
+${both('*')} { text-shadow: 0 1px 3px #000, 0 0 2px #000 !important; }
+${both('.miniprofile_playersection, .miniprofile_detailssection, .miniprofile_gamesection, .W9WrG6H-58k-, .miniProfileHeader, .UGtn0gSxtMk-, .miniProfileBottom, .IdfuZLuribQ-, .miniProfileGameContainer')} {
+	background: transparent !important; backdrop-filter: none !important; }
+`;
+	if (!terminal) return css;
+
+	css += `
+${both('*:not([class*="icon"]):not([class*="Icon"])')} { font-family: "Cascadia Mono", Consolas, "Courier New", monospace !important; }
+${both('.persona, .description .name, .yjHG9mbKfm4-, .W9WrG6H-58k- *')} { color: ${d} !important; }
+${both('[class*="friend_status"], .game_state, .game_name, .Ggu8D-7EzqA-, .hTquQzAOTec- *')} { color: ${c} !important; }
+${both('.description .xp')} { color: ${d} !important; }
+${both('.friendPlayerLevel')} { background: #000 !important; border: 1px solid ${c} !important; border-radius: 0 !important; color: ${d} !important; }
+${both('.friendPlayerLevelNum')} { color: ${d} !important; }
+${both('.playersection_avatar img')} { border: 2px solid ${c}; border-radius: 0 !important; }
+${both('.playersection_avatar_frame')} { display: none !important; }
 `;
 	return css;
 }

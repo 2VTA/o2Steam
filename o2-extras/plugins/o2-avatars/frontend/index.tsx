@@ -11,6 +11,8 @@
  * (every friend + yourself) and replace <img> / inline background images that use that hash.
  */
 
+import { cleanLooks, Look, LOOKS_URL, miniCss } from '../webkit/looks';
+
 declare const g_PopupManager: any;
 
 const REGISTRY_URL = 'https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/avatars.json';
@@ -32,6 +34,7 @@ const state = {
 	mapSignature: '',
 	mapChanged: false,
 	listeners: new Set<() => void>(),
+	looks: {} as Record<string, Look>,
 };
 
 const W = window as any;
@@ -170,6 +173,48 @@ function swapBackground(el: HTMLElement) {
 	}
 }
 
+// ---------------------------------------------------------------- mini profile (the card over a friend)
+
+const MINI = '.tJCpCo5r9dY-, .miniProfile';
+
+/** Whose card this is: React keeps the persona it was drawn from on one of the parents. */
+function cardOwner(card: Element): string {
+	const key = Object.keys(card).find((k) => k.startsWith('__reactFiber'));
+	let fiber: any = key ? (card as any)[key] : null;
+	// the persona sits on the component that draws the card, or on its children
+	const seen = [fiber?.child, fiber?.child?.child];
+	for (let i = 0; fiber && i < 30; i++, fiber = fiber.return) seen.push(fiber);
+	for (const node of seen) {
+		try {
+			const id = node?.memoizedProps?.persona?.m_steamid?.ConvertTo64BitString?.();
+			if (id) return id;
+		} catch {}
+	}
+	return '';
+}
+
+function dressCards(doc: Document) {
+	if (!Object.keys(state.looks).length) return;
+	doc.querySelectorAll<HTMLElement>(MINI).forEach((card) => {
+		const owner = cardOwner(card);
+		const look = owner ? state.looks[owner] : undefined;
+		const css = look ? miniCss(owner, look) : '';
+		// the same card element is reused when the mouse moves to another friend
+		const before = card.dataset.o2mini;
+		if (before && before !== owner) card.classList.remove('o2mini', `o2mini-${before}`);
+		if (!css) return void delete card.dataset.o2mini;
+		let style = doc.getElementById(`o2look-mini-${owner}`);
+		if (!style) {
+			style = doc.createElement('style');
+			style.id = `o2look-mini-${owner}`;
+			doc.head.appendChild(style);
+		}
+		if (style.textContent !== css) style.textContent = css;
+		card.dataset.o2mini = owner;
+		if (!card.classList.contains(`o2mini-${owner}`)) card.classList.add('o2mini', `o2mini-${owner}`);
+	});
+}
+
 function scan(root: ParentNode) {
 	if (!state.hashToUrl.size) return;
 	root.querySelectorAll?.('img').forEach((img) => swapImage(img as HTMLImageElement));
@@ -179,13 +224,14 @@ function scan(root: ParentNode) {
 const attached = new WeakSet<Document>();
 
 function attachDocument(doc: Document | undefined | null) {
-	// nothing to swap -> don't watch the page at all
-	if (!state.hashToUrl.size) return;
+	// nothing to swap and no looks -> don't watch the page at all
+	if (!state.hashToUrl.size && !Object.keys(state.looks).length) return;
 	if (!doc || attached.has(doc)) return;
 	if (!doc.documentElement) return;
 	attached.add(doc);
 
 	const observer = new MutationObserver((records) => {
+		dressCards(doc);
 		if (!state.hashToUrl.size) return;
 		for (const r of records) {
 			if (r.type === 'attributes') {
@@ -204,6 +250,7 @@ function attachDocument(doc: Document | undefined | null) {
 	});
 	observer.observe(doc.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
 	scan(doc);
+	dressCards(doc);
 }
 
 function attachPopup(popup: any) {
@@ -225,6 +272,7 @@ function rescanAll() {
 			if (doc?.body) {
 				attachDocument(doc);
 				scan(doc);
+				dressCards(doc);
 			}
 		}
 	} catch {}
@@ -249,6 +297,14 @@ async function refreshRegistry() {
 	rebuildHashMap();
 	rescanAll();
 	notify();
+}
+
+async function refreshLooks() {
+	try {
+		const res = await fetch(`${LOOKS_URL}?t=${Date.now()}`, { cache: 'no-store' });
+		if (res.ok) state.looks = cleanLooks(await res.json());
+	} catch {}
+	rescanAll();
 }
 
 // ---------------------------------------------------------------- settings panel (no JSX: Steam's React is used directly)
@@ -365,6 +421,8 @@ export default async function PluginMain() {
 
 	refreshRegistry();
 	setInterval(refreshRegistry, 10 * 60 * 1000);
+	refreshLooks();
+	setInterval(refreshLooks, 10 * 60 * 1000);
 	// friends load their personas a little after start, and people change avatars: look again now and
 	// then, but only touch the pages when the list of swapped avatars actually changed
 	setInterval(() => {

@@ -834,6 +834,38 @@ html.responsive .profile_groups.title_bar {
 	border: 1px solid var(--o2-fg) !important;
 }
 
+/* Steam's blurred wall of game covers is a picture behind .Login, so it is covered, not recoloured */
+.Login {
+	background: var(--o2-black) !important;
+}
+
+/* room for the frames: Steam cuts off whatever sticks out of the row */
+.UserChooser .UserList {
+	box-sizing: border-box;
+	padding-inline: 5px;
+}
+
+/* "+" is as big as the accounts and starts at the same height */
+.UserChooser .UserList .User.New {
+	flex-basis: 100px;
+}
+
+.UserChooser .UserList .User.New .Icon {
+	aspect-ratio: 1;
+	margin-block: 0 !important;
+}
+
+/* who is who without hovering: the persona name stays (the login name still only shows on hover) */
+.UserChooser .UserList .User .Name.Persona {
+	opacity: 1;
+	width: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: center;
+	font-size: 12px !important;
+}
+
 /* ---- toggles everywhere: square rail, block switch ----------------------------------------------- */
 .ToggleRail {
 	background: var(--o2-black) !important;
