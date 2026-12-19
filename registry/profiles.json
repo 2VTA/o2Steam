@@ -2,11 +2,18 @@
   "profiles": {
     "76561199796970849": {
       "style": "terminal",
-      "color": "#fb74d0",
-      "color2": "#ca2fb6",
+      "color": "#ffab5c",
+      "color2": "#ffa947",
       "title": "Doctorbread@o2steam.coms ",
       "motd": "MEGGY <3",
-      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199796970849-mxufblik.png"
+      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199796970849-mxufblik.png",
+      "bgX": 50,
+      "bgY": 50,
+      "bgZoom": 100,
+      "miniX": 50,
+      "miniY": 0,
+      "miniZoom": 100,
+      "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199796970849-mini-mxuh8wdh.gif"
     },
     "76561199822771173": {
       "style": "terminal",
