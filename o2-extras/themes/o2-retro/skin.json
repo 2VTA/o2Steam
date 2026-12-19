@@ -2,7 +2,7 @@
 	"name": "o2 Retro Terminal",
 	"description": "A CRT terminal look for Steam: phosphor colours, scanlines, glow, static, CRT corners, terminal fonts and a boot screen. Nothing is loaded from the internet.",
 	"author": "Ryder (o2cord)",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"github": {
 		"owner": "2VTA",
 		"repo_name": "o2-retro"

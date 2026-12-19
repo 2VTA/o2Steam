@@ -119,6 +119,8 @@
 		const sheets = Array.from(document.styleSheets).filter((sheet) => {
 			const owner = sheet.ownerNode;
 			if (owner && owner.id === STYLE_ID) return false;
+			// a profile look (Avatars & Profiles) keeps the colours its owner picked
+			if (owner && owner.id === "o2look-style") return false;
 			// the theme's own sheets are already in phosphor colours
 			if ((sheet.href || "").includes("millennium.host")) return false;
 			return true;
