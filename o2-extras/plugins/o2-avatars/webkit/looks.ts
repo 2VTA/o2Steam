@@ -14,6 +14,14 @@ export interface Look {
 	background: string;
 	/** Picture of the little hover card (mini profile); the background when empty. */
 	mini: string;
+	/** Which part of the background shows (0-100 across and down) and how far it is zoomed in (100-300). */
+	bgX: number;
+	bgY: number;
+	bgZoom: number;
+	/** The same for the picture of the mini profile. */
+	miniX: number;
+	miniY: number;
+	miniZoom: number;
 	title: string;
 	motd: string;
 }
@@ -24,6 +32,9 @@ const OWN = 'https://raw.githubusercontent.com/2VTA/o2Steam/';
 const text = (value: unknown) => (typeof value === 'string' ? value.replace(/[\u0000-\u001f]/g, ' ').slice(0, 90) : '');
 
 const hex = (value: unknown, other: string) => (typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : other);
+
+const num = (value: unknown, min: number, max: number, other: number) =>
+	typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : other;
 
 export function cleanLooks(json: any): Record<string, Look> {
 	const out: Record<string, Look> = {};
@@ -36,6 +47,12 @@ export function cleanLooks(json: any): Record<string, Look> {
 			color2: hex(raw.color2, hex(raw.color, '#33ff66')),
 			background: picture(raw.background),
 			mini: picture(raw.mini),
+			bgX: num(raw.bgX, 0, 100, 50),
+			bgY: num(raw.bgY, 0, 100, 50),
+			bgZoom: num(raw.bgZoom, 100, 300, 100),
+			miniX: num(raw.miniX, 0, 100, 50),
+			miniY: num(raw.miniY, 0, 100, 50),
+			miniZoom: num(raw.miniZoom, 100, 300, 100),
 			title: text(raw.title),
 			motd: text(raw.motd),
 		};
@@ -48,8 +65,21 @@ export function lookCss(look: Look): string {
 	const d = look.color2;
 	let css = '';
 	if (look.background) {
+		const at = `${look.bgX}% ${look.bgY}%`;
+		const layers = `linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.28)), url("${look.background}") ${at} / cover no-repeat`;
+		// zoomed in, the picture is its own layer behind the page, so that it can be scaled around the chosen spot
+		css +=
+			look.bgZoom > 100
+				? `
+html.o2look { background: #000 !important; }
+html.o2look::before { content: '' !important; display: block !important; position: fixed !important; inset: 0 !important; width: auto !important;
+	height: auto !important; z-index: -1 !important; opacity: 1 !important; pointer-events: none !important; animation: none !important;
+	background: ${layers} !important; transform: scale(${look.bgZoom / 100}) !important; transform-origin: ${at} !important; }
+`
+				: `
+html.o2look { background: ${layers} fixed #000 !important; }
+`;
 		css += `
-html.o2look { background: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.28)), url("${look.background}") center center / cover no-repeat fixed #000 !important; }
 html.o2look body, html.o2look .responsive_page_frame, html.o2look .responsive_page_content,
 html.o2look .responsive_page_template_content, html.o2look .responsive_page_content_overlay, html.o2look .profile_page, html.o2look .no_header { background: transparent !important; }
 html.o2look .profile_background_holder_content, html.o2look .profile_animated_background { display: none !important; }
@@ -126,10 +156,17 @@ export function miniCss(id: string, look: Look): string {
 	const root = `html .o2mini.o2mini-${id}`;
 	const both = (list: string) => list.split(',').map((s) => `${root} ${s.trim()}`).join(', ');
 	const card = `${root}.miniprofile_container, ${root}:not(.miniprofile_container) > div`;
-	const behind = picture ? `linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,.55)), url("${picture}") center / cover no-repeat #000` : '#02080f';
+	const at = `${look.miniX}% ${look.miniY}%`;
+	const layers = picture ? `linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,.55)), url("${picture}") ${at} / cover no-repeat` : '';
+	const zoomed = !!picture && look.miniZoom > 100;
+	const behind = !picture ? '#02080f' : zoomed ? '#000' : `${layers} #000`;
 
 	let css = `
 ${card} { background: ${behind} !important; position: relative;${terminal ? ` border: 1px solid ${c} !important; box-shadow: 0 0 14px ${d}55 !important;` : ''} }
+${zoomed ? `${card} { isolation: isolate; overflow: hidden !important; }
+${root}.miniprofile_container::before, ${root}:not(.miniprofile_container) > div::before { content: '' !important; display: block !important;
+	position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; z-index: -1 !important; pointer-events: none !important;
+	background: ${layers} !important; transform: scale(${look.miniZoom / 100}) !important; transform-origin: ${at} !important; }` : ''}
 ${both('.miniprofile_nameplatecontainer, ._84ZaP76AcBk-, .miniProfileBackground, ._5YE4gQ-Aa54-, .miniProfileBackgroundBlur, .muiMo43G1Mg-, .miniProfileVideoBackgroundContainer')} { display: none !important; }
 ${both('*')} { text-shadow: 0 1px 3px #000, 0 0 2px #000 !important; }
 ${both('.miniprofile_playersection, .miniprofile_detailssection, .miniprofile_gamesection, .W9WrG6H-58k-, .miniProfileHeader, .UGtn0gSxtMk-, .miniProfileBottom, .IdfuZLuribQ-, .miniProfileGameContainer')} {
