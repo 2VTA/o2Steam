@@ -20,15 +20,15 @@
       "color": "#565c05",
       "color2": "#eeff00",
       "title": "",
-      "motd": "",
-      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mxz3x8p6.jpg",
+      "motd": "رايدر زي اخويا",
+      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mxz6cab5.jpg",
       "bgX": 50,
       "bgY": 50,
       "bgZoom": 100,
       "miniX": 50,
       "miniY": 50,
       "miniZoom": 100,
-      "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mini-mxz3x8p6.jpg"
+      "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mini-mxz6cab5.jpg"
     }
   }
 }
