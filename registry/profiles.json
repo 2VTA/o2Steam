@@ -17,18 +17,18 @@
     },
     "76561199822771173": {
       "style": "terminal",
-      "color": "#fff266",
-      "color2": "#fff266",
-      "title": "ALOSH@o2steam.coms ",
-      "motd": "J <3",
-      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mxym6kgq.jpg",
+      "color": "#565c05",
+      "color2": "#eeff00",
+      "title": "",
+      "motd": "",
+      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mxz248el.jpg",
       "bgX": 50,
       "bgY": 50,
       "bgZoom": 100,
       "miniX": 50,
       "miniY": 50,
       "miniZoom": 100,
-      "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mini-mxym5x35.jpg"
+      "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mini-mxz248el.jpg"
     }
   }
 }
