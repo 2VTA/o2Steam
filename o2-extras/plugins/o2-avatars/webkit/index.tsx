@@ -56,7 +56,7 @@ async function load<T>(url: string, key: string, read: (json: any) => T, none: T
 /** The look of the profile on this page, if its owner has one. */
 async function dress() {
 	const owner = W.g_rgProfileData?.steamid;
-	if (!owner || !document.querySelector('.profile_header')) return;
+	if (!owner || !document.querySelector('.profile_header_content') || document.querySelector('.inventory_page, #tabcontent_inventory, .profile_small_header_bg')) return; // the full profile only, not inventory/other sub pages
 	const looks = await load(LOOKS_URL, LOOKS_KEY, cleanLooks, {});
 	if (looks[owner]) applyLook(looks[owner]);
 }

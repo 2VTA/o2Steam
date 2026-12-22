@@ -20,6 +20,7 @@ declare const g_FriendsUIApp: any;
 
 const W = window as any;
 const STORAGE_KEY = 'o2steam-friend-rules.v1';
+const LOG_KEY = 'o2steam-friend-rules.log.v1'; // the history lives on its own, so saving the rules can never wipe it
 const PRICE_KEY = 'o2steam-friend-rules.prices.v1';
 const STEAMID64_BASE = 76561197960265728n;
 const DAY = 24 * 60 * 60 * 1000;
@@ -59,6 +60,7 @@ interface LogEntry {
 	rule: string;
 	action: ActionId;
 	result: string;
+	facts?: string; // what was known about them when the decision was made
 }
 
 interface Saved {
@@ -127,15 +129,28 @@ function loadSaved() {
 				rules: Array.isArray(parsed.rules) ? parsed.rules.filter((r: any) => CONDITIONS.some((c) => c.id === r?.cond) && ACTIONS.some((a) => a.id === r?.action)) : DEFAULT_RULES,
 				pending: parsed.pending && typeof parsed.pending === 'object' ? parsed.pending : {},
 				history: parsed.history && typeof parsed.history === 'object' ? parsed.history : {},
-				log: Array.isArray(parsed.log) ? parsed.log.slice(0, 60) : [],
+				log: Array.isArray(parsed.log) ? parsed.log.slice(0, LOG_MAX) : [],
 			};
+			// one time: an accept rule is checked before the ignore/block ones, so a trusted person (e.g. a high level) is never turned away by a broader rule above it
+			if (!parsed.accepts_first) {
+				const rules = state.saved.rules;
+				state.saved.rules = [...rules.filter((r) => r.action === 'accept'), ...rules.filter((r) => r.action !== 'accept')];
+			}
+			(state.saved as any).accepts_first = true;
 		}
+	} catch {}
+	try {
+		const own = JSON.parse(localStorage.getItem(LOG_KEY) || 'null');
+		if (Array.isArray(own)) state.saved.log = own.slice(0, LOG_MAX);
 	} catch {}
 }
 
+const LOG_MAX = 200;
 function persist() {
 	try {
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved));
+		const { log, ...rest } = state.saved;
+		localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...rest, log: [] }));
+		localStorage.setItem(LOG_KEY, JSON.stringify(log));
 	} catch {}
 }
 
@@ -434,6 +449,12 @@ function describe(rule: Rule): string {
 	return CONDITIONS.find((c) => c.id === rule.cond)?.describe(rule.value) ?? rule.cond;
 }
 
+/** a short line of what Steam told us about this person, for the history */
+async function factsOf(p: Person): Promise<string> {
+	const [lvl, pr] = await Promise.all([p.level().catch(() => null), p.profile().catch(() => null)]);
+	return `level ${lvl ?? '?'}, profile ${pr?.privacy ?? '?'}${pr?.country ? ', ' + pr.country : ''}`;
+}
+
 async function decide(p: Person): Promise<Rule | null> {
 	for (const rule of state.saved.rules) {
 		if (!rule.on) continue;
@@ -460,7 +481,7 @@ async function act(p: Person, action: ActionId): Promise<string> {
 }
 
 function addLog(entry: LogEntry) {
-	state.saved.log = [entry, ...state.saved.log].slice(0, 60);
+	state.saved.log = [entry, ...state.saved.log].slice(0, LOG_MAX);
 	persist();
 	notify();
 }
@@ -530,9 +551,17 @@ async function tick() {
 			state.handled.add(id);
 			const p = new Person(id);
 			const rule = await decide(p);
-			if (!rule) continue;
+			const facts = await factsOf(p);
+			if (!rule) {
+				addLog({ t: Date.now(), name: p.name(), accountid: id, rule: 'no rule matched', action: 'none', result: 'left as is', facts });
+				continue;
+			}
+			// written BEFORE acting, so even a failure leaves a trace of which rule it was
+			addLog({ t: Date.now(), name: p.name(), accountid: id, rule: describe(rule), action: rule.action, result: 'working...', facts });
 			const result = await act(p, rule.action);
-			addLog({ t: Date.now(), name: p.name(), accountid: id, rule: describe(rule), action: rule.action, result });
+			state.saved.log[0] = { ...state.saved.log[0], result };
+			persist();
+			notify();
 		}
 	} finally {
 		state.busy = false;
@@ -739,7 +768,7 @@ function Panel() {
 					'div',
 					{ style: css.muted },
 					state.saved.log.map((l, i) =>
-						h('div', { key: i }, `${new Date(l.t).toLocaleString()} - ${l.name}: ${actionLabel(l.action)} (${l.rule}) - ${l.result}`),
+						h('div', { key: i }, `${new Date(l.t).toLocaleString()} - ${l.name}${l.facts ? ' [' + l.facts + ']' : ''}: ${actionLabel(l.action)} (${l.rule}) - ${l.result}`),
 					),
 			  )
 			: h('div', { style: css.muted }, 'Nothing handled yet.'),

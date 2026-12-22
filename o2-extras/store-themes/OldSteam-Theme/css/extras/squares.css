@@ -1,0 +1,44 @@
+/* OldSteam extras: little squares - corner studs on panels, square bullets on headings, a tile strip under the
+   top menu, grip squares on scrollbars, square checkboxes, square selection. Everything is optional in the theme config. */
+
+/* corner studs: four 3px maize squares drawn inside the panel (no extra elements, nothing moves) */
+html:not(.o2x) .panel, html:not(.o2x) .rightbox, html:not(.o2x) .group_summary, html:not(.o2x) .rightDetailsBlock,
+html:not(.o2x) .market_content_block, html:not(.o2x) .profile_customization, html:not(.o2x) .profile_rightcol,
+html:not(.o2x) .inventory_iteminfo, html:not(.o2x) .inventory_page_left, html:not(.o2x) .games_list_tabs_ctn,
+html:not(.o2x) .forum_area, html:not(.o2x) .commentthread_area, html:not(.o2x) .browseOptionsContainer,
+html:not(.o2x) .popup_block_new .popup_body, html:not(.o2x) .newmodal_content_border, html:not(.o2x) .apphub_Card, html:not(.o2x) .group_block{
+    background-image:
+        linear-gradient(var(--Maize), var(--Maize)), linear-gradient(var(--Maize), var(--Maize)),
+        linear-gradient(var(--Maize), var(--Maize)), linear-gradient(var(--Maize), var(--Maize)) !important;
+    background-size: 3px 3px, 3px 3px, 3px 3px, 3px 3px !important;
+    background-repeat: no-repeat !important;
+    background-position: 3px 3px, calc(100% - 3px) 3px, 3px calc(100% - 3px), calc(100% - 3px) calc(100% - 3px) !important;
+}
+
+/* square bullet in front of section titles */
+html:not(.o2x) .profile_customization_header::before, html:not(.o2x) .panelHeader::before, html:not(.o2x) .group_content_header::before,
+html:not(.o2x) .recent_game_header::before, html:not(.o2x) .commentthread_header::before, html:not(.o2x) .forum_list_name::before,
+html:not(.o2x) .market_content_block h1::before{
+    content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 7px 1px 0; background: var(--Maize);
+    box-shadow: 1px 1px 0 var(--BorderDark); vertical-align: middle;
+}
+
+/* a strip of alternating tiles under the top menu */
+html:not(.o2x) #global_header{
+    border-bottom: 5px solid transparent !important;
+    border-image: repeating-linear-gradient(90deg, var(--MaizeBG) 0 8px, var(--DarkGreenBG) 8px 16px) 1 !important;
+}
+
+/* thin dotted rules */
+html:not(.o2x) hr, html:not(.o2x) .hrule{ border: 0 !important; height: 3px !important; background: repeating-linear-gradient(90deg, var(--BorderBright) 0 3px, transparent 3px 7px) !important; }
+
+/* square list markers for plain page lists */
+html:not(.o2x) .forum_topic:hover, html:not(.o2x) .market_listing_row:hover, html:not(.o2x) .search_result_row:hover{
+    box-shadow: inset 4px 0 0 var(--Maize) !important;
+}
+
+/* checkboxes and radio look like little square switches */
+html:not(.o2x) input[type="checkbox"], html:not(.o2x) input[type="radio"]{ accent-color: var(--Maize); border-radius: 0; }
+
+/* colour of selected text */
+html:not(.o2x) ::selection{ background: var(--MaizeBG); color: #fff; }

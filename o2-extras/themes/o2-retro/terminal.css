@@ -977,3 +977,34 @@ html.responsive .profile_groups.title_bar {
 	color: var(--o2-fg);
 	text-shadow: 0 0 6px currentColor;
 }
+
+/* o2steam: the games of an inventory as a tall list on the LEFT, the items beside it, all centred (the page is made wider to fit both) */
+.pagecontent:has(#tabcontent_inventory){ margin-left: auto !important; margin-right: auto !important; float: none !important; }
+.pagecontent:has(#tabcontent_inventory), .pagecontent:has(#tabcontent_inventory) .maincontent{ width: 1200px !important; max-width: none !important; }
+#mainContents:has(> #tabcontent_inventory){ display: flex !important; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px; width: 1180px !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; }
+#mainContents:has(> #tabcontent_inventory) > :not(.tabitems_ctn):not(#tabcontent_inventory):not([id^=market_headertip]){ flex: 0 0 100% !important; order: -1; text-align: right; box-sizing: border-box; }
+#mainContents:has(> #tabcontent_inventory) > .tabitems_ctn{ flex: 0 0 240px; width: 240px !important; }
+#mainContents:has(> #tabcontent_inventory) > #tabcontent_inventory{ flex: 0 0 926px; width: 926px !important; }
+.games_list_tabs_ctn{ width: auto !important; }
+.games_list_tabs_ctn .games_list_tabs{ display: flex !important; flex-direction: column !important; width: auto !important; }
+.games_list_tabs .games_list_tab{ float: none !important; width: auto !important; display: flex !important; align-items: center; margin: 0 !important; box-sizing: border-box; }
+.games_list_tabs .games_list_tab_separator, .games_list_tabs .games_list_tab_row_separator{ display: none !important; }
+
+/* the item info panel of an inventory gets its own solid box (the page picture must not show through the text) */
+html:not(.o2x) .inventory_page_right, html:not(.o2x) .inventory_iteminfo, html:not(.o2x) [id^="iteminfo"], html:not(.o2x) .item_desc_content, html:not(.o2x) .item_desc_description, html:not(.o2x) .item_desc_descriptors, html:not(.o2x) .item_desc_game_info{ background-color: var(--o2-panel) !important; background-image: none !important; }
+html:not(.o2x) .inventory_iteminfo, html:not(.o2x) [id^="iteminfo"]{ border: 1px solid var(--o2-faint) !important; box-sizing: border-box; }
+
+/* the inventory page: no profile background picture behind the items, and the item info is a solid box above everything */
+html:not(.o2x) body.inventory_page .profile_background_holder_content, html:not(.o2x) body.inventory_page .profile_animated_background, html:not(.o2x) body.inventory_page .profile_background_image_content{ display: none !important; }
+html:not(.o2x) body.inventory_page, html:not(.o2x) body.inventory_page .responsive_page_template_content{ background-image: none !important; }
+html:not(.o2x) [id^="iteminfo"], html:not(.o2x) [id^="iteminfo"] *{ background-image: none; }
+html:not(.o2x) [id^="iteminfo"]{ background-color: var(--o2-panel) !important; position: relative; z-index: 2; }
+
+/* item pop-ups (the box that opens when the mouse is on an item of a profile, a trade, the market): a solid box, no picture behind the text */
+html:not(.o2x) .economy_item_hover, html:not(.o2x) .item_desc_content, html:not(.o2x) #hover_content, html:not(.o2x) .hover_box, html:not(.o2x) .market_hover_content, html:not(.o2x) [id^="hover_"]{ background-color: var(--o2-panel) !important; background-image: none !important; }
+html:not(.o2x) .economy_item_hover, html:not(.o2x) [id^="hover_"]{ border: 1px solid var(--o2-faint) !important; box-sizing: border-box; }
+
+/* the real item pop-up (profile, trade, market): .economyitem_hover - a solid box with a border */
+html:not(.o2x) .economyitem_hover, html:not(.o2x) .economyitem_hover_content, html:not(.o2x) .clienthoverpage_content{ background-color: var(--o2-panel) !important; background-image: none !important; }
+html:not(.o2x) .economyitem_hover{ border: 1px solid var(--o2-faint) !important; box-sizing: border-box; }
+html:not(.o2x) .economyitem_hover .item_desc_description, html:not(.o2x) .economyitem_hover .item_desc_descriptors{ color: var(--o2-fg) !important; }

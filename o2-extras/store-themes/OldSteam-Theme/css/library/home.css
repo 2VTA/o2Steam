@@ -1,0 +1,489 @@
+/* Disable tilt on hover =====================================================================*/
+.gk1GWMw9Zas- ._8yMpZzQWXLQ-:hover:not(.LhH5J207YUM-){
+    transform: rotateX(0deg) translateZ(0px);
+    box-shadow: none;
+    filter: brightness(1) contrast(1) saturate(1);
+}
+
+/* Disable zoom & shine =====================================================================*/
+.gk1GWMw9Zas- ._8yMpZzQWXLQ-:hover:not(.Portrait) img{
+    transform: scale(1) !important;
+    filter: brightness(1) contrast(1) saturate(1) !important;
+}
+
+.v5XBFr0lxVs-{
+    display: none;
+}
+
+/* Backgrounds  =====================================================================*/
+.J9iRIXU-3xs-{
+    background: var(--DarkGreenBG);
+}
+
+.txLryFC2Jig-{
+    background: var(--DarkGreenBG);
+}
+
+/* What's New Section =====================================================================*/
+
+._2pAbUZVnG9Q1TYOfdvFmtX{
+    margin-bottom: 5px;
+}
+
+._2pAbUZVnG9Q1TYOfdvFmtX ._1Y5_HA7TsAPMiqgp01e3Ci{
+    color: var(--OffWhite);
+    text-transform: none;
+    margin-right: 3px;
+    line-height: 28px;
+}
+
+._2GDwall-nk8- > .g94c1CBeTlQ-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    padding: 5px;
+    height: auto;
+}
+
+._2GDwall-nk8-.PVKbVi36BAc-{
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.mddqIlScOcI-{
+    color: var(--Label);
+}
+
+.uSTq2c5RP68- div.g94c1CBeTlQ-{
+    color: var(--OffWhite);
+}
+
+
+.MT95s3XfSEU-, .MT95s3XfSEU-:hover{
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+}
+
+.MT95s3XfSEU- ._28IqrZIgxpqkUQyhdaLDUN{
+    color: var(--OffWhite);
+}
+
+.MT95s3XfSEU-:hover ._28IqrZIgxpqkUQyhdaLDUN{
+    color: var(--Maize);
+}
+
+.pm7R4FXmyX8-{
+    padding: 2px 0 2px 2px;
+    width: 16px;
+    height: 16px;
+}
+
+.mWdALOLaxxc- .gqnK7zNeRhA-{
+    background: var(--LightGreenBG);
+    border: var(--Outset);
+    z-index: 10;
+}
+
+.MT95s3XfSEU-:hover .MT95s3XfSEU-{
+    filter: brightness(1);
+}
+
+.mWdALOLaxxc-.kf0RX4OzpYw- ._3WDDgKauxfw-{
+    transition: none;
+}
+
+.mWdALOLaxxc- .xfHcU-u2wr8-{
+    border-radius: 0%;
+}
+
+.mWdALOLaxxc-.kf0RX4OzpYw-:hover ._3tZX7A6YJ4s-{
+    background-color: rgba(145, 134, 60, .45)
+}
+
+.mWdALOLaxxc-.kf0RX4OzpYw- ._3tZX7A6YJ4s- ._3WDDgKauxfw-{
+    text-transform: none;
+}
+
+.mWdALOLaxxc-.kf0RX4OzpYw-:hover ._3tZX7A6YJ4s- ._3WDDgKauxfw-{
+    color: var(--Maize);
+}
+
+.mWdALOLaxxc-.kf0RX4OzpYw-:hover .MainImageContainer > img{
+    transform: scale(1);
+    filter: blur(0) brightness(1);
+}
+
+._2pAbUZVnG9Q1TYOfdvFmtX .nyk5sVqGJYg-{
+    margin: 4px;
+    height: 18px;
+    width: 18px;
+}
+
+._2pAbUZVnG9Q1TYOfdvFmtX .nyk5sVqGJYg- svg path{
+    stroke: var(--OffWhite);
+    fill: var(--OffWhite);
+    transition: none;
+}
+
+._2pAbUZVnG9Q1TYOfdvFmtX .nyk5sVqGJYg-:hover svg path{
+    stroke: var(--Maize);
+    fill: var(--Maize);
+}
+
+._2pAbUZVnG9Q1TYOfdvFmtX > div:has(.nyk5sVqGJYg-){
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+}
+
+._3-h3X6yhzvZ_wk1lbCIWqb ._1TMDJB6ciSNtEh04B3SmF8, ._3-h3X6yhzvZ_wk1lbCIWqb ._2qGnLK2G3sqjtqVgYl6phc{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    opacity: 1;
+    padding: 3px;
+}
+
+._3-h3X6yhzvZ_wk1lbCIWqb ._1TMDJB6ciSNtEh04B3SmF8:not(.Disabled):active, ._3-h3X6yhzvZ_wk1lbCIWqb ._2qGnLK2G3sqjtqVgYl6phc:not(.Disabled):active{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+._3-h3X6yhzvZ_wk1lbCIWqb ._1TMDJB6ciSNtEh04B3SmF8 polyline, ._3-h3X6yhzvZ_wk1lbCIWqb ._2qGnLK2G3sqjtqVgYl6phc polyline{
+    stroke: var(--OffWhite);
+    transform: translateX(40px);
+}
+
+._3-h3X6yhzvZ_wk1lbCIWqb ._1TMDJB6ciSNtEh04B3SmF8:not(.Disabled):hover polyline, ._3-h3X6yhzvZ_wk1lbCIWqb ._2qGnLK2G3sqjtqVgYl6phc:not(.Disabled):hover polyline{
+    stroke: var(--Maize);
+}
+
+._2-p7shAZYrRijpaTU9bAFR > div{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    box-shadow: none;
+    border-radius: 0%;
+}
+
+/* What's New Popup Settings =====================================================================*/
+._2JKpGzeAiwmBdY73bfRXz-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+}
+
+.DialogLabel._348eVNCbz9Y-{
+    color: var(--OffWhite);
+}
+
+._DialogInputContainer.wtTXmiMm6SE-{
+    border-radius: 0%;
+}
+
+._DialogInputContainer .libraryhomenewupdates_DialogSoftLabel{
+    color: var(--Label);
+}
+
+.oYFxuF7Y7I0- .PcHx83jY6OE-{
+    width: fit-content;
+    background: var(--GreenBG);
+    border: var(--Outset);
+    padding: 0 3px;
+}
+.oYFxuF7Y7I0- .PcHx83jY6OE-:not(:last-of-type){
+    margin-bottom: 6px;
+}
+
+
+.oYFxuF7Y7I0- .PcHx83jY6OE- .DialogToggle_Description{
+    color: var(--OffWhite);
+}
+
+.oYFxuF7Y7I0- .PcHx83jY6OE- .vMwG-2v2R2M-{
+    margin: 0 0 0 6px;
+    background-color: transparent !important;
+}
+
+.oYFxuF7Y7I0- .PcHx83jY6OE- .vMwG-2v2R2M- line{
+    stroke: var(--OffWhite);
+}
+
+.oYFxuF7Y7I0- .PcHx83jY6OE- .vMwG-2v2R2M-:hover line{
+    stroke: var(--Maize);
+}
+
+.EUt8deSGksM- ._DialogInputContainer{
+    border-top: none;
+    border-radius: 0%;
+}
+
+.EUt8deSGksM- .DialogToggleField{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+    border-bottom: none;
+    border-radius: 0%;
+    margin-bottom: 0;
+}
+
+._3jXWQl2Xun5nCqu_XZuWlx > div{
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+._3jXWQl2Xun5nCqu_XZuWlx .GKYwHIpJCXaWh3_8eEfAc{
+    border-radius: 0%;    
+    height: 16px;
+    top: 0;
+    left: 0;
+    border: var(--Inset);
+    background: var(--DarkGreenBG)
+}
+
+._3jXWQl2Xun5nCqu_XZuWlx .GKYwHIpJCXaWh3_8eEfAc.On{
+    background: var(--MaizeBG)
+}
+
+._3jXWQl2Xun5nCqu_XZuWlx ._2mW8B6npDIK23Ft0oWU46I.uWmbIq7PHJs-{
+    border-radius: 0%;
+    transition: none;
+    border: var(--Outset);
+    background: var(--GreenBG);
+}
+
+._3jXWQl2Xun5nCqu_XZuWlx ._2mW8B6npDIK23Ft0oWU46I.On{
+    border-radius: 0%;
+    transition: none;
+    border: var(--Outset);
+    background: var(--Maize);
+    transform: translateX(20px);
+}
+
+/* Shelves =====================================================================*/
+
+.-Jz-lDb1AVM-{
+    background: var(--DarkGreenBG);
+    text-transform: none;
+    box-shadow: none;
+}
+
+.Draggable.HoversEnabled:not(.i0TkrPh-zxI-):hover .k1IqZjunBi0-{
+    transform: translateZ(0);
+}
+
+.MhmN-N-2kUI- .XTpoZLWc4Qj5P6VF4s1_X{
+    transition: none;
+    background-color: var(--GreenBG);
+}
+
+.MhmN-N-2kUI-:hover .XTpoZLWc4Qj5P6VF4s1_X{
+    border: var(--Outset);
+}
+
+.MhmN-N-2kUI- .SVGIcon_ReadyToPlay circle{
+    stroke: var(--Maize);
+}
+
+.MhmN-N-2kUI- .SVGIcon_ReadyToPlay path{
+    fill: var(--Maize);
+}
+
+.v-diYmvQeTY- .k1lnPXZhBOg-{
+    text-transform: none;
+    color: var(--Label)
+}
+
+.DialogDropDown_CurrentDisplay{
+    color: var(--OffWhite);
+}
+
+.mT9IdiktM58- ._DialogInputContainer{
+    border: none !important;
+}
+
+.O5lPglDeCIk- .DialogDropDown{
+    border: var(--Outset) !important;
+    border-radius: 0;
+    background: var(--GreenBG) !important;
+}
+
+.O5lPglDeCIk- .DialogDropDown > div{
+    border-radius: none;
+    background: var(--GreenBG) !important;
+}
+
+.DesktopUI .Y-UitQZyw1I- > div, .DesktopUI .mT9IdiktM58-.DialogMenuPosition ._1tiuYeMmTc9DMG4mhgaQ5w._DialogInputContainer{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    box-shadow: none !important;
+}
+
+.DesktopUI .Y-UitQZyw1I- > div > div{
+    background: transparent !important;
+}
+
+.DesktopUI .Y-UitQZyw1I- > div > div:hover, .DesktopUI .mT9IdiktM58-.DialogMenuPosition > div > div:hover{
+    color: var(--Maize) !important;
+    background: transparent !important;
+}
+
+.MhmN-N-2kUI-.n3bD0p24obg-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+}
+
+.n3bD0p24obg- .v-diYmvQeTY- ._DialogInputContainer .DialogDropDown_CurrentDisplay{
+    border-radius: 0;
+    background: var(--GreenBG) !important;
+    color: var(--OffWhite);
+}
+
+.HlTPweqxIWg- .MhmN-N-2kUI-{
+    box-shadow: none;
+}
+
+button.DialogButton.Cv9FtVLp73o-::before{
+    box-shadow: none;
+}
+
+/* Game Cards =====================================================================*/
+.v5XBFr0lxVs-{
+    box-shadow: none;
+}
+
+.gk1GWMw9Zas- ._8yMpZzQWXLQ-.Portrait{
+    border: var(--Inset);
+    box-shadow: none;
+}
+
+.gk1GWMw9Zas- ._8yMpZzQWXLQ-.LhH5J207YUM-{
+    box-shadow: none;
+}
+
+.u3hyiCLBqlw- .LhH5J207YUM-{
+    border: var(--Inset);
+    border-bottom: none;
+}
+
+.snjJF49ONH4-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    filter: blur(0);
+}
+
+.snjJF49ONH4- > img{
+    display: none;
+}
+
+.tl3IX5nnQlU- > .mMY4RL6XOF8- > div{
+    color: var(--OffWhite);
+}
+
+.mD402PM9LNI-{
+    text-transform: none;
+}
+
+.gk1GWMw9Zas- .etfNssUOoWY-{
+    border: var(--Outset);
+    border-radius: 0%;
+    background-color: var(--GreenBG);
+    transition: none;
+    transform: translateY(-3px);
+    box-shadow: none;
+}
+
+.syOmqQrP1-0-.PlayMusic:not(.Disabled), .syOmqQrP1-0-.DownloadArrow:not(.Disabled){
+    background: var(--LightGreenBG);
+    box-shadow: none;
+    border-radius: 0%;
+    border: var(--Outset);
+}
+
+.gk1GWMw9Zas- .syOmqQrP1-0-.PlayMusic:not(.Disabled):hover, .gk1GWMw9Zas- .syOmqQrP1-0-.DownloadArrow:not(.Disabled):not(.PlayMusic):hover{
+    background: var(--LightGreenBG);
+}
+
+.syOmqQrP1-0-.PlayMusic:not(.Disabled) svg, .syOmqQrP1-0-.DownloadArrow:not(.Disabled) svg{
+    fill: var(--OffWhite);
+    transition: none;
+}
+
+.gk1GWMw9Zas- .syOmqQrP1-0-.PlayMusic:not(.Disabled):hover svg{
+    fill: var(--Maize);
+    transform: scale(1);
+}
+
+.gk1GWMw9Zas- .syOmqQrP1-0-.DownloadArrow:not(.Disabled):not(.PlayMusic):hover svg{
+    color: var(--Maize);
+    transform: scale(0.9);
+}
+
+/* Card Hover Popout =====================================================================*/
+.Gh-km6u37dw-{
+    background-color: var(--GreenBG);
+    box-shadow: none;
+    border: var(--Outset);
+}
+.t81phix-TZ0-{
+    opacity: 1;
+    filter: blur(0);
+}
+
+.t81phix-TZ0- img{
+    opacity: 0 !important;
+}
+
+.wieGsEZogFA-, .aX1gXX4CTdU- {
+    -webkit-mask-image: none;
+    mask-image: none;
+    background-color: transparent !important;
+    margin: 0 6px;
+}
+
+.PjuITIqHhZs- .UW02jJULOQ8-{
+    text-transform: none;
+}
+
+.f8-kRcMQZDY-{
+    text-shadow: none;
+}
+
+.UW02jJULOQ8-{
+    padding-top: 15px;
+}
+
+.PjuITIqHhZs- > div{
+    color: var(--Label);
+}
+
+/* Murder copies of in family when hovering a game in home */
+.T22rEp1mxQc-{
+    display: none;
+}
+
+.WQSNLMBAcS4-{
+    background: transparent;
+}
+
+.WQSNLMBAcS4- .re4ohiPMGBM- .LgJvkcFO7Kg-, .Tw8K34-7yGg- .Er81fys5UqI-{
+    background: var(--Maize);
+    box-shadow: none;
+}
+
+.WQSNLMBAcS4- .re4ohiPMGBM- .DsTCiJcfutU-{
+    color: var(--Maize);
+}
+
+/* Game Dragging */
+._0lDNOjqDiYY- .UFY-KpUxpp8-{
+    outline: 3px solid var(--Maize);
+    outline-offset: -5px;
+    border: 2px solid transparent;
+    border-radius: 0%;
+}
+
+._1Ve-Oi9TvTI- .UFY-KpUxpp8-{
+    background: none;
+    outline: 5px solid var(--Maize);
+    outline-offset: -7px;
+    border: 2px solid transparent;
+}
+
+.vCABuZZQPqU- .qDwqSH0fCOLM4QlMqiNv .PSvXGTn6QmY-{
+    box-shadow: none;
+}

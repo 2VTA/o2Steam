@@ -1,0 +1,280 @@
+/* OldSteam: the classic community pages (discussions, profiles, groups,
+   inventory, workshop items, guides, search). */
+body.DesktopUI, .DesktopUI body, .DesktopUI .responsive_page_content, .DesktopUI .apphub_background,
+.DesktopUI .profile_page .profile_header_bg_texture, .DesktopUI .responsive_page_template_content{
+    background-color: var(--DarkGreenBG) !important;
+    background-image: none !important;
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+.DesktopUI #global_header{
+    background: var(--GreenBG) !important;
+    border-bottom: var(--Outset);
+    box-shadow: none !important;
+}
+.DesktopUI #global_header .menuitem{ color: var(--OffWhite) !important; }
+.DesktopUI #global_header .menuitem:hover, .DesktopUI #global_header .menuitem.active{ color: var(--Maize) !important; border-color: var(--Maize) !important; }
+
+.DesktopUI .apphub_Card,
+.DesktopUI .forum_area,
+.DesktopUI .forum_newtopic_box,
+.DesktopUI .commentthread_area,
+.DesktopUI .forum_op,
+.DesktopUI .profile_customization,
+.DesktopUI .profile_leftcol .profile_customization,
+.DesktopUI .profile_rightcol,
+.DesktopUI .rightbox,
+.DesktopUI .group_summary,
+.DesktopUI .panel,
+.DesktopUI .rightDetailsBlock,
+.DesktopUI .workshopItemControls,
+.DesktopUI .workshopItemDescription,
+.DesktopUI .guideTopContent,
+.DesktopUI .sharedfile_comments,
+.DesktopUI .inventory_iteminfo,
+.DesktopUI .inventory_page_left,
+.DesktopUI .market_content_block,
+.DesktopUI .market_listing_table_header,
+.DesktopUI .browseOptionsContainer,
+.DesktopUI .search_results_count,
+.DesktopUI .breadcrumbs_ctn,
+.DesktopUI .games_list_row,
+.DesktopUI .friend_block_v2,
+.DesktopUI .group_block,
+.DesktopUI .badge_row_inner,
+.DesktopUI .discussion_search_ctn{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.DesktopUI .forum_topic,
+.DesktopUI .commentthread_comment,
+.DesktopUI .market_listing_row,
+.DesktopUI .search_result_row,
+.DesktopUI .inviteRow,
+.DesktopUI .commentnotification{
+    background: var(--DarkGreenBG) !important;
+    border: var(--Inset) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.DesktopUI .forum_topic:hover,
+.DesktopUI .commentthread_comment:hover,
+.DesktopUI .market_listing_row:hover,
+.DesktopUI .search_result_row:hover,
+.DesktopUI .inviteRow:hover,
+.DesktopUI .commentnotification:hover{
+    background: var(--LightGreenBG) !important;
+}
+.DesktopUI .btn_darkblue_white_innerfade,
+.DesktopUI .btn_green_white_innerfade,
+.DesktopUI .btn_grey_white_innerfade,
+.DesktopUI .btn_blue_white_innerfade,
+.DesktopUI .btn_darkred_white_innerfade,
+.DesktopUI .btn_grey_black,
+.DesktopUI .btn_profile_action,
+.DesktopUI .btnv6_blue_hoverfade,
+.DesktopUI .btnv6_green_white_innerfade,
+.DesktopUI .btnv6_lightblue_blue,
+.DesktopUI .btnv6_grey_black,
+.DesktopUI .pagebtn,
+.DesktopUI .forum_paging .forum_paging_pagelink,
+.DesktopUI .apphub_sectionTab,
+.DesktopUI .sectionTabs .tab,
+.DesktopUI .games_list_tab,
+.DesktopUI .store_header_btn_gray{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    color: var(--OffWhite) !important;
+}
+.DesktopUI .btn_darkblue_white_innerfade > span,
+.DesktopUI .btn_green_white_innerfade > span,
+.DesktopUI .btn_grey_white_innerfade > span,
+.DesktopUI .btn_blue_white_innerfade > span,
+.DesktopUI .btn_darkred_white_innerfade > span,
+.DesktopUI .btn_grey_black > span,
+.DesktopUI .btn_profile_action > span,
+.DesktopUI .btnv6_blue_hoverfade > span,
+.DesktopUI .btnv6_green_white_innerfade > span,
+.DesktopUI .btnv6_lightblue_blue > span,
+.DesktopUI .btnv6_grey_black > span,
+.DesktopUI .pagebtn > span,
+.DesktopUI .forum_paging .forum_paging_pagelink > span,
+.DesktopUI .apphub_sectionTab > span,
+.DesktopUI .sectionTabs .tab > span,
+.DesktopUI .games_list_tab > span,
+.DesktopUI .store_header_btn_gray > span, .DesktopUI .apphub_sectionTab > span,
+.DesktopUI .sectionTabs .tab > span{
+    background: transparent !important;
+    color: inherit !important;
+    border-radius: 0 !important;
+}
+.DesktopUI .btn_darkblue_white_innerfade:hover,
+.DesktopUI .btn_green_white_innerfade:hover,
+.DesktopUI .btn_grey_white_innerfade:hover,
+.DesktopUI .btn_blue_white_innerfade:hover,
+.DesktopUI .btn_darkred_white_innerfade:hover,
+.DesktopUI .btn_grey_black:hover,
+.DesktopUI .btn_profile_action:hover,
+.DesktopUI .btnv6_blue_hoverfade:hover,
+.DesktopUI .btnv6_green_white_innerfade:hover,
+.DesktopUI .btnv6_lightblue_blue:hover,
+.DesktopUI .btnv6_grey_black:hover,
+.DesktopUI .pagebtn:hover,
+.DesktopUI .forum_paging .forum_paging_pagelink:hover,
+.DesktopUI .apphub_sectionTab:hover,
+.DesktopUI .sectionTabs .tab:hover,
+.DesktopUI .games_list_tab:hover,
+.DesktopUI .store_header_btn_gray:hover{ color: var(--Maize) !important; }
+.DesktopUI .btn_darkblue_white_innerfade:active,
+.DesktopUI .btn_green_white_innerfade:active,
+.DesktopUI .btn_grey_white_innerfade:active,
+.DesktopUI .btn_blue_white_innerfade:active,
+.DesktopUI .btn_darkred_white_innerfade:active,
+.DesktopUI .btn_grey_black:active,
+.DesktopUI .btn_profile_action:active,
+.DesktopUI .btnv6_blue_hoverfade:active,
+.DesktopUI .btnv6_green_white_innerfade:active,
+.DesktopUI .btnv6_lightblue_blue:active,
+.DesktopUI .btnv6_grey_black:active,
+.DesktopUI .pagebtn:active,
+.DesktopUI .forum_paging .forum_paging_pagelink:active,
+.DesktopUI .apphub_sectionTab:active,
+.DesktopUI .sectionTabs .tab:active,
+.DesktopUI .games_list_tab:active,
+.DesktopUI .store_header_btn_gray:active, .DesktopUI .apphub_sectionTab.active, .DesktopUI .sectionTabs .tab.active, .DesktopUI .games_list_tab.active{
+    background: var(--DarkGreenBG) !important;
+    border: var(--Inset) !important;
+    color: var(--Maize) !important;
+}
+.DesktopUI input[type="text"],
+.DesktopUI input[type="search"],
+.DesktopUI input[type="password"],
+.DesktopUI input[type="email"],
+.DesktopUI textarea,
+.DesktopUI select,
+.DesktopUI .gray_bevel,
+.DesktopUI .dselect_container .trigger,
+.DesktopUI .searchbox,
+.DesktopUI .commentthread_textarea,
+.DesktopUI .forumtopic_reply_textarea{
+    background: var(--DarkGreenBG) !important;
+    border: var(--Inset) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--OffWhite) !important;
+}
+.DesktopUI .popup_block_new .popup_body,
+.DesktopUI .popup_menu,
+.DesktopUI .dropcontainer,
+.DesktopUI .newmodal,
+.DesktopUI .newmodal_content_border,
+.DesktopUI .newmodal_content,
+.DesktopUI .newmodal_header,
+.DesktopUI .miniprofile_hover,
+.DesktopUI #global_header .popup_block_new .popup_body{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--OffWhite);
+}
+.DesktopUI .apphub_AppName, .DesktopUI .forum_list_name, .DesktopUI .profile_customization_header,
+.DesktopUI .workshopItemTitle, .DesktopUI .rightDetailsBlock .workshopItemTitle, .DesktopUI .panelHeader{
+    color: var(--Maize) !important;
+    text-shadow: none !important;
+}
+.DesktopUI .apphub_Card img, .DesktopUI .playerAvatar, .DesktopUI .playerAvatar img,
+.DesktopUI .commentthread_comment_avatar, .DesktopUI .commentthread_comment_avatar img, .DesktopUI .workshopItem{
+    border-radius: 0 !important;
+}
+.DesktopUI ::-webkit-scrollbar{ width: 14px; background: var(--DarkGreenBG); }
+.DesktopUI ::-webkit-scrollbar-thumb{ background: var(--GreenBG); border: var(--Outset); border-radius: 0; }
+.DesktopUI #global_header .content, .DesktopUI #footer, .DesktopUI #global_footer{
+    background: transparent !important;
+}
+
+/* Group pages */
+.DesktopUI .grouppage_content_area, .DesktopUI .grouppage_content_area.blue_background{
+    background: var(--DarkGreenBG) !important;
+}
+.DesktopUI .group_tab{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    border-radius: 0 !important;
+    color: var(--OffWhite) !important;
+}
+.DesktopUI .group_tab:hover{ color: var(--Maize) !important; }
+.DesktopUI .group_tab.active{
+    background: var(--DarkGreenBG) !important;
+    border: var(--Inset) !important;
+    color: var(--Maize) !important;
+}
+.DesktopUI .group_tabs{ border-color: var(--BorderBright) !important; }
+.DesktopUI .group_content.group_summary, .DesktopUI .group_content.group_announcements,
+.DesktopUI .group_content.group_overview_discussions, .DesktopUI .group_content.group_comments{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    box-shadow: none !important;
+}
+.DesktopUI .group_content_header, .DesktopUI .group_overview_announcement a,
+.DesktopUI .group_content_header_viewmore a{
+    color: var(--Maize) !important;
+}
+
+/* Page links that Steam paints blue */
+.DesktopUI a.whiteLink:hover, .DesktopUI .responsive_page_template_content a:hover{
+    color: var(--Maize) !important;
+}
+
+/* o2steam: the games of an inventory as a tall list on the LEFT, the items beside it, all centred (the page is made wider to fit both) */
+.pagecontent:has(#tabcontent_inventory){ margin-left: auto !important; margin-right: auto !important; float: none !important; }
+.pagecontent:has(#tabcontent_inventory), .pagecontent:has(#tabcontent_inventory) .maincontent{ width: 1200px !important; max-width: none !important; }
+#mainContents:has(> #tabcontent_inventory){ display: flex !important; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px; width: 1180px !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; }
+#mainContents:has(> #tabcontent_inventory) > :not(.tabitems_ctn):not(#tabcontent_inventory):not([id^=market_headertip]){ flex: 0 0 100% !important; order: -1; text-align: right; box-sizing: border-box; }
+#mainContents:has(> #tabcontent_inventory) > .tabitems_ctn{ flex: 0 0 240px; width: 240px !important; }
+#mainContents:has(> #tabcontent_inventory) > #tabcontent_inventory{ flex: 0 0 926px; width: 926px !important; }
+.games_list_tabs_ctn{ width: auto !important; }
+.games_list_tabs_ctn .games_list_tabs{ display: flex !important; flex-direction: column !important; width: auto !important; }
+.games_list_tabs .games_list_tab{ float: none !important; width: auto !important; display: flex !important; align-items: center; margin: 0 !important; box-sizing: border-box; }
+.games_list_tabs .games_list_tab_separator, .games_list_tabs .games_list_tab_row_separator{ display: none !important; }
+
+/* OldSteam colours for the inventory (it was modern navy) */
+html:not(.o2x) .games_list_tabs_ctn, html:not(.o2x) .games_list_tabs_ctn .games_list_tabs{ background: var(--GreenBG) !important; border: var(--Outset) !important; border-radius: 0 !important; box-shadow: none !important; }
+html:not(.o2x) .games_list_tabs .games_list_tab{ background: var(--GreenBG) !important; border-bottom: 1px solid var(--DarkGreenBG) !important; color: var(--OffWhite) !important; }
+html:not(.o2x) .games_list_tabs .games_list_tab:hover{ background: var(--LightGreenBG) !important; color: var(--Maize) !important; }
+html:not(.o2x) .games_list_tabs .games_list_tab.active{ background: var(--DarkGreenBG) !important; border: var(--Inset) !important; color: var(--Maize) !important; }
+html:not(.o2x) .inventory_page, html:not(.o2x) #tabcontent_inventory, html:not(.o2x) .inventory_ctn{ background: var(--DarkGreenBG) !important; }
+html:not(.o2x) .itemHolder{ background: var(--GreenBG) !important; border: var(--Inset) !important; }
+html:not(.o2x) .inventory_page_right, html:not(.o2x) .item_desc_content, html:not(.o2x) .inventory_iteminfo{ background: var(--GreenBG) !important; border: var(--Outset) !important; border-radius: 0 !important; }
+html:not(.o2x) .filter_ctn, html:not(.o2x) .filter_ctn *{ color: var(--OffWhite); }
+html:not(.o2x) .item_desc_description, html:not(.o2x) .item_desc_game_info{ color: var(--OffWhite) !important; }
+/* the "Search within listings" bar: readable text on the green */
+html:not(.o2x) .filter_ctn{ color: var(--OffWhite) !important; }
+html:not(.o2x) .filter_ctn input[type="text"], html:not(.o2x) #filter_control{ background: var(--DarkGreenBG) !important; border: var(--Inset) !important; border-radius: 0 !important; color: var(--OffWhite) !important; box-shadow: none !important; }
+html:not(.o2x) .filter_ctn input::placeholder, html:not(.o2x) #filter_control::placeholder{ color: var(--Label) !important; opacity: 1 !important; }
+html:not(.o2x) .filter_ctn .filter_control_ctn, html:not(.o2x) .filter_ctn .filter_tag_button_ctn{ color: var(--OffWhite) !important; }
+html:not(.o2x) .filter_ctn button, html:not(.o2x) .filter_ctn .btn_small{ background: var(--GreenBG) !important; border: var(--Outset) !important; border-radius: 0 !important; color: var(--OffWhite) !important; }
+html:not(.o2x) .filter_ctn button:hover{ color: var(--Maize) !important; }
+
+/* the item info panel: solid green box, the page picture must not show through the text */
+html:not(.o2x) .inventory_page_right, html:not(.o2x) .inventory_iteminfo, html:not(.o2x) [id^="iteminfo"], html:not(.o2x) .item_desc_content, html:not(.o2x) .item_desc_description, html:not(.o2x) .item_desc_descriptors, html:not(.o2x) .item_desc_game_info{ background-color: var(--GreenBG) !important; background-image: none !important; }
+html:not(.o2x) .inventory_iteminfo, html:not(.o2x) [id^="iteminfo"]{ border: var(--Outset) !important; box-sizing: border-box; }
+
+/* the inventory page: no profile background picture behind the items, and the item info is a solid box above everything */
+html:not(.o2x) body.inventory_page .profile_background_holder_content, html:not(.o2x) body.inventory_page .profile_animated_background, html:not(.o2x) body.inventory_page .profile_background_image_content{ display: none !important; }
+html:not(.o2x) body.inventory_page, html:not(.o2x) body.inventory_page .responsive_page_template_content{ background-image: none !important; }
+html:not(.o2x) [id^="iteminfo"], html:not(.o2x) [id^="iteminfo"] *{ background-image: none; }
+html:not(.o2x) [id^="iteminfo"]{ background-color: var(--GreenBG) !important; position: relative; z-index: 2; }
+
+/* item pop-ups (the box that opens when the mouse is on an item of a profile, a trade, the market): a solid box, no picture behind the text */
+html:not(.o2x) .economy_item_hover, html:not(.o2x) .item_desc_content, html:not(.o2x) #hover_content, html:not(.o2x) .hover_box, html:not(.o2x) .market_hover_content, html:not(.o2x) [id^="hover_"]{ background-color: var(--GreenBG) !important; background-image: none !important; }
+html:not(.o2x) .economy_item_hover, html:not(.o2x) [id^="hover_"]{ border: var(--Outset) !important; box-sizing: border-box; }
+
+/* the real item pop-up (profile, trade, market): .economyitem_hover - a solid box with a border */
+html:not(.o2x) .economyitem_hover, html:not(.o2x) .economyitem_hover_content, html:not(.o2x) .clienthoverpage_content{ background-color: var(--GreenBG) !important; background-image: none !important; }
+html:not(.o2x) .economyitem_hover{ border: var(--Outset) !important; box-sizing: border-box; }
+html:not(.o2x) .economyitem_hover .item_desc_description, html:not(.o2x) .economyitem_hover .item_desc_descriptors{ color: var(--OffWhite) !important; }

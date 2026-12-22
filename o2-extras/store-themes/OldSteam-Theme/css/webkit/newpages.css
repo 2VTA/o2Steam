@@ -1,0 +1,263 @@
+/* OldSteam: Market, Workshop and every other new-style Steam page. They take
+   all their colours from these variables. */
+:root{
+    --color-greyneutral-1: #343b2e !important;
+    --color-greyneutral-2: #3e4637 !important;
+    --color-greyneutral-3: #454f3d !important;
+    --color-greyneutral-4: #4a5541 !important;
+    --color-greyneutral-5: #4c5844 !important;
+    --color-greyneutral-6: #505d47 !important;
+    --color-greyneutral-7: #5a6a50 !important;
+    --color-greyneutral-8: #606f55 !important;
+    --color-greyneutral-9: #6a725f !important;
+    --color-greyneutral-10: #758666 !important;
+    --color-greyneutral-11: #a0aa95 !important;
+    --color-greyneutral-12: #d8ded3 !important;
+    --color-slate-1: #343b2e !important;
+    --color-slate-2: #3e4637 !important;
+    --color-slate-3: #454f3d !important;
+    --color-slate-4: #4a5541 !important;
+    --color-slate-5: #4c5844 !important;
+    --color-slate-6: #505d47 !important;
+    --color-slate-7: #5a6a50 !important;
+    --color-slate-8: #606f55 !important;
+    --color-slate-9: #6a725f !important;
+    --color-slate-10: #758666 !important;
+    --color-slate-11: #a0aa95 !important;
+    --color-slate-12: #d8ded3 !important;
+    --color-mauve-1: #343b2e !important;
+    --color-mauve-2: #3e4637 !important;
+    --color-mauve-3: #454f3d !important;
+    --color-mauve-4: #4a5541 !important;
+    --color-mauve-5: #4c5844 !important;
+    --color-mauve-6: #505d47 !important;
+    --color-mauve-7: #5a6a50 !important;
+    --color-mauve-8: #606f55 !important;
+    --color-mauve-9: #6a725f !important;
+    --color-mauve-10: #758666 !important;
+    --color-mauve-11: #a0aa95 !important;
+    --color-mauve-12: #d8ded3 !important;
+    --color-sage-1: #343b2e !important;
+    --color-sage-2: #3e4637 !important;
+    --color-sage-3: #454f3d !important;
+    --color-sage-4: #4a5541 !important;
+    --color-sage-5: #4c5844 !important;
+    --color-sage-6: #505d47 !important;
+    --color-sage-7: #5a6a50 !important;
+    --color-sage-8: #606f55 !important;
+    --color-sage-9: #6a725f !important;
+    --color-sage-10: #758666 !important;
+    --color-sage-11: #a0aa95 !important;
+    --color-sage-12: #d8ded3 !important;
+    --color-olive-1: #343b2e !important;
+    --color-olive-2: #3e4637 !important;
+    --color-olive-3: #454f3d !important;
+    --color-olive-4: #4a5541 !important;
+    --color-olive-5: #4c5844 !important;
+    --color-olive-6: #505d47 !important;
+    --color-olive-7: #5a6a50 !important;
+    --color-olive-8: #606f55 !important;
+    --color-olive-9: #6a725f !important;
+    --color-olive-10: #758666 !important;
+    --color-olive-11: #a0aa95 !important;
+    --color-olive-12: #d8ded3 !important;
+    --color-sand-1: #343b2e !important;
+    --color-sand-2: #3e4637 !important;
+    --color-sand-3: #454f3d !important;
+    --color-sand-4: #4a5541 !important;
+    --color-sand-5: #4c5844 !important;
+    --color-sand-6: #505d47 !important;
+    --color-sand-7: #5a6a50 !important;
+    --color-sand-8: #606f55 !important;
+    --color-sand-9: #6a725f !important;
+    --color-sand-10: #758666 !important;
+    --color-sand-11: #a0aa95 !important;
+    --color-sand-12: #d8ded3 !important;
+    --color-blue-1: #3e4637 !important;
+    --color-blue-2: #46492f !important;
+    --color-blue-3: #535130 !important;
+    --color-blue-4: #605a33 !important;
+    --color-blue-5: #6d6435 !important;
+    --color-blue-6: #7d7237 !important;
+    --color-blue-7: #91863c !important;
+    --color-blue-8: #a89c46 !important;
+    --color-blue-9: #91863c !important;
+    --color-blue-10: #a39742 !important;
+    --color-blue-11: #d4c660 !important;
+    --color-blue-12: #f0eac4 !important;
+    --color-sky-1: #3e4637 !important;
+    --color-sky-2: #46492f !important;
+    --color-sky-3: #535130 !important;
+    --color-sky-4: #605a33 !important;
+    --color-sky-5: #6d6435 !important;
+    --color-sky-6: #7d7237 !important;
+    --color-sky-7: #91863c !important;
+    --color-sky-8: #a89c46 !important;
+    --color-sky-9: #91863c !important;
+    --color-sky-10: #a39742 !important;
+    --color-sky-11: #d4c660 !important;
+    --color-sky-12: #f0eac4 !important;
+    --color-cyan-1: #3e4637 !important;
+    --color-cyan-2: #46492f !important;
+    --color-cyan-3: #535130 !important;
+    --color-cyan-4: #605a33 !important;
+    --color-cyan-5: #6d6435 !important;
+    --color-cyan-6: #7d7237 !important;
+    --color-cyan-7: #91863c !important;
+    --color-cyan-8: #a89c46 !important;
+    --color-cyan-9: #91863c !important;
+    --color-cyan-10: #a39742 !important;
+    --color-cyan-11: #d4c660 !important;
+    --color-cyan-12: #f0eac4 !important;
+    --color-indigo-1: #3e4637 !important;
+    --color-indigo-2: #46492f !important;
+    --color-indigo-3: #535130 !important;
+    --color-indigo-4: #605a33 !important;
+    --color-indigo-5: #6d6435 !important;
+    --color-indigo-6: #7d7237 !important;
+    --color-indigo-7: #91863c !important;
+    --color-indigo-8: #a89c46 !important;
+    --color-indigo-9: #91863c !important;
+    --color-indigo-10: #a39742 !important;
+    --color-indigo-11: #d4c660 !important;
+    --color-indigo-12: #f0eac4 !important;
+    --color-iris-1: #3e4637 !important;
+    --color-iris-2: #46492f !important;
+    --color-iris-3: #535130 !important;
+    --color-iris-4: #605a33 !important;
+    --color-iris-5: #6d6435 !important;
+    --color-iris-6: #7d7237 !important;
+    --color-iris-7: #91863c !important;
+    --color-iris-8: #a89c46 !important;
+    --color-iris-9: #91863c !important;
+    --color-iris-10: #a39742 !important;
+    --color-iris-11: #d4c660 !important;
+    --color-iris-12: #f0eac4 !important;
+    --color-valveonly-1: #3e4637 !important;
+    --color-valveonly-2: #46492f !important;
+    --color-valveonly-3: #535130 !important;
+    --color-valveonly-4: #605a33 !important;
+    --color-valveonly-5: #6d6435 !important;
+    --color-valveonly-6: #7d7237 !important;
+    --color-valveonly-7: #91863c !important;
+    --color-valveonly-8: #a89c46 !important;
+    --color-valveonly-9: #91863c !important;
+    --color-valveonly-10: #a39742 !important;
+    --color-valveonly-11: #d4c660 !important;
+    --color-valveonly-12: #f0eac4 !important;
+    --color-storegreen-1: #38412c !important;
+    --color-storegreen-2: #404b31 !important;
+    --color-storegreen-3: #495637 !important;
+    --color-storegreen-4: #52623d !important;
+    --color-storegreen-5: #5c6e43 !important;
+    --color-storegreen-6: #67794a !important;
+    --color-storegreen-7: #758a53 !important;
+    --color-storegreen-8: #869d5f !important;
+    --color-storegreen-9: #66803f !important;
+    --color-storegreen-10: #738f47 !important;
+    --color-storegreen-11: #b4cf8b !important;
+    --color-storegreen-12: #e2edd0 !important;
+    --color-green-1: #38412c !important;
+    --color-green-2: #404b31 !important;
+    --color-green-3: #495637 !important;
+    --color-green-4: #52623d !important;
+    --color-green-5: #5c6e43 !important;
+    --color-green-6: #67794a !important;
+    --color-green-7: #758a53 !important;
+    --color-green-8: #869d5f !important;
+    --color-green-9: #66803f !important;
+    --color-green-10: #738f47 !important;
+    --color-green-11: #b4cf8b !important;
+    --color-green-12: #e2edd0 !important;
+    --color-grass-1: #38412c !important;
+    --color-grass-2: #404b31 !important;
+    --color-grass-3: #495637 !important;
+    --color-grass-4: #52623d !important;
+    --color-grass-5: #5c6e43 !important;
+    --color-grass-6: #67794a !important;
+    --color-grass-7: #758a53 !important;
+    --color-grass-8: #869d5f !important;
+    --color-grass-9: #66803f !important;
+    --color-grass-10: #738f47 !important;
+    --color-grass-11: #b4cf8b !important;
+    --color-grass-12: #e2edd0 !important;
+    --color-text-body-title: #d8ded3 !important;
+    --color-text-body-subtitle: #c4b550 !important;
+    --color-text-body-body: #d8ded3 !important;
+    --color-text-body-description: #a0aa95 !important;
+    --color-text-body-note: #a0aa95 !important;
+    --color-text-light-title: #d8ded3 !important;
+    --color-text-light-subtitle: #c4b550 !important;
+    --color-text-light-body: #d8ded3 !important;
+    --color-text-light-description: #a0aa95 !important;
+    --color-text-light-note: #a0aa95 !important;
+    --color-accent-contrast: #ffffff !important;
+    --color-placeholder-text: #a0aa95 !important;
+    --radius-none: 0px !important;
+    --radius-sm: 0px !important;
+    --radius-md: 0px !important;
+    --radius-lg: 0px !important;
+    --radius-full: 0px !important;
+    --control-radius: 0px !important;
+    --font-family: Tahoma, "Segoe UI", Arial, Twemoji, sans-serif !important;
+    --box-shadow-elevation--1: none !important;
+    --box-shadow-elevation-0: none !important;
+    --box-shadow-elevation-1: none !important;
+    --box-shadow-elevation-2: none !important;
+}
+
+/* Raised buttons and sunken fields, like the old client. */
+.DesktopUI button[data-accent-color], .DesktopUI a[data-accent-color][role="button"]{
+    border: var(--Outset) !important;
+    border-radius: 0 !important;
+}
+.DesktopUI button[data-accent-color]:hover{
+    color: var(--Maize) !important;
+}
+.DesktopUI button[data-accent-color]:active{
+    border: var(--Inset) !important;
+}
+.DesktopUI input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.DesktopUI textarea, .DesktopUI select{
+    border-radius: 0 !important;
+    border-color: var(--BorderBright) !important;
+}
+
+/* Hard-coded Steam blues the variables do not reach. The odd class names are
+   Steam's own and may change with a Steam update. */
+.DesktopUI{ --footer-bg-color: var(--GreenBG); }
+.DesktopUI body{ background: var(--DarkGreenBG) !important; }
+.DesktopUI #CommunityTemplate header, .DesktopUI #StoreTemplate header, .DesktopUI ._7urhuKLYiUk-{
+    background: var(--GreenBG) !important;
+    border-bottom: var(--Outset);
+}
+.DesktopUI .FNhAUA3fabk-{
+    background: var(--GreenBG) !important;
+    border: var(--Outset);
+}
+.DesktopUI .uvMq4Z5tbyE-{
+    --bg-color: var(--DarkGreenBG) !important;
+    --bg-highlight-color: var(--LightGreenBG) !important;
+    border: var(--Inset);
+}
+.DesktopUI .sGkRxGkTHqc-, .DesktopUI .uH-UDcHgcz8-, .DesktopUI .Qv1YbBl8g5E-{
+    background-color: var(--GreenBG) !important;
+}
+.DesktopUI .MCrEfjh4wsk-{
+    background: var(--DarkGreenBG) !important;
+}
+
+/* Market: price bars and cards look pressed in / raised; header links not blue. */
+.DesktopUI .AShqAv8lMaM-{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+}
+.DesktopUI .BPTxiJF58z0-{
+    border: var(--Inset);
+}
+.DesktopUI ._7urhuKLYiUk- a:hover, .DesktopUI ._7urhuKLYiUk- a[aria-current="page"]{
+    color: var(--Maize) !important;
+}
+.DesktopUI ._7urhuKLYiUk- a[aria-current="page"]::after{
+    background-color: var(--Maize) !important;
+}

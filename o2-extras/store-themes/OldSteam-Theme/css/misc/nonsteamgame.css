@@ -1,0 +1,21 @@
+.KxUGCcjKvz4- .js9L--AlcBg-{
+    background: var(--GreenBG);
+    border: var(--Inset);
+    border-bottom: none;
+    color: var(--OffWhite);
+}
+
+.KxUGCcjKvz4- .uOtlrDj-4uM-{
+    border: var(--Inset);
+    border-top: none;
+    background-color: var(--DarkGreenBG);
+    box-shadow: none;
+}
+
+.KxUGCcjKvz4- .a7HNq2bJ93I-:hover{
+    background: var(--LightGreenBG);
+}
+
+.KxUGCcjKvz4- ._8EXskMgLNPA- button.DialogButton:hover::before {
+    display: none;
+}

@@ -5,8 +5,11 @@
  * background, and optionally the whole page as a terminal. The pictures live in the o2Steam repo.
  */
 
+import { CLASSIC_CSS } from './classic';
+import { OLDSTEAM_CSS } from './oldsteam';
+
 export interface Look {
-	style: 'terminal' | 'picture';
+	style: 'terminal' | 'picture' | 'classic' | 'oldsteam';
 	/** Borders, buttons and labels. */
 	color: string;
 	/** The name, numbers, links and headings; the title bar fades into it. */
@@ -42,7 +45,7 @@ export function cleanLooks(json: any): Record<string, Look> {
 		if (!/^\d{17}$/.test(id) || !raw) continue;
 		const picture = (url: unknown) => (typeof url === 'string' && url.startsWith(OWN) && /^[A-Za-z0-9:/._?=-]+$/.test(url) ? url : '');
 		out[id] = {
-			style: raw.style === 'picture' ? 'picture' : 'terminal',
+			style: raw.style === 'picture' || raw.style === 'classic' || raw.style === 'oldsteam' ? raw.style : 'terminal',
 			color: hex(raw.color, '#33ff66'),
 			color2: hex(raw.color2, hex(raw.color, '#33ff66')),
 			background: picture(raw.background),
@@ -87,6 +90,8 @@ html.o2look .profile_background_holder_content, html.o2look .profile_animated_ba
 html.o2look-pic::after, html.o2look-pic body::before { display: none !important; }
 `;
 	}
+	if (look.style === 'classic') return css + CLASSIC_CSS;
+	if (look.style === 'oldsteam') return css + OLDSTEAM_CSS;
 	if (look.style !== 'terminal') return css;
 
 	// the panels of a profile page; everything inside them is see-through
@@ -199,6 +204,8 @@ export function applyLook(look: Look) {
 	style.textContent = lookCss(look);
 	root.classList.add('o2look');
 	root.classList.toggle('o2term', look.style === 'terminal');
+	root.classList.toggle('o2classic', look.style === 'classic' || look.style === 'oldsteam'); // oldsteam = the classic layout, painted green
+	root.classList.toggle('o2oldsteam', look.style === 'oldsteam');
 	root.classList.toggle('o2look-pic', !!look.background);
 
 	const header = document.querySelector<HTMLElement>('.profile_header_content');

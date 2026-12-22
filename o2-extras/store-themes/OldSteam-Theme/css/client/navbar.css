@@ -1,0 +1,256 @@
+
+._1vRnipgcEJM-{
+    display: none;
+}
+
+.d6lC1DgobB8-{
+    background-color: var(--GreenBG) !important;
+    flex-direction: row !important;
+    box-shadow: none !important;
+    border: none;
+    padding-bottom: 3px;
+    position: relative;
+}
+
+.d6lC1DgobB8- > div{
+    padding: 0;
+    margin: 0;
+}
+
+/* RootMenu Buttons ======================================================================= */
+.ytSNyYnMij4-{
+    color: var(--OffWhite);
+    padding: 0% 4px;
+    height: min-content;
+}
+
+/* Navigation Buttons ======================================================================= */
+
+._7Ncqx72nJZs-{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    border-radius: 0%;
+    text-decoration: none !important;
+    font-weight: normal !important;
+    padding: 5px 8px !important;
+    font-size: 12px !important;
+    text-transform: none;
+    color: var(--OffWhite) !important;
+}
+
+.TeJUR2Ktcfk- .S6nGVtyaaOo-{
+    padding: 5px;
+}
+
+.S6nGVtyaaOo-._1CKlUMeUypQ- ._7Ncqx72nJZs-{
+    color: var(--Maize) !important;
+    border: var(--Inset);
+}
+
+.S6nGVtyaaOo-._1CKlUMeUypQ- ._7Ncqx72nJZs-::after{
+    display: none !important;
+}
+
+/* Dropdowns ======================================================================= */
+.odv3qL0jKrQ-{
+    background-color: var(--GreenBG);
+}
+
+.odv3qL0jKrQ-:hover{
+    background-color: var(--GreenBG) !important;
+}
+
+/* Account & News & More ======================================================================= */
+.lTKivHuJlDM-{
+    position: absolute;
+    right: 0;
+    align-items: start;
+}
+
+._-7-qiduVay0-, .W0GGATzCRKQ-, .g6Q-3IUe2mE-, .NrXJnE7n0oc-, .ziPcljHzxAg-, .ziPcljHzxAg-.Playing{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    border-radius: 0%;
+    padding: 5px;
+    margin: 0 5px 3px !important;
+    position: relative;
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 17px !important;
+    min-height: 17px !important;
+    color: var(--OffWhite) !important;
+}
+
+.NrXJnE7n0oc- svg{
+    color: inherit !important;
+}
+
+._-7-qiduVay0-:hover, .W0GGATzCRKQ-:hover, .g6Q-3IUe2mE-:hover, .NrXJnE7n0oc-:hover{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    color: #fff !important;
+}
+
+.NrXJnE7n0oc-.EsVz4cR6b1w-, .NrXJnE7n0oc-.EsVz4cR6b1w-:hover{
+    color: var(--Maize) !important;
+}
+
+.ziPcljHzxAg-.Playing svg.Icon{
+    color: var(--Maize);
+}
+
+.ziPcljHzxAg-:active{
+    background: var(--DarkGreenBG) !important;
+    border: var(--Inset);
+}
+
+.ziPcljHzxAg-:hover{
+    background: transparent;
+}
+
+._-7-qiduVay0- svg{
+    position: static !important;
+    top: auto !important;
+}
+
+.VqBHOVNze5M-{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    height: 27px !important;
+    min-height: 27px !important;
+}
+
+._1yIzy56YfJIliF6ykwhP2r, .VqBHOVNze5M- .xwVQiHw96As-{
+    display: none !important;
+    background: transparent !important;
+}
+
+.VqBHOVNze5M-.online div{
+    color: var(--OffWhite);
+    font-weight: 100;
+}
+.VqBHOVNze5M-.KyChXFxK0cQ- div{
+    color: var(--Maize);
+    font-weight: 100;
+}
+
+.FmcppMZdOcg- .B-2aWlfRh60-, .FmcppMZdOcg- ._36OzmTZ5Kwo-{
+    color: var(--Maize);
+}
+
+._338kJp62vHY5iDbsraaiKD{
+    box-shadow: none;
+    border: none;
+}
+
+.AG1LMhd36Ls- ._2qaCGzBcyVI-{
+    background: var(--GreenBG);
+    box-shadow: none;
+    color: var(--Label);
+    border-bottom: var(--Outset);
+}
+
+.AG1LMhd36Ls- .g3QfAAQoQkU- .eOiy3VS-dTs-, .AG1LMhd36Ls- .g3QfAAQoQkU- .g3QfAAQoQkU- .Sp7UnemH-R4-{
+    color: inherit !important;
+    transition: none;
+}
+
+.AG1LMhd36Ls- .g3QfAAQoQkU- > div{
+    transition: none !important;
+}
+
+.AG1LMhd36Ls- .g3QfAAQoQkU- > div:hover{
+    background-color: transparent !important;
+    color: var(--Maize) !important;
+}
+
+/* Notifications Mailbox =================================================================*/
+
+.utQL2z8t8js-{
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    color: var(--OffWhite);
+    padding: 2px 2px 4px !important;
+}
+
+.JX7h-dItcEs- .xplDJzQRG2A-{
+    transition: none;
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+    border-radius: 0;
+}
+
+.JX7h-dItcEs- .xplDJzQRG2A-:hover{
+    transition: none;
+    background-color: var(--GreenBG);
+    color: var(--Maize);
+}
+
+.JX7h-dItcEs- .-fXlVm2q6Sk-{
+    font-weight: normal;
+}
+
+.CZZybaGEQkg- .hKIADPYJUtg-{
+    color: var(--Label);
+}
+
+.pAjxqLDkSFs- ._1tsEfG-JyQFR7Un1HPOt98{
+    background: var(--GreenBG) !important;
+    border: var(--Outset);
+}
+
+.pAjxqLDkSFs- ._1tsEfG-JyQFR7Un1HPOt98:active, .JX7h-dItcEs- .xplDJzQRG2A-:active{
+    background: var(--DarkGreenBG) !important;
+    border: var(--Inset);
+}
+
+.pAjxqLDkSFs- ._2caCrhFIrYqRuguK-cB6be{
+    background: var(--GreenBG);
+    border-radius: 0%;
+    border: var(--Outset);
+}
+
+._2KGzW7VOt9p5H2NTkCwy5A{
+    filter: brightness(100%) blur(0px);
+    border: var(--Outset);
+}
+
+._2KGzW7VOt9p5H2NTkCwy5A + img{
+    display: none;
+}
+
+.pAjxqLDkSFs- ._1tsEfG-JyQFR7Un1HPOt98 ._39ZAWlQf4pS3jH004cFreS, .pAjxqLDkSFs- ._1tsEfG-JyQFR7Un1HPOt98 ._2XcN2JborbQvIZhYakQnO6{
+    color: var(--Label);
+}
+
+.pAjxqLDkSFs- ._1tsEfG-JyQFR7Un1HPOt98 ._39ZAWlQf4pS3jH004cFreS > div{
+    color: inherit !important;
+}
+
+/* Browser container =================================================================*/
+
+.AG1LMhd36Ls- .oQXl-179fS8-{
+    background: var(--DarkGreenBG);
+    outline: 1px inset var(--BorderBright);
+}
+
+/* Steam now wraps the title bar and the Store/Library row in one box. Lay them
+   out as two rows with CSS only, so nothing depends on moving elements by script. */
+.d6lC1DgobB8-{
+    flex-direction: column !important;
+}
+
+.d6lC1DgobB8- > .AvYYV-KXj-0-{
+    align-items: center;
+    padding: 0 0 0 6px !important;
+}
+
+/* Account, news and Big Picture buttons sit on the Store/Library row. */
+.d6lC1DgobB8- .vhl-71y9Fbg-{
+    position: absolute;
+    top: 35px;
+    right: 4px;
+    margin: 0 !important;
+    -webkit-app-region: no-drag;
+}

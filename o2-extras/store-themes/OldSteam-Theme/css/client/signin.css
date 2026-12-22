@@ -1,0 +1,39 @@
+:root{--LightGreenBG:#5a6a50;--GreenBG:#4c5844;--DarkGreenBG:#3e4637;--BorderBright:#808080;--BorderDark:#282e22;--OffWhite:#d8ded3;--Maize:#c4b550;--MaizeBG:#91863c;--Label:#a0aa95}
+html, body{ background:#3e4637 !important; }
+/* Steam's blurred wall of game covers sits behind everything: cover it */
+[class*="Login"][class*="Background"], [class*="Background"][class*="Login"], [class*="LoginBackground"], [class*="BackgroundContainer"]{ display:none !important; }
+.Login > *:first-child:not(.TitleBar):not(.title-area){ background:transparent !important; }
+.Login [class*="Toggle"][class*="On"], .Login [class*="Toggle"][class*="Enabled"], .Login [class*="toggle"][class*="on"]{ background:#c4b550 !important; }
+.Login [class*="Toggle"] [class*="Handle"], .Login [class*="Toggle"] [class*="Knob"]{ border-radius:0 !important; background:#d8ded3 !important; }
+.WhosPlaying, .Login h1, .Login h2{ color:#c4b550 !important; text-shadow:none !important; }
+/* OldSteam: the sign-in window and "Who's playing?" in the same green with bevelled square boxes */
+.Login, .LoginStaticBackground, .LoginAnimatedBackground {
+	background: var(--DarkGreenBG) !important;
+	background-image: none !important;
+}
+.LoginAnimatedBackground * { display: none !important; }
+.Login .TitleBar, .Login .title-area {
+	background: var(--GreenBG) !important;
+	border-bottom: 2px solid var(--BorderDark) !important;
+}
+.HeaderLogo { color: var(--OffWhite) !important; fill: var(--OffWhite) !important; }
+.WhosPlaying { color: var(--Maize) !important; font-family: Tahoma, Arial, sans-serif !important; }
+.WhosPlaying::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 12px 3px 0; background: var(--Maize); box-shadow: 2px 2px 0 var(--BorderDark); }
+.UserChooser .User .Icon {
+	background: var(--GreenBG) !important;
+	border: 2px solid !important; border-color: var(--BorderBright) var(--BorderDark) var(--BorderDark) var(--BorderBright) !important;
+	border-radius: 0 !important; box-shadow: none !important;
+}
+.UserChooser .User .Icon img, .UserChooser .User .Icon > * { border-radius: 0 !important; }
+.UserChooser .User:hover .Icon, .UserChooser .User.gpfocus .Icon, .UserChooser .User:focus-within .Icon {
+	border-color: var(--Maize) !important; outline: 2px solid var(--Maize); outline-offset: 1px;
+}
+.UserChooser .Name.Persona { color: var(--OffWhite) !important; font-family: Tahoma, Arial, sans-serif !important; }
+.UserChooser .User:hover .Name.Persona, .UserChooser .User.gpfocus .Name.Persona { background: var(--MaizeBG) !important; color: #fff !important; padding: 0 3px; }
+.UserChooser .Name.Account { color: var(--Label, #a0aa95) !important; }
+.UserChooser .User.New .Icon { border-style: dashed !important; border-color: var(--BorderBright) !important; background: transparent !important; color: var(--OffWhite) !important; }
+.UserChooser .User.New:hover .Icon { background: var(--GreenBG) !important; border-style: solid !important; }
+.UserChooser .UserList { box-sizing: border-box; padding-inline: 5px; }
+.UserChooser .MoreMenuButton { background: var(--GreenBG) !important; border: 2px outset var(--BorderBright) !important; border-radius: 0 !important; }
+/* the "ask which account" switch: square */
+.Login [class*="Toggle"], .Login [class*="toggle"] { border-radius: 0 !important; }

@@ -1,0 +1,176 @@
+{
+    "name": "OldSteam",
+    "author": "MapleAtMorning",
+    "description": "The weirdest amalgamation of modern and old steam",
+    "source": "https://github.com/MapleAtMorning/OldSteam-Theme",
+    "version": "1.0.2-o2.1",
+    "header_image": "https://raw.githubusercontent.com/MapleAtMorning/MapleAtMorning/main/steamui.png",
+    "splash_image": "https://raw.githubusercontent.com/MapleAtMorning/MapleAtMorning/main/steamui.png",
+    "github": {
+        "owner": "MapleAtMorning",
+        "repo_name": "OldSteam-Theme"
+    },
+    "discord_support": {
+        "inviteCodeExcludingLink": "3GkMYRvW7M"
+    },
+    "funding": {
+        "kofi": "mapleatmorning"
+    },
+    "tags": [
+        "Green",
+        "Classic"
+    ],
+    "Conditions": {
+        "Old Market and Workshop": {
+            "default": "true",
+            "description": "Old Steam look on the Market, Workshop and other new-style pages",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            "^https://(steamcommunity\\.com|store\\.steampowered\\.com|help\\.steampowered\\.com|checkout\\.steampowered\\.com).*"
+                        ],
+                        "src": "css/webkit/newpages.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Old Community Pages": {
+            "default": "true",
+            "description": "Old Steam look on discussions, profiles, groups, inventory and search",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            "^https://(steamcommunity\\.com|store\\.steampowered\\.com|help\\.steampowered\\.com|checkout\\.steampowered\\.com).*"
+                        ],
+                        "src": "css/webkit/community.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Disable Avatar Status Lines": {
+            "default": "true",
+            "description": "Disable the avatar status lines on friends",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "css/config/statuslines.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Disable Download Logo": {
+            "default": "false",
+            "description": "Disable the logo that shows up on the downloads page for the currently downloading game",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "css/config/downloadlogo.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Disable Avatar Frames": {
+            "default": "false",
+            "description": "Disable the avatar frames around profile pictures",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "css/config/avatarframes.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Disable New Message Line": {
+            "default": "true",
+            "description": "Disable the yellow line and \"New Message\" text in chats",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "css/config/newmsgline.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Disable Chat Tab PFPs": {
+            "default": "false",
+            "description": "Disable the profile pictures in tabs for steam chat",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "css/config/chattabpfps.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Square Decorations": {
+            "description": "Little squares: corner studs on panels, square bullets on titles, a tile strip under the top menu.",
+            "default": "true",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            "^https://(steamcommunity\\.com|store\\.steampowered\\.com|help\\.steampowered\\.com|checkout\\.steampowered\\.com).*"
+                        ],
+                        "src": "css/extras/squares.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Scrollbar Grips": {
+            "description": "Scrollbars with a grip of small squares.",
+            "default": "true",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "css/extras/scrollbars.css"
+                    }
+                },
+                "false": {}
+            }
+        },
+        "Sign-in Window": {
+            "description": "The sign-in window and \"Who's playing?\" in OldSteam green.",
+            "default": "true",
+            "values": {
+                "true": {
+                    "TargetCss": {
+                        "affects": [
+                            "^Sign in to Steam"
+                        ],
+                        "src": "css/client/signin.css"
+                    }
+                },
+                "false": {}
+            }
+        }
+    },
+    "UseDefaultPatches": true
+}

@@ -1,0 +1,275 @@
+.uht8-6ZJUF0-{
+    border: var(--Inset);
+}
+
+/* Home Button & Collections Button ======================================================================= */
+.B9s47JCLQwQ-{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    border-radius: 0%;
+    transition: none;
+}
+
+.BEV02P-kgMM-.B9s47JCLQwQ-{
+    background-color: var(--DarkGreenBG) !important;
+    border: var(--Inset);
+}
+
+.B9s47JCLQwQ- svg{
+    display: none;
+}
+
+[class^="OMX-rn-oGME-"]{
+    padding-top: 8px;
+    padding-bottom: 2px;
+    background-color: var(--DarkGreenBG);
+    box-shadow: none;
+}
+
+[class^="hgsw0H-0ymI-"]{
+    color: var(--OffWhite);
+    text-transform: none;
+}
+
+.Vr1UZJgB-Oc-{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+.BMkCriv0PH4-{
+    background: var(--OffWhite) !important;
+}
+
+.Selected .BMkCriv0PH4-, .Vr1UZJgB-Oc-:hover .BMkCriv0PH4-{
+    background: var(--OffWhite) !important;
+}
+
+/* Games Software Dropdown & Toggles ======================================================================= */
+
+[class^="_74kpZ34FrZw-"] [class^="RcfQhG7l5pc-"]{
+    background-color: var(--DarkGreenBG);
+    border: 1px solid var(--GreenBG);
+    border-radius: 0%;
+    text-transform: none;
+}
+
+[class^="_74kpZ34FrZw-"] [class^="RcfQhG7l5pc-"]:hover{
+    background-color: var(--GreenBG);
+}
+
+/* Ready to play & Activity Buttons Disabled*/
+._74kpZ34FrZw- .TBGS58hoGt8- .-yCjeuJalIE- ._7U251swWt7s- svg{
+    fill: var(--OffWhite);
+}
+._74kpZ34FrZw- .TBGS58hoGt8- .-yCjeuJalIE- ._7U251swWt7s- svg circle, 
+._74kpZ34FrZw- .TBGS58hoGt8- .-yCjeuJalIE- ._7U251swWt7s- svg polyline{
+    stroke: var(--OffWhite);
+}
+
+/* Ready to play & Activity Buttons Enabled*/
+._74kpZ34FrZw- .TBGS58hoGt8- .-yCjeuJalIE- ._7U251swWt7s-.RQcpt2-HN6o- svg{
+    fill: var(--Maize);
+}
+._74kpZ34FrZw- .TBGS58hoGt8- .-yCjeuJalIE- ._7U251swWt7s-.RQcpt2-HN6o- svg circle, 
+._74kpZ34FrZw- .TBGS58hoGt8- .-yCjeuJalIE- ._7U251swWt7s-.RQcpt2-HN6o- svg polyline{
+    stroke: var(--Maize);
+}
+
+[class^="_74kpZ34FrZw-"]{
+    background-color: var(--DarkGreenBG);
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.vm3RsfjZ-6o- .Ms21PK5mdjY-{
+    text-transform: none;
+} 
+
+.yayQUvZlsGE- .GN-0bwAsDmI- .MYcc8hqNR6Q- .MYcc8hqNR6Q-{
+    text-transform: none;
+}
+
+.yayQUvZlsGE- .KsW0Fshm0Z4-{
+    background: var(--LightGreenBG) !important;
+    transition: none;
+}
+
+.yayQUvZlsGE- .KsW0Fshm0Z4-:hover{
+    color: var(--Maize);
+}
+
+.yayQUvZlsGE- .KsW0Fshm0Z4-::before{
+    display: none;
+}
+
+.yayQUvZlsGE- .KsW0Fshm0Z4-:hover .-eVfE6paXhA-{
+    fill: var(--Maize);
+}
+
+/* This is for the scroll button. I think it sucks! :) */
+.n7fIWmm1pdM-, div.ceAsvWIygUQ-{
+    display: none;
+}
+
+/* Game Search Bar ======================================================================= */
+[class^="jMO7czlJARs-"]{
+    padding: 6px 6px 4px;
+    background-color: var(--DarkGreenBG) !important;
+    margin: 0;
+    border-radius: 0;
+}
+
+.jMO7czlJARs- .S-tynbigxQA-{
+    border: var(--Inset);
+    border-radius: 0 !important;
+    margin-right: 4px;
+}
+
+[class^="jMO7czlJARs-"] .DialogInput{
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none;
+}
+
+[class^="jMO7czlJARs-"] .SearchInput{
+    border-radius: 0%;
+    border: 1px solid var(--GreenBG);
+    margin-right: 5px;
+    height: 34px;
+}
+
+[class^="jMO7czlJARs-"] .SearchInput input{
+    border: none;
+}
+
+[class^="IDNIJdmY7hk-"]{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+[class^="jMO7czlJARs-"] [class^="CZ3RkTDychM-"] [class^="IDNIJdmY7hk-"] svg path{
+    fill: var(--OffWhite);
+}
+
+.gKRmBtdu4II- [class^="IDNIJdmY7hk-"]{
+    background-color: var(--DarkGreenBG) !important;
+    border: var(--Inset);
+}
+/* Advanced Search Menu */
+[class^="FUKKf8hvFls-"]{
+    background-color: var(--GreenBG) !important;
+    box-shadow: none !important;
+    border-radius: 0% !important;
+    border: 1px solid var(--DarkGreenBG);
+}
+
+[class^="FUKKf8hvFls-"]::before{
+    display: none;
+}
+
+[class^="Jn65c3essfs-"]{
+    background-color: var(--GreenBG) !important;
+}
+
+[class^="MYcc8hqNR6Q-"]{
+    color: var(--Maize) !important;
+}
+
+[class^="KsW0Fshm0Z4-"]{
+    background: var(--MaizeBG) !important;
+    color: var(--OffWhite) !important;
+}
+
+/* Categories ======================================================================= */
+
+[class^="MSDmMwRUhl8-"], [class^="MSDmMwRUhl8-"]:hover{
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+[class^="MSDmMwRUhl8-"] svg{
+    stroke: var(--Maize) !important;
+}
+
+[class^="MSDmMwRUhl8-"].kUMEEFFmcpk-{
+    border: var(--Outset);
+    background: var(--GreenBG);
+}
+
+._4QGmbBWRPhs-, ._4QGmbBWRPhs-:hover{
+    color: var(--Maize) !important;
+    text-transform: none !important;
+}
+
+/* Games ======================================================================= */
+[class^="-zQRKzr7GAY-"], .lg6-cwV02aQ- .ReactVirtualized__Grid{
+    background: var(--DarkGreenBG);
+    margin: 0;
+    border-radius: 0%;
+    box-shadow: none;
+}
+
+.ODPRTCMa5g0-.-RwMs73Mz64- .bnosJ7ZcUdo-{
+    background: transparent;
+    color: var(--Maize);
+}
+
+.YuhmDn-twd4-, .YuhmDn-twd4- *{
+    background: transparent !important;
+}
+
+.ODPRTCMa5g0-.-RwMs73Mz64-, .ODPRTCMa5g0-.-RwMs73Mz64- :hover, .-RwMs73Mz64-:hover{
+    background-color: var(--GreenBG) !important;
+    box-shadow: none !important;
+}
+
+.NdK-SdRnZwE-, .MIRPCLiqTN4-, .-RwMs73Mz64-.Qb3zDwE4Bsk- span, ._8wbuA4yS3v8- span, .-RwMs73Mz64-.n-3W93vrx-M-{
+    color: var(--Maize) !important;
+}
+
+.NdK-SdRnZwE- circle, .Qb3zDwE4Bsk- circle, .uK-YUiFKT3c- svg.Kn9cozgdIBw- circle{
+    stroke: var(--Maize) !important;
+}
+
+.m4Uw1LHj1yE-{
+    background-color: var(--GreenBG) !important;
+    box-shadow: none !important;
+    border-radius: 0% !important;
+}
+
+.F0FBzraM4Jw- svg path, .F0FBzraM4Jw- svg circle{
+    fill: var(--Maize);
+}
+
+.-RwMs73Mz64-.GCqm8FcnQTc-{
+    color: var(--DisabledText1);
+}
+
+
+/* Right Click Menu */
+.DesktopUI .OTYVuJUC6q4-{
+    background: var(--LightGreenBG) !important;
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+.DesktopUI .OTYVuJUC6q4-.Play{
+    text-transform: none;
+}
+
+.DesktopUI .OTYVuJUC6q4-:hover{
+    background: var(--LightGreenBG) !important;
+    color: var(--Maize);
+}
+
+.DesktopUI .contextMenuItem:hover, .DesktopUI .contextMenuItem._33FxRe6f78NvAxdIjNf7Sn{
+    color: var(--Maize);
+    background: transparent;
+}
+
+.ciraVRYHgg0-{
+    border: var(--Inset);
+    background: var(--GreenBG);
+}

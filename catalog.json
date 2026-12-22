@@ -14,9 +14,9 @@
       "name": "o2steam Avatars & Profiles",
       "description": "A custom avatar (GIFs too) and a custom profile look (your background, or the whole page as a terminal) that every o2steam user sees on you.",
       "author": "o2steam",
-      "version": "0.3.5",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.3.5.zip",
-      "size": 10279
+      "version": "0.5.4",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.5.4.zip",
+      "size": 13746
     },
     {
       "pluginName": "o2-comment-filter",
@@ -41,9 +41,9 @@
       "name": "o2steam Friend Rules",
       "description": "Your own rules for incoming friend requests: accept, ignore or block by Steam level, privacy, country, mutual friends, name, CS2 inventory and repeat requests. Works inside Steam, no browser needed.",
       "author": "o2steam",
-      "version": "0.2.0",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-friend-rules-0.2.0.zip",
-      "size": 6631
+      "version": "0.2.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-friend-rules-0.2.1.zip",
+      "size": 6874
     },
     {
       "pluginName": "o2-notifications",
@@ -80,9 +80,9 @@
       "author": "o2steam",
       "owner": "2VTA",
       "repo": "o2-retro",
-      "version": "1.4.2",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-retro-1.4.2.zip",
-      "size": 21253
+      "version": "1.4.3",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-retro-1.4.3.zip",
+      "size": 22034
     },
     {
       "name": "o2 VHS Tape",
@@ -90,9 +90,19 @@
       "author": "o2steam",
       "owner": "2VTA",
       "repo": "o2-vhs",
-      "version": "1.1.0",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-vhs-1.1.0.zip",
-      "size": 17611
+      "version": "1.1.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-vhs-1.1.1.zip",
+      "size": 18442
+    },
+    {
+      "name": "OldSteam",
+      "description": "The weirdest amalgamation of modern and old steam",
+      "author": "MapleAtMorning, with o2steam changes",
+      "owner": "MapleAtMorning",
+      "repo": "OldSteam-Theme",
+      "version": "1.0.2-o2.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/OldSteam-Theme-1.0.2-o2.1.zip",
+      "size": 64608
     }
   ]
 }

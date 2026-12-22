@@ -1,0 +1,49 @@
+._--1xTZwIX4E-{
+    background: transparent;
+    box-shadow: none !important;
+    padding: 0;
+}
+
+.h6ztqgqtW-M-, .HlivdmRReCw-, .kQa4r1iuV-g-{
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+    padding: 3px;
+    gap: 0;
+}
+
+.HlivdmRReCw- .XdrecRFvT7Y-, .h6ztqgqtW-M- .XdrecRFvT7Y-, .kQa4r1iuV-g- .qg0CaUcZgx0-{
+    color: var(--OffWhite) !important;
+}
+
+.HlivdmRReCw- .XdrecRFvT7Y-:hover, .h6ztqgqtW-M- .XdrecRFvT7Y-:hover, .kQa4r1iuV-g- .qg0CaUcZgx0-:hover{
+    color: var(--Maize) !important;
+}
+
+.h6ztqgqtW-M-:active, .HlivdmRReCw-:active, .kQa4r1iuV-g-:active{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+.HlivdmRReCw- .zxdpjCqJYFQ-, .h6ztqgqtW-M- .zxdpjCqJYFQ-, .kQa4r1iuV-g- .zxdpjCqJYFQ-{
+    display: none !important;
+}
+
+.KzxmdBLQwa0- .fj8XXJopHfk- .yZ55NhARZGx1Awk2qs8pS{
+    --color-progress-bar-foreground: var(--Maize) !important;
+    border: var(--Inset);
+    background-color: var(--DarkGreenBG);
+}
+
+.QrVkgXNtTlA-{
+    color: var(--Maize) !important;
+}
+
+
+/* TODO: Remove when steam family comes out */
+._3GaHEQJW9B1Rlt0Ddz3E8D{
+    width: max-content;
+    background-color: var(--MaizeBG);
+    right: 23px;
+    bottom: 71px;
+    position: fixed;
+}

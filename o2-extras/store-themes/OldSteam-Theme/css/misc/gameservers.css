@@ -1,0 +1,145 @@
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs-{
+    border: var(--Outset);
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- .YNGT5LGjhuQ-{
+    border: none;
+    background: var(--DarkGreenBG);
+    box-shadow: none;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .c51dWmppZ-I-{
+    background: transparent;
+    padding: 0;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- ._2kZ8Vc0Y4ew-{
+    gap: 0;
+}
+
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .c51dWmppZ-I- > span > div{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    padding: 2px 4px;
+    min-width: fit-content !important;
+    min-height: 100% !important;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .c51dWmppZ-I- > span div{
+    text-transform: none !important;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .c51dWmppZ-I- > span div:hover{
+    color: var(--Maize) !important;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- [role="rowgroup"]{
+    border: var(--Inset);
+    border-top: 0;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- ._7oEc3G0rmPQ- {
+    background: transparent;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .WbYnNdkLhCI-{
+    display: none;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- ._7oEc3G0rmPQ- span{
+    border-left: none;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .j2RRFJ7STSs-{
+    transition: none;
+    background: var(--GreenBG);
+    color: var(--OffWhite);
+    border: var(--Outset);
+    margin: 0;
+    height: 26px;
+}
+
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .j2RRFJ7STSs-:hover{
+    background: var(--GreenBG);
+    color: var(--Maize);
+    border: var(--Outset);
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .j2RRFJ7STSs-:active{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .JrPeLayR--o-:hover, .UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- ._2kZ8Vc0Y4ew- .v5IfLnw3i0M-{
+    background: transparent;
+    color: var(--Maize);
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- .Vv1AjynMxqM- .AUKTuaxeTrQ-.v5IfLnw3i0M-{
+    border: var(--Inset) !important;
+    background: var(--DarkGreenBG) !important;
+    color: var(--Maize);
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- .UPD-9AwrTsA-{
+    transition: none;
+    padding: 0px 8px 16px;
+}
+
+.UWswVkYOJ1w- ._4iXVNmMWOkk- ._1ndmiuwdvVs- .Vv1AjynMxqM-{
+    padding: 0px 8px 4px;
+}
+
+/* Tabs */
+.UWswVkYOJ1w- ._4iXVNmMWOkk- .ZCeaHiT0E5I-{
+    gap: 0;
+}
+
+.UWswVkYOJ1w- button.DialogButton svg{
+    color: inherit;
+}
+
+.UWswVkYOJ1w- .ZCeaHiT0E5I- button.DialogButton.Search{
+    margin: 0;
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+}
+.UWswVkYOJ1w- .ZCeaHiT0E5I- button.DialogButton{
+    margin: 10px 0 0 0;
+    border-bottom: none !important;
+}
+
+.UWswVkYOJ1w- .ZCeaHiT0E5I- button.DialogButton.Selected{
+    color: var(--Maize) !important;
+    margin-top: 5px;
+    position: relative;
+    transform: translateY(1px);
+}
+/* .DialogRoundCheckboxField{
+    border-radius: 0;
+}
+
+.DialogRoundCheckboxField_Control{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+    border-radius: 0;
+}
+
+.DialogRoundCheckboxField_OuterCircle, .DialogRoundCheckboxField_Container:hover .DialogRoundCheckboxField_OuterCircle{
+    background: transparent;
+    box-shadow: none;
+    transition: none;
+}
+
+.DialogRoundCheckboxField_Control.Active .DialogRoundCheckboxField_InnerCircle{
+    box-shadow: none;
+}
+
+.DialogRoundCheckboxField_Control .DialogRoundCheckboxField_InnerCircle{
+    transition: none;
+    background: var(--Maize);
+    border-radius: 0;
+} */

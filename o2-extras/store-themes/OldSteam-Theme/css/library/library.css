@@ -1,0 +1,1154 @@
+
+/* Draggable divider ===================================================================== */
+[class^="O6-bj2KvXcU-"]{
+    width: 8px;
+    min-width: 8px;
+    background-color: transparent !important;
+}
+
+[class^="O6-bj2KvXcU-"]:hover{
+    background-color: transparent !important;
+}
+
+/* General Background and stuff ===================================================================== */
+.e7kJUePEtDg-{
+    background-color: var(--DarkGreenBG);
+}
+
+[class^="OnJ8dHEJeWk-"]{
+    border: var(--Inset) !important;
+}
+
+[class^="PdQnvZuz-so-"]{
+    color: var(--Maize) !important;
+}
+
+.shMQ9aPAAXY-, ._5vCM-W9orgY-, ._2gSXCB6PbOlMxslr8hm6dm{
+    background: var(--DarkGreenBG) !important;
+    background-image: none !important;
+}
+
+.Qk5VHyLKkwI-{
+    display: none !important;
+}
+
+._1bCHNUX_0WHTI1fch_8K5R{
+    display: none;
+}
+
+/* Friend Ingame Name + Away */
+.ingame .JT7Tc3-HVD8-, .ingame .DiM-YEuAiRQ-, .ingame .rALHh8gNXzk-{
+    color: var(--Maize);
+}
+
+/* Friend Ingame Status (Game Name) + Activity (Deadlock: Ivy 0 min) */
+.r-tPXWVPjIQ- .ingame div.KzNkmPbkAaI-, .r-tPXWVPjIQ- .ingame div.-rLUGeiOB5k-{
+    color: var(--Maize);
+    opacity: 0.65;
+}
+
+/* Friend's online status (Online) */
+.r-tPXWVPjIQ- .online .DiM-YEuAiRQ-, .online .-rLUGeiOB5k-{
+    color: var(--OffWhite);
+}
+
+/* Friend Online Away (ZZZ) */
+.r-tPXWVPjIQ- .SF1sJnuMqxw- .rALHh8gNXzk-{
+    color: currentColor;
+    opacity: 0.65;
+}
+
+/* On they phone */
+.r-tPXWVPjIQ- .online .SVGIcon_MobilePhone path{
+    fill: var(--OffWhite);
+}
+
+._1k82NiWym4STegDGxRBHz2{
+    color: var(--DimListText) !important;
+}
+
+._3EzTyjJx_tZUEIHygPwAeC.Dim.online ._1DArl3Gs9lXPcZdmCIlDJa, ._3EzTyjJx_tZUEIHygPwAeC.online ._1DArl3Gs9lXPcZdmCIlDJa{
+    color: var(--OffWhite);
+    text-shadow: none;
+}
+
+._3EzTyjJx_tZUEIHygPwAeC.Dim.in-game ._1DArl3Gs9lXPcZdmCIlDJa, ._3EzTyjJx_tZUEIHygPwAeC.in-game ._1DArl3Gs9lXPcZdmCIlDJa{
+    color: var(--Maize);
+    text-shadow: none;
+}
+
+
+.E6PH4y7-F5w-:hover{
+    background-color: transparent;
+}
+
+.E6PH4y7-F5w- .Ehg1my8PbA4-{
+    color: var(--Label) !important;
+}
+
+.offline .DiM-YEuAiRQ-, .E6PH4y7-F5w- .offline .Ehg1my8PbA4-{
+    color: var(--DisabledText1) !important;
+}
+
+.DV5pu4qeJ1o-{
+    box-shadow: none;
+    border-radius: 0%;
+    border: var(--Outset);
+}
+
+.ywV0wAtoycg-{
+    border-radius: 0%;
+    background-color: var(--Maize);
+}
+
+.ofxuggQxNBw-{
+    box-shadow: none;
+    border-radius: 0%;
+    background: var(--GreenBG);
+    opacity: 1;
+    text-shadow: none;
+}
+
+
+/* Mcdonalds Play Place & Info =====================================================================*/
+.-hiWGIFEsJs- .KdVXoRuMVqo-, .-hiWGIFEsJs- .KdVXoRuMVqo-:hover{
+    transition: none;
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+    border-radius: 0%;
+}
+
+.ylRSLFomuFU- .KdVXoRuMVqo-, .ylRSLFomuFU- .KdVXoRuMVqo-:hover{
+    background: var(--LightGreenBG) !important;
+    border: var(--Outset);
+}
+
+.gQL2XzFZqMo-{
+    padding: 10px 20px;
+}
+
+.YlC8r-Sh-6g-{
+    text-transform: none !important;
+    font-weight: 700 !important;
+}
+
+.uTs6uvkNsJc-{
+    text-transform: none;
+}
+
+.ylRSLFomuFU- .YlC8r-Sh-6g-{
+    color: var(--OffWhite);
+}
+
+.-hiWGIFEsJs- .KdVXoRuMVqo- svg path{
+    fill: var(--OffWhite);
+}
+
+.-hiWGIFEsJs- .KdVXoRuMVqo-:hover svg path, .-hiWGIFEsJs- .KdVXoRuMVqo-:hover svg line{
+    fill: var(--Maize);
+    stroke: var(--Maize);
+}
+
+.-hiWGIFEsJs- .KdVXoRuMVqo-:hover .YlC8r-Sh-6g-{
+    color: var(--Maize);
+}
+
+.ucMtLnTJ6s4-.HAmKIz4fv-I-, .ylRSLFomuFU- > .ucMtLnTJ6s4-.HAmKIz4fv-I-, .ucMtLnTJ6s4-.HAmKIz4fv-I-:hover, .ylRSLFomuFU- > .ucMtLnTJ6s4-.HAmKIz4fv-I-:hover{
+    background: var(--LightGreenBG);
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+[class^="nXL8r1X8zLo-"]{
+    background: var(--DarkGreenBG) !important;
+}
+
+.Lh7dHPO6x9M- > .nXL8r1X8zLo-, [class^="kz0P-9LLVOU-"]{
+    background: var(--GreenBG) !important;
+}
+
+.D9tzc6towgs-.Visible{
+    background: transparent;
+    border-top: var(--Inset);
+}
+
+.W9n6qGCoZlE-{
+    box-shadow: none !important;
+}
+
+.-gmqfyWnoYk-{
+    background-color: transparent;
+    color: var(--OffWhite);
+}
+
+._1Xf7shL-iHY- .hl0d3nd8kys- .xftA50eui60-, .ZAmWxH6K-8w- .bfggE5BTP3Y-{
+    color: var(--OffWhite);
+}
+
+.-gmqfyWnoYk- .fhlkN4HzGQc-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    border-radius: 0%;
+    color: var(--OffWhite);
+}
+
+.-gmqfyWnoYk- .fhlkN4HzGQc-:hover{
+    color: var(--Maize);
+}
+
+.-gmqfyWnoYk- .fhlkN4HzGQc-:active{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+.DeckVerifiedModalDialogClient .PNnrjigc60E-{
+    background: var(--GreenBG) !important;
+    border: var(--Outset);
+}
+
+._1GQvTe7N-bhSS62k81jYE1{
+    background: var(--OffWhite);
+}
+
+._9bDYflwE-1c-, ._1Xf7shL-iHY-{
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+    border-radius: 0%;
+    color: var(--OffWhite);
+}
+
+._9bDYflwE-1c-:hover{
+    background-color: var(--GreenBG);
+    color: var(--Maize);
+    transition: none;
+}
+
+._9bDYflwE-1c- svg, ._9bDYflwE-1c- .-eVfE6paXhA- path, ._9bDYflwE-1c- .nGfNdi7nHMw-{
+    fill: currentColor !important;
+    color: inherit !important;
+    transition: none;
+}
+
+._9bDYflwE-1c- svg polyline, ._9bDYflwE-1c- svg circle{
+    stroke: currentColor !important;
+}
+
+._9bDYflwE-1c-:hover .I{
+    fill: currentColor !important;
+}
+
+.sCtpdj7UagM-{
+    background-color: var(--DarkGreenBG) !important;
+    border: var(--Inset);
+    color: var(--Maize);
+}
+
+._9bDYflwE-1c-.gLDZUI-y-C4- path{
+    stroke: var(--Maize) !important;
+    fill: var(--Maize) !important;
+}
+
+.pPDrGEY0Zu4- .EbDIB4Z1fD4-{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    padding: 5px;
+}
+
+._4kRDxEI2EMY-, ._1Xf7shL-iHY-{
+    transition: none !important;
+}
+
+.uvXRQ054wNo-, ._3SZtknmYAk4-{
+    padding: 0 !important;
+    margin: 0;
+}
+
+.uvXRQ054wNo-{
+    margin-right: 10px;
+}
+
+.ZoCZEWLduxk-, .mbkXtfckgi4-{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    color: var(--OffWhite) !important;
+    padding: 3px 6px;
+}
+
+.ZoCZEWLduxk-:active{
+    background: var(--DarkGreenBG) !important;
+    border: var(--Inset) !important;
+}
+
+.uvXRQ054wNo-:hover .ZoCZEWLduxk-{
+    color: var(--Maize) !important;
+}
+
+.Uk-wRb-fCww- .nottVSCFmRA-{
+    color: var(--OffWhite);
+}
+
+/* You've played X hours, review popup ===================================================================== */
+[class^="uSPWpZWGB-M-"], [class^="uSPWpZWGB-M-"] button{
+    background: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    border-radius: 0%;
+    color: var(--Maize);
+}
+
+[class^="uSPWpZWGB-M-"] svg{
+    fill: var(--Maize);
+}
+/* Available Content Ad ===================================================================== */
+.r4eyiEKMBTI- .EC0eE-6D7cU- {
+    background: var(--GreenBG);
+    border: var(--Outset);
+    box-shadow: none;
+}
+
+.r4eyiEKMBTI- .EC0eE-6D7cU- ._2pAbUZVnG9Q1TYOfdvFmtX > div{
+    border: none;
+    background: transparent;
+    text-transform: none;
+    color: var(--OffWhite);
+}
+
+.BEzBNUfnh0U- .YvRWVB5OM2k-, .aW5RPcdvDc8- > .Qhs-PNP23Mo-{
+    box-shadow: none;
+}
+
+.BEzBNUfnh0U- .wKfbYb0vfPk-{
+    display: none;
+}
+
+.yxRAr4-mgtY- .F5VtSLVZAJ0-{
+    background-color: var(--GreenBG);
+    color: var(--OffWhite);
+    border: var(--Outset);
+    transition: none;
+}
+
+.yxRAr4-mgtY- .F5VtSLVZAJ0-:hover{
+    color: var(--Maize);
+    background-color: var(--GreenBG);
+}
+
+.yxRAr4-mgtY- .F5VtSLVZAJ0-:active{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+
+/* Post Game Summary ===================================================================== */
+
+
+.tECphKl9rZXG_KesmwW5r ._2pAbUZVnG9Q1TYOfdvFmtX > div._2_sR8WGLby5dt8XUSln6R7{
+    border: none;
+    background: transparent;
+    text-transform: none;
+    color: var(--OffWhite);
+}
+
+._2K2No5eH-XS6QwrXUtzo2x{
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+}
+
+._79OZ6noNYFA-{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+    border-radius: 0%;
+}
+
+._3pCMW4ZhvY3oNDM--v63wE{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    padding: 0 5px;
+}
+
+._79OZ6noNYFA-::after{
+    display: none;
+}
+
+._2gFx1aSIrFS92Uxol8yc73{
+    box-shadow: none;
+}
+
+.WDeStG3BNfE- ._5uKxIzwAE-U- .wbX1SNFc-dk-, .WDeStG3BNfE- ._5uKxIzwAE-U- .ZwALGlXkFIw-{
+    color: var(--OffWhite);
+}
+
+.WDeStG3BNfE- ._5uKxIzwAE-U- .xtOUdQCmAV8-{
+    color: var(--Label);
+}
+
+._1AIgWpLviF3aBSaRbYIwWM{
+    background-color: var(--Label);
+}
+
+/* Activity =====================================================================*/
+
+.JGvla4ojsWc-{
+    color: var(--OffWhite);
+    text-transform: none;
+}
+
+._1div5oCXL7E-, ._1div5oCXL7E- > div{
+    text-transform: none;
+}
+
+.zt9a8XZk-Pw- .EbDIB4Z1fD4-{
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.zt9a8XZk-Pw- .Q-Dm9chvlNI-, .gD19oc1L2Rg- .D9hIaX3EcCo- .mq1PO1PVTQs-{
+    color: var(--OffWhite);
+}
+
+.zt9a8XZk-Pw- .Q-Dm9chvlNI-::before{
+    box-shadow: none !important;
+}
+
+.oFIS05jaupg- ._3hcvNUmPUSU-{
+    background: var(--DarkGreenBG);
+    border: 1px solid var(--GreenBG);
+    border-radius: 0%;
+    color: var(--OffWhite);
+}
+
+.oFIS05jaupg- ._3hcvNUmPUSU-:focus{
+    background: var(--DarkGreenBG);
+    border: 1px solid var(--GreenBG);
+    border-radius: 0%;
+    color: var(--OffWhite);
+    box-shadow: none;
+}
+
+.BGEtRLmyj4E-{
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+    padding: 10px;
+}
+
+.BGEtRLmyj4E- .l03g-bF3byg-{ 
+    color: var(--OffWhite);
+    text-transform: none;
+}
+
+.hje5SXfbNfg-{
+    display: none;
+}
+
+.LnDxTD6L7vw-, .LnDxTD6L7vw-:hover, .mODD0iSWLEQ-, .mODD0iSWLEQ-:hover, .Mfwu5QaGDfk-{
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.A7rEq-tpG-s-{
+    color: var(--Label);
+    text-transform: none;
+}
+
+.LnDxTD6L7vw-:hover ._6vLkF4KcrXg-{
+    color: var(--OffWhite);
+}
+
+.LnDxTD6L7vw-:hover .A7rEq-tpG-s-, .LnDxTD6L7vw-:hover ._6vLkF4KcrXg-, .ZuNCnLlCLBQ-:hover ._6-wHo76az40-, .ZuNCnLlCLBQ-:hover .wbXOK7LMIF8-, .ZuNCnLlCLBQ-:hover .xDqJaa6stbU-, .Mfwu5QaGDfk-:hover .t7Sb6OVp1wY-, .Mfwu5QaGDfk-:hover .wbXOK7LMIF8-, .Mfwu5QaGDfk-:hover .xDqJaa6stbU-{
+    color: var(--Maize);
+    text-transform: none;
+}
+
+.jHGLzfnvP8E-.sHuJmoG9cKY-, ._2IK79p-rrQ8-.sHuJmoG9cKY-{
+    display: none !important;
+}
+
+.ZuNCnLlCLBQ-, .mfVnvBmTnpI-{
+    background: transparent;
+    transition: none;
+}
+
+.ZuNCnLlCLBQ-:hover, .mfVnvBmTnpI-:hover{
+    background: transparent;
+}
+
+._1div5oCXL7E-{
+    color: var(--Maize);
+    text-shadow: none;
+}
+
+.PrjFLP5YZ5M-, .Sol0cpiF5gU-{
+    margin: 0;
+    padding: 0;
+}
+
+._6-wHo76az40-, .t7Sb6OVp1wY-{
+    color: var(--OffWhite);
+    text-shadow: none;
+}
+
+.wbXOK7LMIF8-, .xDqJaa6stbU-{
+    color: var(--OffWhite);
+    text-shadow: none;
+}
+
+._1p_QrI3ixF-RAwnxad9pEm{
+    background: transparent;
+    box-shadow: none;
+}
+
+.gD19oc1L2Rg- .jxUdB556VLE-{
+    background: transparent;
+    box-shadow: none;
+    text-transform: none;
+}
+
+.A83pAHwLuA8-, ._5KwNwvnMbFk-{
+    opacity: 1;
+}
+
+.A83pAHwLuA8- .Button_, .A83pAHwLuA8- .Reactions{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset);
+}
+
+.A83pAHwLuA8- .y-DQp6oYqiA-:not(.f1k-wuae8AM-), .A83pAHwLuA8- .y-DQp6oYqiA-:active {
+    border: var(--Inset);
+    background-color: var(--DarkGreenBG) !important;
+}
+
+.A83pAHwLuA8- .y-DQp6oYqiA-.f1k-wuae8AM- .Count, .A83pAHwLuA8- .y-DQp6oYqiA-.f1k-wuae8AM- path{
+    color: var(--DimListText);
+}
+
+.A83pAHwLuA8- .y-DQp6oYqiA- .Count, .A83pAHwLuA8- ._6MoyAn4aT-M- path{
+    color: var(--Maize);
+}
+
+.A83pAHwLuA8- .CommentCount, .A83pAHwLuA8- .ReactionCount, .A83pAHwLuA8- .CommentIcon path, .A83pAHwLuA8- .UdBLrFZkS-I- path{
+    color: var(--DimListText);
+}
+
+.A83pAHwLuA8- path{
+    fill: currentColor !important;
+}
+
+.LE4X3Zn4Gq0-{
+    background-image: radial-gradient(circle, var(--Maize) 20%, transparent 20%),
+    radial-gradient(circle, transparent 20%, var(--Maize) 20%, transparent 30%),
+    radial-gradient(circle, var(--Maize) 20%, transparent 20%),
+    radial-gradient(circle, var(--Maize) 20%, transparent 20%),
+    radial-gradient(circle, transparent 10%, var(--Maize) 15%, transparent 20%),
+    radial-gradient(circle, var(--Maize) 20%, transparent 20%),
+    radial-gradient(circle, var(--Maize) 20%, transparent 20%),
+    radial-gradient(circle, var(--Maize) 20%, transparent 20%),
+    radial-gradient(circle, var(--Maize) 20%, transparent 20%),
+    radial-gradient(circle, transparent 20%, var(--Maize) 20%, transparent 30%);
+}
+
+
+._7Ul8rpgfZss- button.d3J8HVSgp8Y-:active{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+/* Achievements =====================================================================*/
+._3ns9185LizH61StaAXuAp6, .WIWglS74Z0M-, .kEXFYX9Rzf8-{
+    border-radius: 0% !important;
+}
+
+._3ns9185LizH61StaAXuAp6, .WIWglS74Z0M-{
+    border: var(--Inset);
+}
+.nlbHuSDlmfw-{
+    text-shadow: none;
+}
+
+.HFPHZR2OIsY-, .WIWglS74Z0M- .kEXFYX9Rzf8-{
+    background-color: var(--Maize) !important;
+}
+
+.z6sl2O9fNqw-{
+    background: transparent;
+    box-shadow: none;
+}
+._2YS0EBJmY2Rvs07zZ90UIJ svg path, ._8UtT01H9PIw- svg path:first-of-type:not([fill-rule="evenodd"]){
+    stroke: var(--Maize);
+    fill: var(--Maize);
+}
+._2YS0EBJmY2Rvs07zZ90UIJ svg circle, ._8UtT01H9PIw- svg circle{
+    stroke: var(--MaizeBG);
+    fill: var(--MaizeBG);
+}
+
+.tH67cztsTrD9IF2zpG8ep, .UHtIe8PFi9w-, ._7Ul8rpgfZss- button.d3J8HVSgp8Y-{
+    background-color: var(--GreenBG) !important;
+    border: var(--Outset) !important;
+    border-radius: 0% !important;
+    box-shadow: none;
+    color: var(--OffWhite);
+    transition: none;
+}
+
+/* Your Review =====================================================================*/
+
+._7cfmXUWEYCM-, .IcPtyFelwE4-, .don2ir9V2Bg-, .sYKka8jBKwQ-{
+    fill: var(--Maize);
+}
+
+._7cfmXUWEYCM-, .IcPtyFelwE4-, .don2ir9V2Bg-, .sYKka8jBKwQ-{
+    background: var(--LightGreenBG);
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+.pPDrGEY0Zu4- .EbDIB4Z1fD4- ._1NEGw6cerEqhcblDvEalvd{
+    flex-wrap: wrap;
+}
+
+.pPDrGEY0Zu4- .EbDIB4Z1fD4- ._6TbQgZuwNMr5374_y7IIT, .pPDrGEY0Zu4- .EbDIB4Z1fD4- ._6TbQgZuwNMr5374_y7IIT:hover{
+    border-radius: 0%;
+    border: var(--Outset);
+    background: var(--GreenBG);
+    margin: 0 2px 4px;
+}
+
+.pPDrGEY0Zu4- .EbDIB4Z1fD4- ._22PNg3cCBQ6SytI8Vz6pyT{
+    color: var(--OffWhite);
+}
+
+/* Workshop =====================================================================*/
+._176QJCynkEUSdR_-9btdAW{
+    /* background: repeating-linear-gradient(
+        to right, 
+        transparent, 
+        transparent 10px, 
+        var(--LightGreenBG) 10px, 
+        var(--LightGreenBG) 11px
+    ), repeating-linear-gradient(
+        to bottom, 
+        transparent, 
+        transparent 10px, 
+        var(--LightGreenBG) 10px, 
+        var(--LightGreenBG) 11px
+    ), transparent; */
+    background: transparent;
+}
+
+.jgsVqCio--M-{
+    color: var(--OffWhite);
+}
+
+.xHIANR30EtQ-{
+    background: transparent;
+    box-shadow: none;
+}
+
+.eG4-ZdsuGW0- .YQL7Sbp96LQ- .znZVns7iV38-{
+    color: var(--Maize);
+}
+
+.eG4-ZdsuGW0- ._3BXE-fl5FVM-{
+    background-color: var(--GreenBG);
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+.eG4-ZdsuGW0- ._3BXE-fl5FVM- .SVGIcon_Throbber line{
+    stroke: var(--OffWhite);
+}
+
+/* Community Content =====================================================================*/
+.HuknN6Nq7JE-{
+    text-transform: none;
+    background: transparent;
+    color: var(--Maize);
+}
+.HuknN6Nq7JE- .Sk8b-EmB6z0-{
+    display: none;
+}
+
+.pPDrGEY0Zu4-.kd02BYd1OWw- .EbDIB4Z1fD4-{
+    background: transparent !important;
+    border: none !important;
+    margin: 0;
+    padding: 0;
+}
+
+._2n2CoCKA0VI-{
+    margin: 0 0 0 20px;
+    border: var(--Outset);
+    background-color: var(--GreenBG);
+    color: var(--OffWhite);
+    border-radius: 0%;
+    transition: none;
+}
+
+._2n2CoCKA0VI-:hover{
+    background-color: var(--GreenBG);
+    color: var(--Maize);
+}
+
+.Jmz1nJz-7ms-{
+    padding: 0 5px;
+}
+
+.gBdJVA30Ado-{
+    border-radius: 0%;
+    background-color: var(--GreenBG);
+    box-shadow: none;
+    border: var(--Outset);
+    transition: none;
+}
+
+.gBdJVA30Ado-:hover {
+    box-shadow: none;
+}
+
+._2qN3xIbd6Dk- ._2qN3xIbd6Dk-{
+    color: var(--Maize);
+    text-transform: none;
+}
+
+._2qN3xIbd6Dk- .xxZU8j2aVKQ-{
+    margin-top: 5px;
+}
+
+._2qN3xIbd6Dk- .pHd3fKKsG2I-{
+    color: var(--Label);
+}
+
+.CBgM3aUzCV0-, ._2qN3xIbd6Dk- .Bd-H4HR42hw-{
+    background: transparent;
+}
+
+.CBgM3aUzCV0- .mpa2trzYj5g-, .CBgM3aUzCV0- .mpa2trzYj5g-:hover{
+    filter: brightness(1);
+    transform: scale(1);
+}
+
+.boBrj7odr8A- ._5cgKJDfWK5o-{
+    border-radius: 0%;
+    background: var(--GreenBG);
+    border: var(--Outset);
+    border-left: none;
+    box-shadow: none;
+}
+
+.gBdJVA30Ado- .lOSmd9wxJfg-{
+    border-radius: 0%;
+    border: none;
+    border-bottom: var(--Inset);
+}
+
+.gBdJVA30Ado- .Ff9Dy1k-gts- .mO2TPq0NyBE- .JWyLcn4E9mc-{
+    display: none;
+}
+
+.gBdJVA30Ado- .Ff9Dy1k-gts- .mO2TPq0NyBE- svg path{
+    fill: currentColor;
+}
+
+.Ff9Dy1k-gts-{
+    right: 0;
+    left: auto;
+    transform: translate(0, 0);
+    bottom: 10px;
+}
+
+.gBdJVA30Ado- .Ff9Dy1k-gts- .mO2TPq0NyBE-{
+    opacity: 1;
+    transform: scale(1);
+    background-color: var(--GreenBG);
+    color: var(--DimListText);
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+.gBdJVA30Ado- .Ff9Dy1k-gts- .mO2TPq0NyBE-:hover{
+    color: var(--OffWhite);
+}
+
+.Ff9Dy1k-gts- ._3jZJCp-o6PQ-{
+    filter: var(--DisabledText1Filter);
+}
+
+.Ff9Dy1k-gts- .mO2TPq0NyBE-:hover ._3jZJCp-o6PQ-{
+    filter: var(--DisabledText1Filter);
+}
+
+.Ff9Dy1k-gts- .mO2TPq0NyBE- ._3jZJCp-o6PQ-.Selected, .Ff9Dy1k-gts- .mO2TPq0NyBE- ._3jZJCp-o6PQ-:active{
+    filter: var(--MaizeFilter);
+}
+
+.Ff9Dy1k-gts- .mO2TPq0NyBE-:has(.Selected), .Ff9Dy1k-gts- .mO2TPq0NyBE-:active{
+    border: var(--Inset);
+    background-color: var(--DarkGreenBG);
+}
+
+.z2BHBESSYMM- svg, .z2BHBESSYMM-:hover svg{
+    transition: none;
+    fill: currentColor;
+    color: inherit;
+}
+
+.z2BHBESSYMM-{
+    opacity: 1;
+    transform: scale(1);
+    background-color: var(--GreenBG);
+    border-radius: 0%;
+    border: var(--Outset);
+    color: var(--DimListText);
+    transition: none;
+}
+
+.z2BHBESSYMM-:hover{
+    background-color: var(--GreenBG);
+    color: var(--OffWhite);
+}
+
+.z2BHBESSYMM-:active{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+/* News Overlay =====================================================================*/
+.lwprNSgEnKfVSHIzsgbFi{
+    border: var(--Outset);
+    border-radius: 0%;
+    background: var(--GreenBG);
+    box-shadow: none;
+}
+
+._3X6U9WGaylaJKy73ufW34F ._35gM9i287FT5Vx0nL7vX6o, ._2gdgUZH7TbyBxDYoDIUPVG{
+    background: transparent;
+    box-shadow: none;
+}
+
+._2ZgLvT82YJj60ipYm334jn{
+    padding: 0 24px 24px;
+}
+
+.eti5Ei5_72tAUqiU4F4n0{
+    display: none;
+}
+
+
+._11C0zBKHJu9JWcnIiVQrwJ .ElEkKasilNtwgzyu1rAWv ._30JUMWVZpKjo5yyNMLHj2N{
+    color: var(--Maize);
+    text-transform: none;
+}
+
+._11C0zBKHJu9JWcnIiVQrwJ .ElEkKasilNtwgzyu1rAWv ._3sPONDb9e2ctNJ23X97Rxx, ._11C0zBKHJu9JWcnIiVQrwJ .ElEkKasilNtwgzyu1rAWv ._4K3Bl-RZYjH0IHfPO10FC{
+    color: var(--OffWhite);
+    text-transform: none;
+}
+
+._y2DQDJ5toIRanQZFjDCx ._y2DQDJ5toIRanQZFjDCx{
+    background-color: var(--Maize);
+    color: black;
+}
+
+._3kQsDl2VqtKxYObNcKcTVz > div, .cLK_FdqhScxUTzHU6WVEN{
+    padding: 0;
+    background-color: transparent;
+}
+
+._2dVe4z8QrljeVvM0UzTTJ2, ._1GFRKatJ8pNhUDi-MwuD9D{
+    color: var(--Maize);
+}
+
+._2dVe4z8QrljeVvM0UzTTJ2 svg, ._1GFRKatJ8pNhUDi-MwuD9D svg{
+    fill: currentColor;
+}
+
+._3BVe_okecnI7b_bHj5SS42{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+    margin: 0 20px 20px;
+    padding: 10px;
+}
+
+._3P0Tm2XKLVG_I9wjP3H-Zs._9JzcWM2TPeeznG62hmrtI{
+    border: var(--Outset);
+    background-color: var(--GreenBG);
+    border-radius: 0%;
+    box-shadow: none;
+    transition: none;
+}
+
+._3P0Tm2XKLVG_I9wjP3H-Zs._9JzcWM2TPeeznG62hmrtI:hover{
+    background-color: var(--GreenBG);
+    color: var(--Maize);
+    box-shadow: none;
+}
+
+._3P0Tm2XKLVG_I9wjP3H-Zs._9JzcWM2TPeeznG62hmrtI:active{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+    box-shadow: none;
+}
+
+._3P0Tm2XKLVG_I9wjP3H-Zs._9JzcWM2TPeeznG62hmrtI > svg{
+    fill: currentColor;
+}
+
+.cLK_FdqhScxUTzHU6WVEN ._1qE1yee4Yy4oSuIuIsLKl{
+    display: none;
+}
+
+.cLK_FdqhScxUTzHU6WVEN svg{
+    margin: 0;
+}
+
+._1WrR81F7LFwVlIYbWPsVpv ._2jz0pSZrOgZbg4scAWxojd ._1WrR81F7LFwVlIYbWPsVpv > div{
+    background: var(--LightGreenBG);
+    border-radius: 0%;
+    border: var(--Outset);
+    box-shadow: none;
+}
+
+._1WrR81F7LFwVlIYbWPsVpv ._2jz0pSZrOgZbg4scAWxojd ._1WrR81F7LFwVlIYbWPsVpv > div:hover{
+    background: var(--LightGreenBG);
+    border: var(--Outset);
+    color: var(--Maize);
+}
+
+._1WrR81F7LFwVlIYbWPsVpv ._2jz0pSZrOgZbg4scAWxojd ._1WrR81F7LFwVlIYbWPsVpv > div:active{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+._1WrR81F7LFwVlIYbWPsVpv .-eVfE6paXhA- line, ._1WrR81F7LFwVlIYbWPsVpv .-eVfE6paXhA- polygon{
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+
+.bIoyqcxSbys_LNwXBL-qT{
+    animation: none;
+}
+.bIoyqcxSbys_LNwXBL-qT:active svg{
+    transform: scale(1);
+}
+
+._94dqu89EqN0- .Qhy1dxBoazs-{
+    backdrop-filter: blur(0px) brightness(0.35) saturate(0.75);
+}
+
+/* Achievement Overview Overlay =====================================================================*/
+.Zq-h9GbGs8Y- .VYkhSm5FPfE- .BEEIVZcBKgg-._0frrN2kqWfA-{
+    border: var(--Outset);
+    border-radius: 0%;
+    background: var(--GreenBG);
+    box-shadow: none;
+}
+
+.LGdQvqwvKH0- .Blur{
+    backdrop-filter: brightness(100%) blur(0);
+    background: transparent;
+}
+
+._7erpyTxwY6o-, ._98IB94spva4-{
+    background: var(--GreenBG);
+}
+
+.-u8mYoRjtmg-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    border-radius: 0%;
+}
+
+._9pfKR8SblaE- ._4ePrabVb3bE- .DEvd0xJKbGw-{
+    text-transform: none;
+    columns: var(--OffWhite);
+    font-weight: 500;
+}
+
+.yZ55NhARZGx1Awk2qs8pS{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+    border-radius: 0%;
+}
+
+.yZ55NhARZGx1Awk2qs8pS .HdqP7qEXraE-{
+    transition: none !important;
+    background: var(--Maize) !important;
+    border-radius: 0%;
+}
+
+._9pfKR8SblaE- svg path{
+    stroke: var(--Maize);
+    fill: var(--Maize);
+}
+
+._9pfKR8SblaE- svg circle{
+    stroke: var(--MaizeBG);
+    fill: var(--MaizeBG);
+}
+.k18sWxCDbgs-.-lZeM6FxbKY-::before{
+    box-shadow: none;
+    backdrop-filter: blur(0px);
+    background: transparent;
+}
+
+.ClGEWqq4TSI-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    border-radius: 0%;
+    text-transform: none;
+    font-weight: 500;
+    transform: none;
+}
+
+.ClGEWqq4TSI-:hover{
+    background: var(--GreenBG);
+    color: var(--Maize);
+    text-transform: none;
+}
+
+.ClGEWqq4TSI-.Selected, .S9hh3I3AyQc-.Selected:hover{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+.MJvNunuREPE-{
+    border: var(--Inset);
+    background: var(--DarkGreenBG) !important;
+}
+
+.MJvNunuREPE- .DWq1gCb5dGw- ._2lgHVJbZwxb10Md7bZ6USU{
+    background: var(--MaizeBG)
+}
+
+.MJvNunuREPE- ._1vd1pZ7fwu6SLn898cXkOs{
+    color: var(--Maize);
+}
+
+._17dhGq-FsL8xZBes7dOOlN, ._1WP2YDDWrL5LPHoS04AKx8, .OAV6QqJuXaBPRBW9RaPA6, .MJvNunuREPE- .DWq1gCb5dGw- ._2zUG3h44U0k- .tDzL6L5-2N8-, .MJvNunuREPE- .DWq1gCb5dGw- ._2zUG3h44U0k- ._231lloeMz5EvNkHHGXN6RJ{
+    color: var(--OffWhite);
+    text-transform: none;
+}
+
+.VQbek1VTyOX04qHmTsssW, ._2fFW2raBfeDt3WOPB-aQAq, .MJvNunuREPE- .DWq1gCb5dGw- ._17WmAft0lOwrau_jKP2_JW{
+    color: var(--Label);
+    text-transform: none;
+}
+
+.Zq-h9GbGs8Y- .VYkhSm5FPfE- .gXgENsjUNSk-{
+    background: var(--LightGreenBG);
+    border-radius: 0%;
+    border: var(--Outset);
+    box-shadow: none;
+}
+
+.Zq-h9GbGs8Y- .VYkhSm5FPfE- .gXgENsjUNSk-:hover{
+    background: var(--LightGreenBG);
+    border: var(--Outset);
+    color: var(--Maize);
+}
+
+.Zq-h9GbGs8Y- .VYkhSm5FPfE- .gXgENsjUNSk-:active{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+.VYkhSm5FPfE- .-eVfE6paXhA- line{
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+
+[class*="achievementspage_AchievementTabs"] ._TabContentsScroll::-webkit-scrollbar{
+    background-color: var(--DarkGreenBG);
+    border: var(--Inset);
+}
+
+/* Share popup ===================================================================== */
+.WmMRFd2F9FMje__jWs2c4{
+    background-color: transparent;
+}
+
+._1u63OZOUO8ejFLl83_aFKQ{
+    display: none;
+}
+
+._2IeAww_mcYOwEY7ZZbPoif{
+    border-radius: 0%;
+    border: var(--Inset);
+    background-color: var(--DarkGreenBG);
+    color: var(--OffWhite);
+}
+
+._3P0Tm2XKLVG_I9wjP3H-Zs, ._3P0Tm2XKLVG_I9wjP3H-Zs:hover{
+    border-radius: 0%;
+    border: var(--Outset);
+    background-color: var(--GreenBG);
+    color: white;
+    box-shadow: none;
+}
+
+._3P0Tm2XKLVG_I9wjP3H-Zs:active{
+    border: var(--Inset);
+    background-color: var(--DarkGreenBG);
+}
+
+/* Install popup =====================================================================*/
+.DesktopUI .-L1rZRFyJLA-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+}
+
+.DesktopUI .-L1rZRFyJLA-:hover{
+    background: var(--GreenBG);
+    border: var(--Outset);
+    color: var(--Maize);
+}
+
+.DesktopUI .-L1rZRFyJLA-.ActiveTextChannel{
+    background: var(--DarkGreenBG);
+    border: var(--Inset); 
+    color: var(--Maize);
+}
+
+/* Screenshot hover =====================================================================*/
+.RY34pSt4Lzg-{
+    box-shadow: none;
+}
+.RY34pSt4Lzg- ._3hffuT4F3zE-{
+    background: var(--GreenBG);
+    border: var(--Outset);
+}
+
+.RY34pSt4Lzg- ._3hffuT4F3zE- .Blur{
+    display: none;
+}
+
+.F2-xTj7wG-g- .Unlocked{
+    background: var(--DarkGreenBG);
+    border: var(--Inset);
+    color: var(--Label);
+}
+
+.F2-xTj7wG-g- .Unlocked .N2My-cWijWM-{
+    color: var(--Maize);
+    border: none;
+}
+
+/* Eula =====================================================================*/
+._5fd3cqsSm9k-{
+    background: var(--DarkGreenBG);
+    transition-property: transform;
+}
+
+.DesktopUI .O9BWEAwGdk4- .wKvQpk8PWZk-{
+    box-shadow: none;
+    border: var(--Inset);
+    background: var(--DarkGreenBG)
+}
+
+/* Controller popup =====================================================================*/*/
+.DesktopUI [class*="controllerconfigurator_interstitial_ConfiguratorInterstitialContainer"]{
+    background: var(--GreenBG);
+    color: var(--OffWhite);
+    border: var(--Outset);
+}

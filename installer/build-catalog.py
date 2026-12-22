@@ -69,7 +69,7 @@ def main() -> None:
                 {
                     "name": skin["name"],
                     "description": skin["description"],
-                    "author": "o2steam",
+                    "author": "MapleAtMorning, with o2steam changes" if folder.name == "OldSteam-Theme" else "o2steam",
                     "owner": skin["github"]["owner"],
                     "repo": skin["github"]["repo_name"],
                     "version": version,
