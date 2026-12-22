@@ -1,3 +1,9 @@
+:root{ /* theme colours: universal.css is not loaded on community pages inside Steam, so they are defined here too */
+	--LightGreenBG:#5a6a50; --GreenBG:#4c5844; --DarkGreenBG:#3e4637; --BorderBright:#808080; --BorderDark:#282e22;
+	--OffWhite:#d8ded3; --Maize:#c4b550; --MaizeBG:#91863c; --Label:#a0aa95; --DimListText:#758666;
+	--DisabledText1:#75806f; --DisabledText2:#282e22; --FullGreen:#7ea64b;
+	--Inset:1px inset #808080; --Outset:1px outset #808080;
+}
 /* OldSteam: the classic community pages (discussions, profiles, groups,
    inventory, workshop items, guides, search). */
 body.DesktopUI, .DesktopUI body, .DesktopUI .responsive_page_content, .DesktopUI .apphub_background,
