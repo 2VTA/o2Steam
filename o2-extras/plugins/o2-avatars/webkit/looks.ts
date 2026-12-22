@@ -69,7 +69,7 @@ export function lookCss(look: Look): string {
 	let css = '';
 	if (look.background) {
 		const at = `${look.bgX}% ${look.bgY}%`;
-		const layers = `linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.28)), url("${look.background}") ${at} / cover no-repeat`;
+		const layers = `url("${look.background}") ${at} / cover no-repeat`;
 		// zoomed in, the picture is its own layer behind the page, so that it can be scaled around the chosen spot
 		css +=
 			look.bgZoom > 100

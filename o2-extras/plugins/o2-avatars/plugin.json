@@ -2,7 +2,7 @@
 	"name": "o2-avatars",
 	"common_name": "o2steam Avatars & Profiles",
 	"description": "A custom avatar (GIFs too) and a custom profile look (your background, or the whole page as a terminal) that every o2steam user sees on you.",
-	"version": "0.5.4",
+	"version": "0.5.5",
 	"useBackend": false,
 	"frontend": "frontend"
 }
