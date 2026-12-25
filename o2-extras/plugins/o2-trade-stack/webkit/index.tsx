@@ -8,6 +8,9 @@
  * show as one slot with a count, and clicking the count takes some back out. The items are moved with Steam's own
  * MoveItemToTrade(), so the offer behaves exactly as if you had dragged them one by one. Nothing is sent: you
  * still press Make Offer yourself.
+ *
+ * It also stacks the items in the list of offers, and on an inventory page shows what the open game's items are
+ * worth on the market, dearest first, with a price to list each at.
  */
 
 const W = window as any;
@@ -680,13 +683,197 @@ function stackLists() {
 	}
 }
 
+// ---- the value of an inventory -----------------------------------------------------------------------------
+// On an inventory page: every marketable item of the open game with Steam's lowest listing, dearest first, and
+// what to list one at. Only a suggestion: selling is still done with Steam's own Sell button.
+
+function isInventoryPage() {
+	return location.hostname.endsWith('steamcommunity.com') && /^\/(id|profiles)\/[^/]+\/inventory/.test(location.pathname);
+}
+
+interface Owned {
+	rgItem: any;
+	name: string;
+	count: number;
+}
+
+async function loadOwned(owner: string, appid: number, context: string): Promise<Owned[]> {
+	const kinds = new Map<string, Owned>();
+	let start = '';
+	// 2000 at a time; the limit on pages only stops a reply that never ends
+	for (let page = 0; page < 20; page++) {
+		const response = await fetch(`/inventory/${owner}/${appid}/${context}?l=english&count=2000${start ? `&start_assetid=${start}` : ''}`);
+		if (!response.ok) throw new Error(response.status === 429 ? 'Steam says too many requests, try again in a few minutes' : `Steam answered ${response.status} (is the inventory private?)`);
+		const data = await response.json();
+		const descriptions = new Map<string, any>((data?.descriptions ?? []).map((d: any) => [`${d.classid}_${d.instanceid ?? 0}`, d]));
+		for (const asset of data?.assets ?? []) {
+			const d = descriptions.get(`${asset.classid}_${asset.instanceid ?? 0}`);
+			if (!d?.marketable || !d.market_hash_name) continue;
+			const kind = kinds.get(d.market_hash_name) ?? { rgItem: { ...d, appid }, name: String(d.market_name ?? d.name), count: 0 };
+			kind.count += Number(asset.amount) || 1;
+			kinds.set(d.market_hash_name, kind);
+		}
+		if (!data?.more_items) break;
+		start = String(data.last_assetid);
+	}
+	return [...kinds.values()].sort((a, b) => b.count - a.count);
+}
+
+// The seller's part, worked out by Steam's own script on the page: Steam and the game each take a percentage but never less
+// than a smallest amount, which is most of the price of a cheap item. The amounts are in hundredths (0.12 SR = 12).
+const SMALLEST: Record<number, number> = { 31: 4, 32: 4 };
+
+function sellAdvice(lowest: string): string {
+	if (typeof W.GetItemPriceFromTotal !== 'function') return '';
+	const own = W.g_rgWalletInfo;
+	const wallet = Number(own?.wallet_currency) === currency() && own?.wallet_market_minimum ? own : { wallet_market_minimum: SMALLEST[currency()] ?? 1 };
+	const smallest = Number(wallet.wallet_market_minimum) || 1;
+	const list = Math.max(Math.round(priceNumber(lowest) * 100) - (Number(wallet.wallet_currency_increment) || 1), smallest * 3);
+	return `list at ${money(list / 100, lowest)} → you get ≈ ${money(W.GetItemPriceFromTotal(list, wallet) / 100, lowest)}`;
+}
+
+const VALUE_CSS = `
+#o2val { margin: 8px 0; font-size: 13px;
+	--v-bg: var(--o2-bg, var(--vhs-panel, var(--GreenBG, var(--main-background, #1b2838))));
+	--v-text: var(--o2-fg, var(--vhs-ink, var(--OffWhite, #dfe3e6)));
+	--v-accent: var(--o2-fg, var(--vhs-acc, var(--Maize, #66c0f4)));
+	color: var(--v-text); }
+#o2val button, #o2val select { cursor: pointer; padding: 6px 12px; margin-right: 8px; background: var(--v-bg); color: var(--v-text); border: 1px solid color-mix(in srgb, var(--v-text) 35%, transparent); font: inherit; }
+#o2val-box { display: none; margin-top: 8px; background: var(--v-bg); border: 1px solid color-mix(in srgb, var(--v-text) 35%, transparent); }
+#o2val-box.on { display: block; }
+#o2val-head { padding: 8px 10px; font-weight: 700; color: var(--v-accent); }
+#o2val-rows { max-height: 360px; overflow-y: auto; }
+.o2val-row { display: flex; gap: 10px; padding: 5px 10px; border-top: 1px solid color-mix(in srgb, var(--v-text) 14%, transparent); }
+.o2val-row span:first-child { flex: 1; min-width: 0; }
+.o2val-row small { display: block; opacity: .65; }
+`;
+
+function mountValue() {
+	if (document.getElementById('o2val')) return true;
+	const place = document.getElementById('inventories');
+	if (!place || !W.g_ActiveInventory) return false;
+	const style = document.createElement('style');
+	style.textContent = VALUE_CSS;
+	document.head.appendChild(style);
+
+	const make = (tag: string, id: string, parent: HTMLElement, text = '') => {
+		const el = document.createElement(tag);
+		el.id = id;
+		el.textContent = text;
+		parent.appendChild(el);
+		return el;
+	};
+	const root = document.createElement('div');
+	root.id = 'o2val';
+	place.parentElement!.insertBefore(root, place);
+	const button = make('button', 'o2val-toggle', root, 'Inventory value') as HTMLButtonElement;
+	button.type = 'button';
+	const select = make('select', 'o2val-currency', root) as HTMLSelectElement;
+	for (const [id, code] of CURRENCIES) select.add(new Option(code, String(id)));
+	select.value = String(currency());
+	const box = make('div', 'o2val-box', root);
+	const head = make('div', 'o2val-head', box);
+	const rows = make('div', 'o2val-rows', box);
+
+	let owned: Owned[] = [];
+	let shown = ''; // which game is listed
+	let drawn = '';
+
+	const draw = () => {
+		if (!box.classList.contains('on') || !owned.length) return;
+		const priced = owned.map((kind) => ({ kind, price: priceOf(kind.rgItem) }));
+		const signature = `${shown}|${priceVersion}|${currency()}`;
+		if (signature === drawn) return;
+		drawn = signature;
+		const worth = (p?: string) => (p ? priceNumber(p) : -1);
+		priced.sort((a, b) => worth(b.price) * b.kind.count - worth(a.price) * a.kind.count);
+		let total = 0;
+		let sample = '';
+		let waiting = 0;
+		for (const { kind, price } of priced) {
+			if (price === undefined) waiting++;
+			else if (price) {
+				total += priceNumber(price) * kind.count;
+				sample = price;
+			}
+		}
+		const items = owned.reduce((sum, kind) => sum + kind.count, 0);
+		head.textContent = `${sample ? `≈ ${money(total, sample)}` : '—'} · ${items} marketable items, ${owned.length} kinds${waiting ? ` · still asking about ${waiting}` : ''}`;
+		rows.textContent = '';
+		for (const { kind, price } of priced) {
+			const row = make('div', '', rows);
+			row.className = 'o2val-row';
+			const name = make('span', '', row, `${kind.count} × ${kind.name}`);
+			if (price) make('small', '', name, sellAdvice(price));
+			make('span', '', row, price === undefined ? '…' : price ? money(priceNumber(price) * kind.count, price) : 'no price');
+		}
+	};
+
+	const load = async () => {
+		const inventory = W.g_ActiveInventory;
+		const owner = String(inventory?.m_owner?.strSteamId ?? inventory?.owner?.strSteamId ?? W.g_ActiveUser?.strSteamId ?? '');
+		const appid = Number(inventory?.appid ?? inventory?.m_appid);
+		const context = String(inventory?.contextid ?? inventory?.m_contextid ?? '');
+		// "0" is Steam's tab for all of a game's contexts at once; games keep their items in 2, Steam itself in 6
+		const real = context && context !== '0' ? context : appid === 753 ? '6' : '2';
+		const key = `${owner}|${appid}|${real}`;
+		if (!owner || !appid || key === shown) return;
+		shown = key;
+		drawn = '';
+		owned = [];
+		priceQueue.length = 0;
+		rows.textContent = '';
+		head.textContent = 'Reading the inventory…';
+		try {
+			const found = await loadOwned(owner, appid, real);
+			if (shown !== key) return;
+			owned = found;
+			if (!owned.length) head.textContent = 'Nothing here can be sold on the market.';
+			draw();
+		} catch (e: any) {
+			head.textContent = String(e?.message ?? e);
+			shown = '';
+			box.dataset.failed = '1';
+		}
+	};
+
+	button.addEventListener('click', () => {
+		const on = !box.classList.contains('on');
+		box.classList.toggle('on', on);
+		delete box.dataset.failed;
+		if (!on) {
+			priceQueue.length = 0;
+			drawn = '';
+		} else {
+			void load();
+			draw();
+		}
+	});
+	select.addEventListener('change', () => {
+		try { localStorage.setItem('o2price-currency', select.value); } catch {}
+		priceQueue.length = 0;
+		draw();
+	});
+	setInterval(() => {
+		if (!box.classList.contains('on') || box.dataset.failed) return;
+		void load(); // the open game may have been changed
+		draw();
+	}, 1500);
+	return true;
+}
+
 export default async function WebkitMain() {
 	const offers = isOffersPage();
-	if (!offers && !isTradeOfferPage()) return;
+	const owned = isInventoryPage();
+	if (!offers && !owned && !isTradeOfferPage()) return;
 	// it can arrive twice in a window that also loads plugins the usual way
 	if (W.__o2trade) return;
 	W.__o2trade = true;
 	console.log('[o2 trade] loaded');
+	if (owned) {
+		const wait = setInterval(() => { if (mountValue()) clearInterval(wait); }, 700);
+		return;
+	}
 	if (offers) document.body.classList.add('o2t-offers');
 	injectStyles();
 	followTheme();

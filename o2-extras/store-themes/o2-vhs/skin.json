@@ -2,7 +2,7 @@
 	"name": "o2 VHS Tape",
 	"description": "Steam as an old VHS tape: faded tape colours, colour fringing, interlace lines, grain, a tracking band, the VCR on-screen display with a tape counter, TV corners and a VCR sign-in screen. Nothing is loaded from the internet.",
 	"author": "Ryder (o2cord)",
-	"version": "1.1.1",
+	"version": "1.1.2",
 	"github": {
 		"owner": "2VTA",
 		"repo_name": "o2-vhs"

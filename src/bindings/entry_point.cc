@@ -391,6 +391,8 @@ builtin_payload head::millennium_backend::Core_FetchStoreJson(const builtin_payl
     }
 
     const std::string url = args["url"].get<std::string>();
+    // web pages may call this too: "/../" would step out of the allowed folders below
+    const bool steps_out = url.find("..") != std::string::npos || url.find('\\') != std::string::npos || url.find("%2e") != std::string::npos || url.find("%2E") != std::string::npos;
     static const char* allowed_prefixes[] = {
         "https://steambrew.app/api/v1/plugins",
         "https://steambrew.app/api/v2", // Millennium's theme list
@@ -411,7 +413,7 @@ builtin_payload head::millennium_backend::Core_FetchStoreJson(const builtin_payl
 
     bool allowed = false;
     for (const char* prefix : allowed_prefixes) {
-        if (url.rfind(prefix, 0) == 0) {
+        if (!steps_out && url.rfind(prefix, 0) == 0) {
             allowed = true;
             break;
         }
@@ -831,7 +833,13 @@ builtin_payload head::millennium_backend::Core_GetPluginBackendLogs(const builti
 /** Update Millennium API */
 builtin_payload head::millennium_backend::Core_UpdateMillennium(const builtin_payload& args)
 {
-    m_millennium_updater->update(args["downloadUrl"], args["downloadSize"], args["background"]);
+    const auto release = m_millennium_updater->has_any_updates()["platformRelease"];
+    if (!release.is_object() || !release.contains("browser_download_url")) {
+        LOG_ERROR("Core_UpdateMillennium called, but there is no release to install.");
+        return {};
+    }
+
+    m_millennium_updater->update(release["browser_download_url"].get<std::string>(), release.value("size", size_t{ 0 }), args["background"]);
     return {};
 }
 

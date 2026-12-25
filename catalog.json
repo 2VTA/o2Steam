@@ -50,9 +50,9 @@
       "name": "o2steam Notifications",
       "description": "One list for who commented, who sent you a trade offer and who is no longer in your friends. Reads Steam's own data inside the client, nothing is sent anywhere else.",
       "author": "o2steam",
-      "version": "0.1.1",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-notifications-0.1.1.zip",
-      "size": 5314
+      "version": "0.1.2",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-notifications-0.1.2.zip",
+      "size": 5629
     },
     {
       "pluginName": "o2-profile-tools",
@@ -68,9 +68,9 @@
       "name": "o2steam Trade Plus",
       "description": "Trade offers: identical items stack into one tile and you pick how many to add, a summary of both sides, and the trade window in your o2steam theme colours.",
       "author": "o2steam",
-      "version": "0.4.1",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-trade-stack-0.4.1.zip",
-      "size": 8481
+      "version": "0.5.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-trade-stack-0.5.1.zip",
+      "size": 9936
     }
   ],
   "themes": [
@@ -80,9 +80,9 @@
       "author": "o2steam",
       "owner": "2VTA",
       "repo": "o2-retro",
-      "version": "1.4.3",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-retro-1.4.3.zip",
-      "size": 22034
+      "version": "1.4.4",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-retro-1.4.4.zip",
+      "size": 22087
     },
     {
       "name": "o2 VHS Tape",
@@ -90,9 +90,9 @@
       "author": "o2steam",
       "owner": "2VTA",
       "repo": "o2-vhs",
-      "version": "1.1.1",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-vhs-1.1.1.zip",
-      "size": 18442
+      "version": "1.1.2",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-vhs-1.1.2.zip",
+      "size": 18523
     },
     {
       "name": "OldSteam",
@@ -100,9 +100,9 @@
       "author": "MapleAtMorning, with o2steam changes",
       "owner": "MapleAtMorning",
       "repo": "OldSteam-Theme",
-      "version": "1.0.2-o2.3",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/OldSteam-Theme-1.0.2-o2.3.zip",
-      "size": 65265
+      "version": "1.0.2-o2.4",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/OldSteam-Theme-1.0.2-o2.4.zip",
+      "size": 65307
     }
   ]
 }

@@ -29,17 +29,22 @@
  */
 
 #include "mep/mep_server.h"
+#include "millennium/win32_text.h"
 
 #ifdef _WIN32
 #include <winsock2.h>
 #include <afunix.h>
 #pragma comment(lib, "ws2_32.lib")
-#else
-#if defined(__APPLE__)
-#include <sys/endian.h>
+#elif defined(__APPLE__)
+#include <libkern/OSByteOrder.h>
+#define htole32(x) OSSwapHostToLittleInt32(x)
+#define le32toh(x) OSSwapLittleToHostInt32(x)
+#include <fcntl.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
 #else
 #include <endian.h>
-#endif
 #include <fcntl.h>
 #include <sys/socket.h>
 #include <sys/un.h>
@@ -170,6 +175,15 @@ struct client_subscriptions
 
 } // namespace
 
+std::string default_socket_path()
+{
+#ifdef _WIN32
+    return win32_text::temp_directory() + "\\millennium-mep.sock";
+#else
+    return "/tmp/millennium-mep.sock";
+#endif
+}
+
 server::server(router& r, std::string socket_path) : m_router(r), m_socket_path(std::move(socket_path))
 {
 }
@@ -192,7 +206,7 @@ void server::start()
         throw std::system_error(WSAGetLastError(), std::system_category(), "mep: WSAStartup()");
     }
 
-    ::DeleteFileA(m_socket_path.c_str());
+    ::DeleteFileW(win32_text::utf8_to_wide(m_socket_path).c_str());
 
     m_server_fd = static_cast<socket_t>(::WSASocketW(AF_UNIX, SOCK_STREAM, 0, nullptr, 0, WSA_FLAG_NO_HANDLE_INHERIT));
     if (m_server_fd == INVALID_SOCKET) {
@@ -263,7 +277,7 @@ void server::stop()
 #ifdef _WIN32
         ::shutdown(m_server_fd, SD_BOTH);
         close_socket(m_server_fd);
-        ::DeleteFileA(m_socket_path.c_str());
+        ::DeleteFileW(win32_text::utf8_to_wide(m_socket_path).c_str());
 #else
         ::shutdown(m_server_fd, SHUT_RDWR);
         close_socket(m_server_fd);

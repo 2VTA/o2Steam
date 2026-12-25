@@ -44,6 +44,14 @@ export const fixtures: BackendFixtures<typeof backend> = {
         response: "/home/test/.steam/steam",
     },
 
+    store: {
+        fetchJson: {
+            route: "Core_FetchStoreJson",
+            args: ["https://example.com/plugins.json"],
+            response: { success: true, body: "[]" },
+        },
+    },
+
     plugins: {
         getPlugins: {
             route: "Core_FindAllPlugins",
@@ -146,6 +154,11 @@ export const fixtures: BackendFixtures<typeof backend> = {
             route: "Core_InstallTheme",
             args: ["owner", "repo"],
             response: { success: true, started: true, opId: 2 },
+        },
+        installZip: {
+            route: "Core_InstallThemeZip",
+            args: ["https://example.com/theme.zip", 2048],
+            response: { success: true, started: true, opId: 3 },
         },
         uninstall: {
             route: "Core_UninstallTheme",

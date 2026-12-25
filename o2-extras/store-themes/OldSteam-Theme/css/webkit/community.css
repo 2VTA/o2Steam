@@ -240,7 +240,8 @@ body.DesktopUI, .DesktopUI body, .DesktopUI .responsive_page_content, .DesktopUI
 .pagecontent:has(#tabcontent_inventory){ margin-left: auto !important; margin-right: auto !important; float: none !important; }
 .pagecontent:has(#tabcontent_inventory), .pagecontent:has(#tabcontent_inventory) .maincontent{ width: 1200px !important; max-width: none !important; }
 #mainContents:has(> #tabcontent_inventory){ display: flex !important; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px; width: 1180px !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; }
-#mainContents:has(> #tabcontent_inventory) > :not(.tabitems_ctn):not(#tabcontent_inventory):not([id^=market_headertip]){ flex: 0 0 100% !important; order: -1; text-align: right; box-sizing: border-box; }
+#mainContents:has(> #tabcontent_inventory) > :not(.tabitems_ctn):not(#tabcontent_inventory):not([id^=market_headertip]){ flex: 0 0 100% !important; min-width: 0; max-width: 100%; order: -1; text-align: right; box-sizing: border-box; }
+#mainContents:has(> #tabcontent_inventory) > :not(.tabitems_ctn):not(#tabcontent_inventory):not([id^=market_headertip]):not(:has(a[href*=tradeoffers])){ text-align: left; }
 #mainContents:has(> #tabcontent_inventory) > .tabitems_ctn{ flex: 0 0 240px; width: 240px !important; }
 #mainContents:has(> #tabcontent_inventory) > #tabcontent_inventory{ flex: 0 0 926px; width: 926px !important; }
 .games_list_tabs_ctn{ width: auto !important; }

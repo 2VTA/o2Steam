@@ -56,9 +56,10 @@ interface Saved {
 	seenAt: number;
 	followed: boolean;
 	popup: boolean;
+	tradePopup: boolean;
 }
 
-const fresh = (): Saved => ({ items: [], friends: null, seenAt: Date.now(), followed: false, popup: true });
+const fresh = (): Saved => ({ items: [], friends: null, seenAt: Date.now(), followed: false, popup: true, tradePopup: true });
 
 const state = {
 	account: '',
@@ -72,6 +73,7 @@ const state = {
 	closedAt: 0,
 };
 const docs = new Set<Document>();
+const startedAt = Date.now();
 
 // ---------------------------------------------------------------- storage
 
@@ -173,7 +175,9 @@ async function poll() {
 	if (!useAccount()) return;
 	try {
 		const data = await steamLoader()(friendStore.m_CMInterface.m_ServiceTransport, state.account, 0, undefined, undefined, true, false);
-		add((data.notifications ?? []).map(toItem).filter(Boolean) as Item[]);
+		const added = add((data.notifications ?? []).map(toItem).filter(Boolean) as Item[]);
+		// only offers that arrived since Steam was started, not the backlog of the first check
+		for (const item of added) if (item.kind === 'trade' && item.at > startedAt && state.saved.tradePopup) popup(item.name || 'Someone', 'sent you a trade offer');
 		state.error = '';
 	} catch (e: any) {
 		state.error = String(e?.message ?? e);
@@ -331,22 +335,28 @@ function ensureStyle(doc: Document) {
 	if (doc.getElementById(STYLE_ID)) return;
 	const style = doc.createElement('style');
 	style.id = STYLE_ID;
+	// each theme names its colours differently; with none of them the text takes the bell's colour
+	const fg = 'var(--o2-fg,var(--vhs-ink,var(--OffWhite,var(--o2n-bell,#dcdedf))))';
+	const themed = (other: string) => `var(--o2-bg,var(--vhs-panel,var(--GreenBG,var(--main-background,${other}))))`;
+	const font = 'var(--o2-font,var(--vhs-font,sans-serif))';
+	const line = `color-mix(in srgb,${fg} 35%,transparent)`;
+	const hover = `color-mix(in srgb,${fg} 16%,transparent)`;
 	style.textContent = `
-#${BUTTON_ID}{-webkit-app-region:no-drag;position:relative;height:24px;min-width:48px;margin-right:8px;border:0;border-radius:2px;background:rgba(103,112,123,.28);color:#dcdedf;font:700 12px sans-serif;cursor:pointer}
-#${BUTTON_ID}:hover{background:rgba(103,112,123,.55)}
-#${BUTTON_ID}>i{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:8px;background:#5c7e10;color:#fff;font:700 10px/15px sans-serif;font-style:normal;padding:0 3px;box-sizing:border-box}
-#${PANEL_ID}{width:380px;height:460px;display:flex;flex-direction:column;background:#23262e;border:1px solid rgba(255,255,255,.12);color:#c6d4df;font-size:13px;box-sizing:border-box}
+#${BUTTON_ID}{-webkit-app-region:no-drag;position:relative;height:24px;min-width:48px;margin-right:8px;border:1px solid ${line};border-radius:2px;background:${themed('rgba(103,112,123,.28)')};color:${fg};font:700 12px ${font};cursor:pointer}
+#${BUTTON_ID}:hover{box-shadow:inset 0 0 0 99px ${hover}}
+#${BUTTON_ID}>i{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:8px;background:var(--o2-fg,var(--vhs-acc,var(--Maize,#5c7e10)));color:var(--o2-bg,var(--vhs-bg,var(--BorderDark,#fff)));font:700 10px/15px ${font};font-style:normal;padding:0 3px;box-sizing:border-box}
+#${PANEL_ID}{width:380px;height:460px;display:flex;flex-direction:column;background:${themed('#23262e')};border:1px solid ${line};color:var(--o2-fg,var(--vhs-ink,var(--OffWhite,#c6d4df)));font-family:${font};font-size:13px;box-sizing:border-box}
 #${PANEL_ID} button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 10px;border-radius:2px}
-#${PANEL_ID} button:hover{background:rgba(255,255,255,.08)}
+#${PANEL_ID} button:hover{background:${hover}}
 .o2n-tabs{display:flex;gap:2px;padding:6px;border-bottom:1px solid rgba(255,255,255,.08)}
-.o2n-tabs .o2n-on{background:rgba(26,143,232,.35);color:#fff}
+.o2n-tabs .o2n-on{background:${hover};box-shadow:inset 0 -2px 0 ${fg}}
 .o2n-list{overflow:auto;flex:1;min-height:80px}
 .o2n-row{display:flex;gap:10px;padding:9px 12px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05);border-left:3px solid transparent}
 .o2n-row:hover{background:rgba(255,255,255,.06)}
-.o2n-new{border-left-color:#1a8fe8;background:rgba(26,143,232,.08)}
+.o2n-new{border-left-color:var(--o2-fg,var(--vhs-acc,var(--Maize,#1a8fe8)));background:${hover}}
 .o2n-face{width:34px;height:34px;border-radius:2px;flex:none;background:#333}
 .o2n-body{flex:1;min-width:0;line-height:17px}
-.o2n-body b{color:#fff}
+.o2n-body b{color:${fg}}
 .o2n-removed b{color:#ff7b72}
 .o2n-text{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .o2n-time{opacity:.55;font-size:11px;flex:none}
@@ -367,6 +377,8 @@ function decorate(doc: Document) {
 		button = el(doc, 'button', { id: BUTTON_ID, title: 'o2steam notifications', onclick: (e: Event) => { e.stopPropagation(); togglePanel(e.currentTarget as HTMLElement); } });
 		bar.prepend(button);
 	}
+	const color = bell.ownerDocument.defaultView.getComputedStyle(bell).color;
+	if (button.style.getPropertyValue('--o2n-bell') !== color) button.style.setProperty('--o2n-bell', color);
 	const count = unseen();
 	const label = `o2|${count}`;
 	if (button.dataset.label === label) return;
@@ -413,7 +425,7 @@ function Panel() {
 	const { ToggleField, DialogButton } = W.MILLENNIUM_API;
 	const [, force] = React.useReducer((x: number) => x + 1, 0);
 	const h = React.createElement;
-	const toggle = (label: string, key: 'popup' | 'followed') => {
+	const toggle = (label: string, key: 'popup' | 'followed' | 'tradePopup') => {
 		const flip = () => {
 			state.saved[key] = !state.saved[key];
 			persist();
@@ -427,6 +439,7 @@ function Panel() {
 		{ style: { fontSize: 13, lineHeight: '19px', padding: '8px 4px' } },
 		h('div', { style: { marginBottom: 10 } }, 'Press the "o2" button next to the bell at the top of Steam.'),
 		toggle('Popup when someone is no longer your friend', 'popup'),
+		toggle('Popup when a trade offer arrives', 'tradePopup'),
 		toggle('Show replies in threads I follow', 'followed'),
 		h('div', { style: { opacity: 0.75, marginTop: 8 } }, 'Removals are noticed from the day you turn this on. Removing someone from a web page yourself also shows here.'),
 	);
