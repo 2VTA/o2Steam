@@ -65,12 +65,12 @@
     },
     {
       "pluginName": "o2-trade-stack",
-      "name": "o2steam Trade Stacks",
-      "description": "Trade offers: identical items (keys, metal, cases...) stack into one tile with a count, and you pick how many to add.",
+      "name": "o2steam Trade Plus",
+      "description": "Trade offers: identical items stack into one tile and you pick how many to add, a summary of both sides, and the trade window in your o2steam theme colours.",
       "author": "o2steam",
-      "version": "0.1.0",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-trade-stack-0.1.0.zip",
-      "size": 3815
+      "version": "0.4.1",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-trade-stack-0.4.1.zip",
+      "size": 8481
     }
   ],
   "themes": [
@@ -100,9 +100,9 @@
       "author": "MapleAtMorning, with o2steam changes",
       "owner": "MapleAtMorning",
       "repo": "OldSteam-Theme",
-      "version": "1.0.2-o2.2",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/OldSteam-Theme-1.0.2-o2.2.zip",
-      "size": 65193
+      "version": "1.0.2-o2.3",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/OldSteam-Theme-1.0.2-o2.3.zip",
+      "size": 65265
     }
   ]
 }

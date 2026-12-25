@@ -254,7 +254,8 @@ html:not(.o2x) .games_list_tabs .games_list_tab{ background: var(--GreenBG) !imp
 html:not(.o2x) .games_list_tabs .games_list_tab:hover{ background: var(--LightGreenBG) !important; color: var(--Maize) !important; }
 html:not(.o2x) .games_list_tabs .games_list_tab.active{ background: var(--DarkGreenBG) !important; border: var(--Inset) !important; color: var(--Maize) !important; }
 html:not(.o2x) .inventory_page, html:not(.o2x) #tabcontent_inventory, html:not(.o2x) .inventory_ctn{ background: var(--DarkGreenBG) !important; }
-html:not(.o2x) .itemHolder{ background: var(--GreenBG) !important; border: var(--Inset) !important; }
+/* outline, not border: a border makes each slot 2px bigger and the last column of the grid wraps (trade window) */
+html:not(.o2x) .itemHolder{ background: var(--GreenBG) !important; outline: var(--Inset); outline-offset: -1px; }
 html:not(.o2x) .inventory_page_right, html:not(.o2x) .item_desc_content, html:not(.o2x) .inventory_iteminfo{ background: var(--GreenBG) !important; border: var(--Outset) !important; border-radius: 0 !important; }
 html:not(.o2x) .filter_ctn, html:not(.o2x) .filter_ctn *{ color: var(--OffWhite); }
 html:not(.o2x) .item_desc_description, html:not(.o2x) .item_desc_game_info{ color: var(--OffWhite) !important; }

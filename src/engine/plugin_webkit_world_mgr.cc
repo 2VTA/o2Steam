@@ -75,6 +75,13 @@ void webkit_world_mgr::initialize()
 }
 
 
+// o2steam: pages opened by another page are left alone (sign-in windows and the like), except a trade offer, which
+// Steam always opens that way and which plugins are made for
+static bool is_left_alone(const nlohmann::json& target_info, const std::string& url)
+{
+    return target_info.value("canAccessOpener", false) && url.rfind("https://steamcommunity.com/tradeoffer/", 0) != 0;
+}
+
 bool webkit_world_mgr::is_valid_target_url(const std::string& url) const
 {
     return target_url(url).allows_webkit_injection(m_network_hook_ctl->get_hook_list());
@@ -298,9 +305,8 @@ void webkit_world_mgr::target_create_hdlr(const json& params)
 
     const auto& target_info = params["targetInfo"];
     if (!target_info.contains("canAccessOpener") || !target_info.contains("url") || !target_info.contains("targetId")) return;
-    if (target_info["canAccessOpener"].get<bool>()) return;
-
     std::string url = target_info["url"].get<std::string>();
+    if (is_left_alone(target_info, url)) return;
     std::string target_id = target_info["targetId"].get<std::string>();
 
     if (!is_valid_target_url(url)) return;
@@ -352,13 +358,11 @@ void webkit_world_mgr::target_change_hdlr(const json& params)
     std::string target_id = target_info["targetId"].get<std::string>();
     std::string url;
 
-    if (target_info.contains("canAccessOpener") && target_info["canAccessOpener"].get<bool>()) {
-        return;
-    }
-
     if (target_info.contains("url") && target_info["url"].is_string()) {
         url = target_info["url"].get<std::string>();
     }
+
+    if (is_left_alone(target_info, url)) return;
 
     if (!is_valid_target_url(url)) return;
     {
