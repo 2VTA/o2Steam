@@ -14,21 +14,6 @@
       "miniY": 0,
       "miniZoom": 100,
       "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199796970849-mini-mxuh8wdh.gif"
-    },
-    "76561199822771173": {
-      "style": "terminal",
-      "color": "#565c05",
-      "color2": "#eeff00",
-      "title": "",
-      "motd": "رايدر زي اخويا",
-      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mxz7prec.jpg",
-      "bgX": 50,
-      "bgY": 50,
-      "bgZoom": 100,
-      "miniX": 50,
-      "miniY": 17.5,
-      "miniZoom": 100,
-      "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mini-mxz723p0.jpg"
     }
   }
 }
