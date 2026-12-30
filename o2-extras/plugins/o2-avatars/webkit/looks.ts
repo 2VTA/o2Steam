@@ -17,10 +17,13 @@ export interface Look {
 	background: string;
 	/** Picture of the little hover card (mini profile); the background when empty. */
 	mini: string;
-	/** Which part of the background shows (0-100 across and down) and how far it is zoomed in (100-300). */
+	/** Which part of the background shows (0-100 across and down) and its zoom (20-300): 100 fills the screen,
+	 *  less makes the picture smaller than the screen, so a small or tall picture is not stretched and blurred. */
 	bgX: number;
 	bgY: number;
 	bgZoom: number;
+	/** Below 100: repeat the picture to fill the rest of the screen (else it stays black there). */
+	bgTile: boolean;
 	/** The same for the picture of the mini profile. */
 	miniX: number;
 	miniY: number;
@@ -52,7 +55,8 @@ export function cleanLooks(json: any): Record<string, Look> {
 			mini: picture(raw.mini),
 			bgX: num(raw.bgX, 0, 100, 50),
 			bgY: num(raw.bgY, 0, 100, 50),
-			bgZoom: num(raw.bgZoom, 100, 300, 100),
+			bgZoom: num(raw.bgZoom, 20, 300, 100),
+			bgTile: raw.bgTile !== false,
 			miniX: num(raw.miniX, 0, 100, 50),
 			miniY: num(raw.miniY, 0, 100, 50),
 			miniZoom: num(raw.miniZoom, 100, 300, 100),
@@ -63,13 +67,17 @@ export function cleanLooks(json: any): Record<string, Look> {
 	return out;
 }
 
-export function lookCss(look: Look): string {
+/** `ratio` is the background's width / height, needed only to make it smaller than the screen. */
+export function lookCss(look: Look, ratio = 0): string {
 	const c = look.color;
 	const d = look.color2;
 	let css = '';
 	if (look.background) {
 		const at = `${look.bgX}% ${look.bgY}%`;
-		const layers = `url("${look.background}") ${at} / cover no-repeat`;
+		const small = look.bgZoom < 100 && ratio > 0;
+		// "cover" is the larger of the screen's width and the width it takes to fill the screen's height
+		const size = small ? `calc(max(100vw, ${(100 * ratio).toFixed(3)}vh) * ${look.bgZoom / 100}) auto` : 'cover';
+		const layers = `url("${look.background}") ${at} / ${size} ${small && look.bgTile ? 'repeat' : 'no-repeat'}`;
 		// zoomed in, the picture is its own layer behind the page, so that it can be scaled around the chosen spot
 		css +=
 			look.bgZoom > 100
@@ -192,6 +200,10 @@ ${both('.playersection_avatar_frame')} { display: none !important; }
 	return css;
 }
 
+// width / height of the backgrounds already measured
+const ratios: Record<string, number> = {};
+let drawn: Look | null = null;
+
 /** Draws `look` on the profile page that is open. Safe to call again. */
 export function applyLook(look: Look) {
 	const root = document.documentElement;
@@ -201,7 +213,18 @@ export function applyLook(look: Look) {
 		style.id = 'o2look-style';
 		(document.head || root).appendChild(style);
 	}
-	style.textContent = lookCss(look);
+	drawn = look;
+	const url = look.background;
+	style.textContent = lookCss(look, ratios[url] || 0);
+	if (url && look.bgZoom < 100 && !ratios[url]) {
+		const image = new Image();
+		image.onload = () => {
+			if (!image.naturalHeight) return;
+			ratios[url] = image.naturalWidth / image.naturalHeight;
+			if (drawn === look) style!.textContent = lookCss(look, ratios[url]);
+		};
+		image.src = url;
+	}
 	root.classList.add('o2look');
 	root.classList.toggle('o2term', look.style === 'terminal');
 	root.classList.toggle('o2classic', look.style === 'classic' || look.style === 'oldsteam'); // oldsteam = the classic layout, painted green

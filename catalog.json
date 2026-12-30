@@ -14,9 +14,9 @@
       "name": "o2steam Avatars & Profiles",
       "description": "A custom avatar (GIFs too) and a custom profile look (your background, or the whole page as a terminal) that every o2steam user sees on you.",
       "author": "o2steam",
-      "version": "0.5.5",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.5.5.zip",
-      "size": 13737
+      "version": "0.5.6",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.5.6.zip",
+      "size": 13952
     },
     {
       "pluginName": "o2-comment-filter",
