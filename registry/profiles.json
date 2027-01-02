@@ -30,6 +30,21 @@
       "miniZoom": 100,
       "mini": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199822771173-mini-my6e4xhr.jpg",
       "bgTile": true
+    },
+    "76561199215867934": {
+      "style": "terminal",
+      "color": "#febef2",
+      "color2": "#fe34b4",
+      "title": "ABOLBNH@O2mail.coms",
+      "motd": "beep",
+      "background": "https://raw.githubusercontent.com/2VTA/o2Steam/main/registry/looks/76561199215867934-mydtt7t0.png",
+      "bgX": 50,
+      "bgY": 50,
+      "bgZoom": 100,
+      "miniX": 50,
+      "miniY": 50,
+      "miniZoom": 100,
+      "bgTile": true
     }
   }
 }
