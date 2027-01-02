@@ -266,37 +266,41 @@ const WHAT: Record<Kind, string> = { comment: 'commented', trade: 'sent you a tr
 const open = (url: string) => W.SteamClient.URL.ExecuteSteamURL(`steam://openurl/${url}`);
 
 function drawList(doc: Document, panel: HTMLElement) {
-	const tabs: [typeof state.filter, string][] = [['all', 'All'], ['comment', 'Comments'], ['trade', 'Trade offers'], ['removed', 'Removed']];
-	const rows = visible().filter((i) => state.filter === 'all' || i.kind === state.filter);
-	const list = el(doc, 'div', { class: 'o2n-list' });
-	for (const item of rows) {
-		const name = item.name || person(item.account).name || 'Unknown player';
-		list.append(
+	// The buttons are built once and then only updated. Steam closes a menu as soon as the focus leaves it, and removing
+	// the button that was just pressed does exactly that.
+	if (!panel.querySelector('.o2n-list')) {
+		const tabs: [typeof state.filter, string][] = [['all', 'All'], ['comment', 'Comments'], ['trade', 'Trade offers'], ['removed', 'Removed']];
+		panel.append(
+			el(doc, 'div', { class: 'o2n-tabs' }, ...tabs.map(([id, label]) => el(doc, 'button', { 'data-tab': id, onclick: () => { state.filter = id; redraw(); } }, label))),
+			el(doc, 'div', { class: 'o2n-list' }),
 			el(
 				doc,
 				'div',
-				{ class: `o2n-row o2n-${item.kind}${item.at > state.saved.seenAt ? ' o2n-new' : ''}`, onclick: () => open(item.url) },
-				el(doc, 'img', { src: item.avatar || person(item.account).avatar, class: 'o2n-face' }),
-				el(doc, 'div', { class: 'o2n-body' }, el(doc, 'div', {}, el(doc, 'b', {}, name), ` ${WHAT[item.kind]}`), item.text ? el(doc, 'div', { class: 'o2n-text', dir: 'auto' }, item.text) : null),
-				el(doc, 'div', { class: 'o2n-time' }, ago(item.at)),
+				{ class: 'o2n-foot' },
+				el(doc, 'button', { class: 'o2n-followed', onclick: () => { state.saved.followed = !state.saved.followed; persist(); redraw(); } }),
+				el(doc, 'button', { onclick: () => { state.saved.items = []; persist(); redraw(); } }, 'Clear'),
+				// the avatars plugin's window for asking for a new profile look
+				W.__o2look ? el(doc, 'button', { onclick: () => { state.menu?.Hide(); W.__o2look.open(); } }, 'Change my look') : null,
 			),
 		);
 	}
-	if (!rows.length) list.append(el(doc, 'div', { class: 'o2n-empty' }, state.error || 'Nothing yet.'));
+	panel.querySelectorAll<HTMLElement>('.o2n-tabs button').forEach((button) => (button.className = button.dataset.tab === state.filter ? 'o2n-on' : ''));
+	panel.querySelector('.o2n-followed')!.textContent = `${state.saved.followed ? '☑' : '☐'} Replies in threads I follow`;
 
-	const scroll = panel.querySelector('.o2n-list')?.scrollTop ?? 0;
-	panel.textContent = '';
-	panel.append(
-		el(doc, 'div', { class: 'o2n-tabs' }, ...tabs.map(([id, label]) => el(doc, 'button', { class: id === state.filter ? 'o2n-on' : '', onclick: () => { state.filter = id; redraw(); } }, label))),
-		list,
-		el(
+	const rows = visible().filter((i) => state.filter === 'all' || i.kind === state.filter).map((item) => {
+		const name = item.name || person(item.account).name || 'Unknown player';
+		return el(
 			doc,
 			'div',
-			{ class: 'o2n-foot' },
-			el(doc, 'button', { onclick: () => { state.saved.followed = !state.saved.followed; persist(); redraw(); } }, `${state.saved.followed ? '☑' : '☐'} Replies in threads I follow`),
-			el(doc, 'button', { onclick: () => { state.saved.items = []; persist(); redraw(); } }, 'Clear'),
-		),
-	);
+			{ class: `o2n-row o2n-${item.kind}${item.at > state.saved.seenAt ? ' o2n-new' : ''}`, onclick: () => open(item.url) },
+			el(doc, 'img', { src: item.avatar || person(item.account).avatar, class: 'o2n-face' }),
+			el(doc, 'div', { class: 'o2n-body' }, el(doc, 'div', {}, el(doc, 'b', {}, name), ` ${WHAT[item.kind]}`), item.text ? el(doc, 'div', { class: 'o2n-text', dir: 'auto' }, item.text) : null),
+			el(doc, 'div', { class: 'o2n-time' }, ago(item.at)),
+		);
+	});
+	const list = panel.querySelector('.o2n-list')!;
+	const scroll = list.scrollTop;
+	list.replaceChildren(...(rows.length ? rows : [el(doc, 'div', { class: 'o2n-empty' }, state.error || 'Nothing yet.')]));
 	list.scrollTop = scroll;
 }
 

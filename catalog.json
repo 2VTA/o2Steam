@@ -14,9 +14,9 @@
       "name": "o2steam Avatars & Profiles",
       "description": "A custom avatar (GIFs too) and a custom profile look (your background, or the whole page as a terminal) that every o2steam user sees on you.",
       "author": "o2steam",
-      "version": "0.5.6",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.5.6.zip",
-      "size": 13952
+      "version": "0.6.0",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-avatars-0.6.0.zip",
+      "size": 21557
     },
     {
       "pluginName": "o2-comment-filter",
@@ -50,9 +50,9 @@
       "name": "o2steam Notifications",
       "description": "One list for who commented, who sent you a trade offer and who is no longer in your friends. Reads Steam's own data inside the client, nothing is sent anywhere else.",
       "author": "o2steam",
-      "version": "0.1.2",
-      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-notifications-0.1.2.zip",
-      "size": 5629
+      "version": "0.1.4",
+      "downloadUrl": "https://raw.githubusercontent.com/2VTA/o2Steam/main/catalog/o2-notifications-0.1.4.zip",
+      "size": 5723
     },
     {
       "pluginName": "o2-profile-tools",

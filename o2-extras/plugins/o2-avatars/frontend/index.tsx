@@ -12,6 +12,7 @@
  */
 
 import { cleanLooks, Look, LOOKS_URL, miniCss } from '../webkit/looks';
+import { mountEditor } from './editor';
 
 declare const g_PopupManager: any;
 
@@ -324,6 +325,25 @@ async function refreshLooks() {
 	rescanAll();
 }
 
+// ---------------------------------------------------------------- asking for a new look
+
+/** The editor, in a window of its own inside Steam. */
+function openLookEditor() {
+	const React = W.SP_REACT;
+	let me = { name: '', avatar: '' };
+	try {
+		const account = Number(BigInt(state.selfSteamId) - STEAMID64_BASE);
+		const persona = W.friendStore.m_FriendsUIFriendStore.GetPlayer(account).persona;
+		me = { name: String(persona?.m_strPlayerName ?? ''), avatar: String(persona?.avatar_url_full ?? persona?.avatar_url_medium ?? '') };
+	} catch {}
+	const Editor = () => {
+		const ref = React.useRef(null);
+		React.useEffect(() => mountEditor(ref.current, { steamId: state.selfSteamId, ...me, open: (url: string) => W.SteamClient.URL.ExecuteSteamURL(`steam://openurl_external/${url}`) }), []);
+		return React.createElement('div', { ref });
+	};
+	W.MILLENNIUM_API.showModal(React.createElement(Editor), window, { strTitle: 'o2steam: change my look', popupWidth: 1200, popupHeight: 780, bForcePopOut: true });
+}
+
 // ---------------------------------------------------------------- settings panel (no JSX: Steam's React is used directly)
 
 function Panel() {
@@ -400,6 +420,7 @@ function Panel() {
 		PanelSection,
 		{ title: 'o2steam Avatars' },
 		h(PanelSectionRow, null, h('div', { style: { fontSize: 12, opacity: 0.8 } }, `Registry: ${state.registryStatus}`)),
+		h(PanelSectionRow, null, h(DialogButton, { onClick: openLookEditor }, 'Change my profile look (needs approval)')),
 		mine ? h(PanelSectionRow, null, h('img', { src: mine, style: { width: 96, height: 96, borderRadius: 6, objectFit: 'cover' } })) : null,
 		h(Field, { label: 'Image / GIF link' }, h(TextField, { value: draft, placeholder: 'https://.../me.gif', onChange: (e: any) => setDraft(e.target.value) })),
 		h(PanelSectionRow, null, h(DialogButton, { onClick: useLink }, 'Use this link')),
@@ -427,6 +448,7 @@ async function repairSavedLink() {
 }
 
 export default async function PluginMain() {
+	W.__o2look = { open: openLookEditor }; // the o2 notifications list has a button for it
 	loadSaved();
 	rebuildHashMap();
 	void repairSavedLink();
